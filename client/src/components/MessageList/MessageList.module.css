@@ -1,0 +1,26 @@
+/*
+ * Pushed to the bottom of the Conversation panel (a flex column, see App.module.css), so the
+ * first messages appear at the bottom and older ones move up as new ones arrive. Once the
+ * list is taller than the panel, the panel scrolls as normal.
+ * (`margin-top: auto` rather than `justify-content: flex-end` on the panel, because the
+ * latter makes the top of an overflowing list impossible to scroll to.)
+ */
+.log {
+  margin-top: auto;
+}
+
+/* A plain vertical stack: no bullets or numbers, even spacing between messages. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The scroll-to marker after the last message takes no space. */
+.end {
+  height: 0;
+  margin-top: calc(-1 * var(--space-3));
+}

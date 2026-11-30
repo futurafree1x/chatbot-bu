@@ -1,0 +1,67 @@
+/*
+ * One message row. Jimi's start on the left with the avatar; the user's are pushed right.
+ */
+.rowJimi,
+.rowUser {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.rowUser {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 2rem;
+  height: 2rem;
+}
+
+/*
+ * The bubble. Long words and links wrap instead of making the page scroll sideways (NFR-4),
+ * and line breaks in the text are kept.
+ *
+ * Corners: one corner is tighter, pointing at the speaker (Jimi's top-left, beside his
+ * avatar; the user's top-right). The bubbles scroll past the panel's corners rather than
+ * sitting in them, so the nested radius rule doesn't tie them to the panel's radius.
+ */
+.bubbleJimi,
+.bubbleUser {
+  max-width: min(80%, 32rem);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Text colour pairs are checked in tokens.test.ts (NFR-1). */
+.bubbleJimi {
+  border-top-left-radius: var(--space-1);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.bubbleUser {
+  border-top-right-radius: var(--space-1);
+  background-color: var(--color-user-bubble);
+  color: var(--color-on-user-bubble);
+}
+
+/*
+ * The time, in the bubble's bottom-right corner (FR 4.9). Floating it right after the text
+ * puts it on the last line when there is room, and on a line of its own when there isn't,
+ * the way most messaging apps do it.
+ */
+.time {
+  float: right;
+  margin: 0.35em 0 -0.15em var(--space-3);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Muted on Jimi's bubbles (text-muted on surface-alt is checked at 4.5:1). */
+.bubbleJimi .time {
+  color: var(--color-text-muted);
+}
