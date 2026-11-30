@@ -36,6 +36,7 @@ There are 38 functional requirements in seven groups: 23 Must, 13 Should and 2 C
 | 4.6 | The system shall provide a toggle that switches between light and dark themes. | Comfort and readability in different settings. | Should | E2E | Team decision |
 | 4.7 | The system shall use the device's light or dark setting as the default theme. | Respects the user's existing preference. | Could | E2E | Team decision |
 | 4.8 | The system shall provide a Sources page listing the historical sources used, in APA format. | Credibility; users can check facts. | Should | Manual | Team decision; ILO 1 |
+| 4.9 | The system shall show a 24-hour hh:mm timestamp, in the user's local time, on every message: the time the user sent it, or the time Jimi's reply appeared. | Users can see when each part of the exchange happened, as in other messaging apps. | Should | Component (fixed clock), E2E | Comparable apps; Team decision |
 | **5\. Backend API and data** |  |  |  |  |  |
 | 5.1 | The backend shall validate all JSON dialogue data against a schema when the server starts. | Catches content errors before users see them. | Must | Unit | Brief: structured data |
 | 5.2 | The backend shall return Jimi's reply in response to POST /api/messages containing the user's message. | Matching runs on the server, so frontend and backend are meaningfully integrated. | Must | Integration | Brief: FE/BE integration |

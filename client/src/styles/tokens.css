@@ -16,14 +16,11 @@
 :root {
   color-scheme: light dark;
 
-  /* Page background, shown behind the photo while it loads. No text sits on it. */
-  --color-page-bg: light-dark(#f3e2cf, #120403);
-
   /*
-   * A wash laid over the background photo. In the light theme it fades the photo towards
-   * cream; in the dark theme it deepens it. Decorative only: no text ever sits on the photo.
+   * Page background, shown behind the background picture while it loads. No text sits on it.
+   * The picture has its own light and dark versions (global.css), so it needs no colour wash.
    */
-  --color-photo-wash: light-dark(rgb(255 244 230 / 0.5), rgb(18 4 3 / 0.35));
+  --color-page-bg: light-dark(#f3e2cf, #120403);
 
   /* Solid panels that hold text. */
   --color-surface: light-dark(#fffaf3, #1f0b07);
