@@ -47,8 +47,11 @@
   box-shadow: var(--shadow-panel);
 }
 
+/* A flex column so the message list can sit at the bottom (see MessageList.module.css). */
 .conversation {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
   overflow-y: auto;
   /* Stops scrolling at the end of the list from scrolling the page behind it on phones. */
