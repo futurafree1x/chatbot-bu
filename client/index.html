@@ -3,7 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      interactive-widget=resizes-content: when the on-screen keyboard opens, the page shrinks
+      to the space left above it, so the message box stays visible (NFR-4). Safari ignores it;
+      there the browser scrolls the focused text box into view instead.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
     <!-- Lets the browser paint the right background (light or dark) before the CSS loads. -->
     <meta name="color-scheme" content="light dark" />
     <!-- Start fetching the heading font straight away rather than after the CSS is parsed. -->

@@ -1,0 +1,49 @@
+/* Centres the fallback panel over the background photo. */
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--space-4);
+}
+
+/*
+ * Solid panel, so the text never sits on the photo (NFR-1).
+ *
+ * Nested radius rule (tokens.css): the pill-shaped Reload button sits in the bottom-left
+ * corner, `--panel-pad` from the edges, so the panel's radius is the button's radius plus
+ * that gap.
+ */
+.panel {
+  --panel-pad: var(--space-4);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 28rem;
+  padding: var(--panel-pad);
+  border-radius: calc(var(--target-min) / 2 + var(--panel-pad));
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel p {
+  margin: 0;
+}
+
+.title {
+  font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem);
+}
+
+/* --color-on-accent on --color-accent passes 4.5:1 in both themes (tokens.test.ts). */
+.button {
+  height: var(--target-min);
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}

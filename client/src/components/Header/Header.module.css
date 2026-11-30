@@ -1,0 +1,55 @@
+/*
+ * Header band: a solid colour behind the text, so contrast never depends on the photo (NFR-1).
+ *
+ *   phones:   [avatar] Talk to Jimi        [switch]
+ *             [avatar] Hendrix ▾
+ *   wider:    [avatar] Talk to Jimi Hendrix ▾ ....... [switch]
+ *
+ * On phones the title is larger and wraps onto two lines (see NavMenu.module.css), and the
+ * avatar grows to the height of both lines.
+ *
+ * `position: relative` and `z-index` keep the drop-down list (inside the title) above the chat
+ * panel, which comes later in the page.
+ *
+ * Corners match the chat panel (`--radius-lg`). Nested radius rule (tokens.css): the avatar
+ * sits `--header-pad` from the edges, so its corner radius is the header's radius minus that
+ * gap, which makes it a rounded square rather than a circle.
+ */
+.header {
+  --avatar-size: 3.5rem;
+  --header-pad: var(--space-2);
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--header-pad);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-header-bg);
+  color: var(--color-on-header);
+  box-shadow: var(--shadow-panel);
+}
+
+/* `.header .avatar` so it beats the avatar's own round default whatever order the CSS loads. */
+.header .avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: calc(var(--radius-lg) - var(--header-pad));
+}
+
+/* Wider screens: the title fits on one line, so the avatar shrinks to match. */
+@media (min-width: 30rem) {
+  .header {
+    --avatar-size: var(--target-min);
+  }
+}
+
+@media (min-width: 48rem) {
+  .header {
+    --avatar-size: 3.25rem;
+    --header-pad: var(--space-3);
+  }
+}

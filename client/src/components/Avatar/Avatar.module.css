@@ -1,0 +1,12 @@
+/*
+ * A round photo. The default size suits a message bubble; a parent can override it with
+ * `className`. No theme tokens here on purpose: the avatar looks the same in both themes.
+ */
+.avatar {
+  display: block;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}

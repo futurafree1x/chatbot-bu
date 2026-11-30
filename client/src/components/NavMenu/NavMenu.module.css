@@ -1,0 +1,137 @@
+/* The wrapper anchors the drop-down list below the title. */
+.menu {
+  position: relative;
+  min-width: 0;
+}
+
+.heading {
+  /* The <h1> only names the page; the button inside it does the styling. */
+  font-size: inherit;
+}
+
+/* The title button: looks like a heading, plus the arrow. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-header);
+  font-family: var(--font-display);
+  /*
+   * Phones (below 30rem): a larger title that wraps onto two lines (NFR-4), so the header
+   * doesn't look cramped. The arrow is sized in `em`, so it scales with the text.
+   */
+  font-size: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title {
+  min-width: 0;
+  /*
+   * On phones, 9em is narrower than "Talk to Jimi Hendrix", so the title always takes two
+   * lines, and `balance` makes them roughly equal ("Talk to Jimi / Hendrix").
+   */
+  max-width: 9em;
+  text-wrap: balance;
+  line-height: 1.2;
+  /*
+   * Shrikhand has extra built-in space above its letters, so the text looked too high in the
+   * header. `text-box` trims the line box to run from the top of the capitals to the baseline
+   * (the title has no descenders), so flex centring centres the letters themselves, and the
+   * arrow lines up with them. Browsers without `text-box` keep the untrimmed look.
+   */
+  text-box: trim-both cap alphabetic;
+}
+
+/*
+ * Chevron drawn with a heavy, round-capped stroke so it matches the weight of the display
+ * font. It points down when closed and turns to point up while the list is open.
+ */
+.arrow {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.05em;
+  transition: transform 150ms ease-out; /* removed under reduced motion (global.css) */
+}
+
+.trigger[aria-expanded='true'] .arrow {
+  transform: rotate(180deg);
+}
+
+/* Wider screens: one line, sized to fit beside the avatar and theme switch. */
+@media (min-width: 30rem) {
+  .trigger {
+    font-size: clamp(1.25rem, 0.5rem + 2.2vw, 1.75rem);
+  }
+
+  .title {
+    max-width: none;
+  }
+}
+
+/*
+ * The drop-down list: a solid panel (NFR-1) laid over the chat below it. It uses the normal
+ * surface colours, whose contrast is checked in tokens.test.ts.
+ */
+.list {
+  --list-pad: var(--space-2);
+  --list-border: 1px;
+
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 14rem;
+  margin: 0;
+  padding: var(--list-pad);
+  list-style: none;
+  border: var(--list-border) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+/* `hidden` must win over `display` set above. */
+.list[hidden] {
+  display: none;
+}
+
+/*
+ * Each entry. Nested radius rule (tokens.css): the list's radius minus its padding and border,
+ * so the entries' corners follow the list's corners.
+ *
+ * Every entry has a 2px border; it is transparent except on the current page, so selecting a
+ * page doesn't make the text jump.
+ */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 2px solid transparent;
+  border-radius: calc(var(--radius-lg) - var(--list-pad) - var(--list-border));
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Hover darkens the entry; no underline, the background change is enough. */
+.link:hover {
+  background-color: var(--color-surface-alt);
+}
+
+/*
+ * The current page: an accent border (at least 3:1 against the surface, tokens.test.ts).
+ * It is a shape, not just a colour change, so it doesn't rely on colour alone (WCAG SC 1.4.1).
+ */
+.link[aria-current='page'] {
+  border-color: var(--color-accent);
+}
