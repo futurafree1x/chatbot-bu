@@ -39,16 +39,43 @@ body {
 }
 
 /*
- * Background photo: Hendrix on stage in Rotterdam, 1967 (CC0; credits in
- * public/images/CREDITS.md, NFR-22), recoloured in late-60s album-art reds and yellows.
+ * Background picture: stacked amps on a smoky psychedelic stage (credits in
+ * public/images/CREDITS.md, NFR-22). There is a sunlit version for the light theme and a
+ * darker one for the dark theme, each in two crops:
+ * - wide (whole picture) for landscape screens;
+ * - tall (a 2:3 crop of the picture's right part, just the swirling pattern) for portrait
+ *   phones. On a narrow screen the chat panel covers almost everything, so a calm pattern
+ *   works better there than the amps, and it is under half the download (NFR-8).
  *
+ * Background images can't use `light-dark()` like the colours in tokens.css, so the theme
+ * picks the files through two custom properties, following the same rules as the colours:
+ * the device setting by default (FR 4.7), and `data-theme` once the toggle has set it (FR 4.6).
+ */
+:root {
+  --bg-wide: url('/images/stage-light-wide.webp');
+  --bg-tall: url('/images/stage-light-tall.webp');
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-wide: url('/images/stage-dark-wide.webp');
+    --bg-tall: url('/images/stage-dark-tall.webp');
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg-wide: url('/images/stage-dark-wide.webp');
+  --bg-tall: url('/images/stage-dark-tall.webp');
+}
+
+/*
  * - It is a fixed layer behind the whole page, so it stays put while the chat scrolls.
  *   (`background-attachment: fixed` would do the same, but phones ignore it.)
- * - Every piece of text sits on a solid panel on top of it, so the photo never affects
+ * - Every piece of text sits on a solid panel on top of it, so the picture never affects
  *   contrast (NFR-1). It is purely decorative, so screen readers skip it.
- * - Phones get a 2:3 crop centred on Hendrix (177 KB) instead of the wide version (336 KB),
- *   which keeps the mobile download small (NFR-8).
- * - --color-photo-wash softens it in the light theme and deepens it in the dark theme.
+ * - The wide picture is anchored to the left, so the amps stay on screen as the window
+ *   narrows, and on desktop the chat panel (on the right) covers the calmer swirls rather
+ *   than the amps. The tall crop is all pattern, so it is simply centred.
  */
 body::before {
   content: '';
@@ -56,20 +83,15 @@ body::before {
   inset: 0;
   z-index: -1;
   background-color: var(--color-page-bg);
-  background-image:
-    linear-gradient(var(--color-photo-wash), var(--color-photo-wash)),
-    url('/images/hendrix-ahoy-1967-wide.webp');
+  background-image: var(--bg-wide);
   background-size: cover;
-  /* Keeps Hendrix (about 40% across the photo) on screen as the window narrows. */
-  background-position: 30% center;
+  background-position: left center;
 }
 
 @media (max-aspect-ratio: 1/1) {
   body::before {
-    background-image:
-      linear-gradient(var(--color-photo-wash), var(--color-photo-wash)),
-      url('/images/hendrix-ahoy-1967-tall.webp');
-    background-position: center top;
+    background-image: var(--bg-tall);
+    background-position: center;
   }
 }
 
