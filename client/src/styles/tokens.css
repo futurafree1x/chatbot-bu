@@ -62,7 +62,20 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
 
-  /* Shapes. */
+  /*
+   * Shapes.
+   *
+   * Nested border radius rule (used everywhere in the UI): when a rounded element sits inside
+   * a rounded container, the inner radius is the outer radius minus the gap between them
+   * (padding plus any border), so the two curves share one centre and the gap looks even all
+   * the way round:
+   *
+   *   inner radius = outer radius - padding - border
+   *
+   * Write it with calc() from these tokens, never as a separate hard-coded number, so it stays
+   * right if the radius or padding changes. If the gap is bigger than the outer radius, the
+   * outer radius is raised instead (outer = inner + gap), as the header and the error panel do.
+   */
   --radius-sm: 0.5rem;
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
