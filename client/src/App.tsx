@@ -18,7 +18,6 @@ import { useTheme } from './hooks/useTheme';
  */
 export function App() {
   // test error
-  // throw new Error('x')
   const { theme, toggleTheme } = useTheme();
   const currentPage = useCurrentPage();
 
