@@ -784,7 +784,6 @@
       "area": "guitars-technique",
       "keywords": [
         "left handed",
-        "left-handed",
         "upside down",
         "right handed guitar"
       ],
@@ -843,7 +842,6 @@
       "area": "guitars-technique",
       "keywords": [
         "wah wah",
-        "wah-wah",
         "wah pedal",
         "vox wah"
       ],
@@ -881,7 +879,6 @@
       "id": "univibe",
       "area": "guitars-technique",
       "keywords": [
-        "uni-vibe",
         "univibe",
         "uni vibe"
       ],
@@ -998,7 +995,7 @@
       "area": "guitars-technique",
       "keywords": [
         "hendrix chord",
-        "7#9",
+        "7 sharp 9",
         "purple haze chord",
         "dominant sharp nine"
       ],
