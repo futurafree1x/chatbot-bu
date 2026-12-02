@@ -56,4 +56,16 @@ describe('pickVariant', () => {
     expect(pickVariant(three, () => 0.79).text).toBe('B');
     expect(pickVariant(three, () => 0.8).text).toBe('C');
   });
+  it('matches the set probabilities within 2 percentage points over 10,000 picks (NFR-11)', () => {
+    const random = seededRandom(42);
+    let countA = 0;
+
+    for (let i = 0; i < 10_000; i++) {
+      if (pickVariant(seventyThirty, random).text === 'A') countA++;
+    }
+
+    const percentA = countA / 100;
+    expect(percentA).toBeGreaterThanOrEqual(68);
+    expect(percentA).toBeLessThanOrEqual(72);
+  });
 });
