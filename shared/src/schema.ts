@@ -30,7 +30,7 @@ export const VariantListSchema = z
 
 export const KeywordSchema = z
   .string()
-  .regex(/^[a-z0-9]+$/, 'keywords must be single lowercase words e.g. guitar or gig');
+  .regex(/^[a-z0-9]+( [a-z0-9]+)*$/, 'keywords must be single lowercase words e.g. guitar or gig');
 
 // topic areas can be added in json dialogue file
 export const TopicAreaSchema = z.object({
