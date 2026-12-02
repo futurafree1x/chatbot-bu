@@ -2,7 +2,7 @@
 
 ## Functional requirements
 
-There are 38 functional requirements in seven groups: 23 Must, 13 Should and 2 Could. Endpoint paths are working names.
+There are 39 functional requirements in seven groups: 23 Must, 14 Should and 2 Could. Endpoint paths are working names.
 
 | ID | Requirement | Rationale | Priority | Verification | Source |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -30,7 +30,7 @@ There are 38 functional requirements in seven groups: 23 Must, 13 Should and 2 C
 | **4\. Conversation display** |  |  |  |  |  |
 | 4.1 | The system shall display Jimi's opening greeting when the page loads. | Gives users a clear starting point. | Must | E2E | Team decision |
 | 4.2 | The system shall display the session's messages in chronological order, with Jimi's and the user's messages styled distinctly. | Users can follow who said what. | Must | Manual, E2E | Rubric: UI Design |
-| 4.3 | The system shall show a "Jimi is typing…" indicator for 0.5 to 1.5 seconds before each reply appears. | Makes the exchange feel like a conversation. | Should | E2E | Comparable apps |
+| 4.3 | The system shall show a "Jimi is typing…" indicator for 1 to 3 seconds before each reply appears. | Makes the exchange feel like a conversation. | Should | E2E | Comparable apps |
 | 4.4 | The system shall scroll the message list to the newest message after each message appears. | Keeps the latest reply visible on small screens. | Must | E2E | Rubric: Usability |
 | 4.5 | The system shall clear the conversation when the page is refreshed or closed. | No saved history. | Must | E2E | Team decision; NFR-23 |
 | 4.6 | The system shall provide a toggle that switches between light and dark themes. | Comfort and readability in different settings. | Should | E2E | Team decision |
@@ -46,7 +46,7 @@ There are 38 functional requirements in seven groups: 23 Must, 13 Should and 2 C
 | 5.6 | The backend shall accept and validate the intent IDs already discussed with each message, returning 400 if they are invalid. | Supports progression without storing messages. | Must | Integration | NFR-23; Brief |
 | **6\. Error handling** |  |  |  |  |  |
 | 6.1 | The frontend shall display an in-character error message with a Retry button when a request fails or takes longer than 5 seconds. | Users are never stuck on a silent failure. | Must | E2E (mocked failure) | Template: robustness |
-| 6.2 | The frontend shall disable the Send button while a reply is pending. | Prevents duplicate messages. | Must | E2E | Template: unexpected interactions |
+| 6.2 | The frontend shall prevent sending another message, by the Send button, Enter or a suggestion, while a reply is pending (while "Jimi is typing…" is shown); the Send button is disabled, and the user may keep typing in the text box. | Prevents duplicate messages and keeps replies in question-and-answer order. | Must | Component, E2E | Template: unexpected interactions |
 | **7\. Conversation progression** |  |  |  |  |  |
 | 7.1 | The backend shall answer a follow-up such as "tell me more" using the previous intent. | Earlier messages shape later replies. | Must | Unit, Integration | Brief |
 | 7.2 | The system shall show which of the four topic areas the user has explored. | Shows progress; encourages exploration. | Must | E2E | Brief; Rubric: Interaction Design |
