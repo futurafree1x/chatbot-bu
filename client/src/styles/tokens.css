@@ -35,6 +35,8 @@
 
   /* Header band. */
   --color-header-bg: light-dark(#5c1306, #0d0302);
+  --color-header-bg-hover: light-dark(#5c1306, #3f2624);
+  --color-header-bg-active: light-dark(#ffffff, #ffb347);
   --color-on-header: light-dark(#fff1d6, #ffd27a);
 
   /* Buttons and other controls. */
@@ -60,7 +62,7 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-6: 1.5rem;
+  --space-6: 1.8rem;
 
   /* Shapes. */
   --radius-sm: 0.5rem;
