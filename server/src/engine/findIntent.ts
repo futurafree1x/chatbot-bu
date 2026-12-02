@@ -3,6 +3,7 @@ import type { Intent } from '@hendrix/shared';
 export function findIntent(message: string, intents: Intent[]): Intent | undefined {
   const words = message
     .toLowerCase()
+    .replace(/['']/g, '')
     .split(/[^a-z0-9]+/)
     .filter((word) => word !== ''); // splits sentences by characters that aren't a letter or digits to find keywords
     
