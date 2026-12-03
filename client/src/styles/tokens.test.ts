@@ -42,6 +42,7 @@ const PAIRS: [string, string, number][] = [
   ['color-text-muted', 'color-surface', TEXT],
   ['color-text-muted', 'color-surface-alt', TEXT],
   ['color-error', 'color-surface', TEXT],
+  ['color-error', 'color-surface-alt', TEXT],
   ['color-accent', 'color-surface', TEXT],
   ['color-on-accent', 'color-accent', TEXT],
   ['color-on-header', 'color-header-bg', TEXT],

@@ -106,12 +106,21 @@ export function NavMenu({ currentPage }: NavMenuProps) {
   );
 }
 
-/** Down-pointing chevron; CSS turns it upside down while the list is open. */
+/**
+ * Down-pointing chevron; CSS turns it upside down while the list is open.
+ *
+ * Optically centred: its two round-capped ends make it heavier at the top, so, measured by
+ * rendering it, its ink's centre of mass is at y = 7.58 of 16 rather than 8. The drawing is
+ * moved 0.42 units down to put that weight at the centre of its box. That also means it
+ * keeps the same visual position when it is turned upside down, since the turn is around
+ * the box's centre. (Where it sits beside the title is set in NavMenu.module.css.)
+ */
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 16 16" className={styles.arrow} aria-hidden="true" focusable="false">
       <path
         d="M3 5.5l5 5 5-5"
+        transform="translate(0 0.42)"
         fill="none"
         stroke="currentColor"
         strokeWidth="3.5"

@@ -1,6 +1,8 @@
 /**
  * @file `MessageBubble`: one message in the conversation, from Jimi or from the user.
  */
+import { useRef } from 'react';
+import { useFitBubbleToText } from '../../hooks/useFitBubbleToText';
 import type { ChatMessage } from '../../types/chat';
 import { formatTime } from '../../utils/formatTime';
 import { Avatar } from '../Avatar/Avatar';
@@ -16,7 +18,8 @@ export interface MessageBubbleProps {
  * Shows one message as a speech bubble (FR 4.2):
  * - Jimi's messages sit on the left, with his avatar beside them.
  * - The user's messages sit on the right, in the user-bubble colour, without an avatar.
- * - Each bubble ends with its hh:mm time in the bottom-right corner (FR 4.9).
+ * - The hh:mm time sits just under each bubble, on the same side as the bubble (FR 4.9).
+ * - A bubble whose text wraps is no wider than its longest line (`useFitBubbleToText`).
  *
  * Accessibility:
  * - A visually hidden "Jimi:" or "You:" starts each message, so screen readers say who is
@@ -28,16 +31,22 @@ export interface MessageBubbleProps {
  */
 export function MessageBubble({ message }: MessageBubbleProps) {
   const isJimi = message.author === 'jimi';
+  const bubbleRef = useRef<HTMLParagraphElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  useFitBubbleToText(bubbleRef, textRef, message.text);
+
   return (
     <li className={isJimi ? styles.rowJimi : styles.rowUser}>
       {isJimi && <Avatar className={styles.avatar} />}
-      <p className={isJimi ? styles.bubbleJimi : styles.bubbleUser}>
-        <span className="visually-hidden">{isJimi ? 'Jimi: ' : 'You: '}</span>
-        {message.text}
+      <div className={styles.stack}>
+        <p ref={bubbleRef} className={isJimi ? styles.bubbleJimi : styles.bubbleUser}>
+          <span className="visually-hidden">{isJimi ? 'Jimi: ' : 'You: '}</span>
+          <span ref={textRef}>{message.text}</span>
+        </p>
         <time className={styles.time} dateTime={message.sentAt.toISOString()}>
           {formatTime(message.sentAt)}
         </time>
-      </p>
+      </div>
     </li>
   );
 }
