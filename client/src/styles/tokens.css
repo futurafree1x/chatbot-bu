@@ -17,10 +17,13 @@
   color-scheme: light dark;
 
   /*
-   * Page background, shown behind the background picture while it loads. No text sits on it.
-   * The picture has its own light and dark versions (global.css), so it needs no colour wash.
+   * The page's base colour, under the background picture. No text sits on it. It is never
+   * seen on desktop, but on iPhones Safari paints it outside the page: in the gap between the
+   * page and the keyboard, where it shows the address bar. So it is the picture's bottom-edge
+   * colour (the same as --color-edge-bottom-tall below), to blend with the picture in both
+   * themes; a light cream here showed as a bright band above the keyboard.
    */
-  --color-page-bg: light-dark(#f3e2cf, #120403);
+  --color-page-bg: light-dark(#3a080d, #180106);
 
   /*
    * The background picture's top and bottom edge colours (an average of the outer 3% of each

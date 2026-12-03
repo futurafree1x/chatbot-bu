@@ -31,10 +31,19 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  document.body.replaceChildren();
 });
 
+/** Focuses a text box, as tapping the message box does: the keyboard is about to open. */
+function focusTextBox() {
+  const box = document.createElement('textarea');
+  document.body.append(box);
+  box.focus();
+  return box;
+}
+
 describe('useVisibleViewport (NFR-4)', () => {
-  it('publishes the visible height and position for the CSS', () => {
+  it('publishes the full height and no offset while nobody is typing', () => {
     renderHook(() => useVisibleViewport());
     expect(root.style.getPropertyValue('--app-height')).toBe('800px');
     expect(root.style.getPropertyValue('--app-offset')).toBe('0px');
@@ -43,6 +52,7 @@ describe('useVisibleViewport (NFR-4)', () => {
 
   it('shrinks to the space above the keyboard and follows where Safari slides it', () => {
     renderHook(() => useVisibleViewport());
+    focusTextBox();
     viewport.set(450, 0); // keyboard opens
     viewport.set(450, 290); // Safari slides the visible part down the page
 
@@ -51,22 +61,43 @@ describe('useVisibleViewport (NFR-4)', () => {
     expect(root).toHaveAttribute('data-keyboard-open');
   });
 
+  it('follows Safari sliding the page as soon as the page reports a scroll', () => {
+    renderHook(() => useVisibleViewport());
+    focusTextBox();
+    viewport.set(450, 0);
+    viewport.offsetTop = 120; // moved, but the viewport hasn't reported it yet
+    window.dispatchEvent(new Event('scroll'));
+    expect(root.style.getPropertyValue('--app-offset')).toBe('120px');
+  });
+
   it("doesn't treat Safari's toolbars sliding in and out as the keyboard", () => {
     renderHook(() => useVisibleViewport());
+    focusTextBox();
     viewport.set(740, 0);
     expect(root).not.toHaveAttribute('data-keyboard-open');
   });
 
-  it('goes back to normal when the keyboard closes', () => {
+  it('goes back to full height the moment the text box loses focus, before Safari reports it', () => {
     renderHook(() => useVisibleViewport());
+    const box = focusTextBox();
     viewport.set(450, 290);
-    viewport.set(800, 0);
+
+    box.blur(); // the keyboard starts closing; the viewport still says 450 px
+    expect(root.style.getPropertyValue('--app-height')).toBe('800px');
     expect(root.style.getPropertyValue('--app-offset')).toBe('0px');
     expect(root).not.toHaveAttribute('data-keyboard-open');
   });
 
+  it('stays page-sized when the person pinch-zooms, so they can move around the page', () => {
+    renderHook(() => useVisibleViewport());
+    viewport.set(400, 150); // zoomed in 2x and panned down
+    expect(root.style.getPropertyValue('--app-height')).toBe('800px');
+    expect(root.style.getPropertyValue('--app-offset')).toBe('0px');
+  });
+
   it('removes everything it set when the app goes away', () => {
     const { unmount } = renderHook(() => useVisibleViewport());
+    focusTextBox();
     viewport.set(450, 290);
     unmount();
     expect(root.style.getPropertyValue('--app-height')).toBe('');

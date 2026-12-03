@@ -12,6 +12,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
+import { useFocusWithoutPan } from '../../hooks/useFocusWithoutPan';
 import styles from './ChatInput.module.css';
 
 /** Props for {@link ChatInput}. */
@@ -85,6 +86,8 @@ function limitBand(remaining: number): number {
  * - Screen readers (NFR-3): the box has a label, its description says how many characters
  *   are left, and a hidden live region speaks up only as the limit gets close.
  * - After sending, the box is cleared and keeps the focus, ready for the next question.
+ * - On iPhones, tapping the box opens the keyboard without the page jumping
+ *   (`useFocusWithoutPan`).
  */
 export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
   const [text, setText] = useState('');
@@ -132,6 +135,10 @@ export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
     event.preventDefault();
     if (!event.shiftKey && !event.nativeEvent.isComposing) send();
   }
+
+  // iPhone: open the keyboard without Safari sliding the page up first. Anything typed while
+  // the keyboard was opening is added to the end of the message.
+  useFocusWithoutPan(boxRef, (typed) => update(text + typed));
 
   // Grow the box to fit its text whenever the text changes.
   useLayoutEffect(() => fitHeight(boxRef.current), [text]);
