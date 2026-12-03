@@ -10,6 +10,8 @@ import { MessageList } from './components/MessageList/MessageList';
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
 import { useStickToBottom } from './hooks/useStickToBottom';
+import { usePreventPageDrag } from './hooks/usePreventPageDrag';
+import { useVisibleViewport } from './hooks/useVisibleViewport';
 import { useTheme } from './hooks/useTheme';
 
 /** Props for {@link App}. */
@@ -37,6 +39,10 @@ export interface AppProps {
  */
 export function App({ api = defaultApi, typingDelay }: AppProps) {
   const { theme, toggleTheme } = useTheme();
+  // Keeps the app inside the visible screen when the phone keyboard opens, and stops the
+  // page itself being dragged around (NFR-4).
+  useVisibleViewport();
+  usePreventPageDrag();
   const currentPage = useCurrentPage();
   const conversation = useConversation(api, { typingDelay });
   // Lives here, not in the chat view, so the scroll position survives a visit to Sources.

@@ -30,12 +30,30 @@ html {
   background-color: var(--color-page-bg);
   /* Stop phones enlarging text on rotation; users can still zoom. */
   text-size-adjust: 100%;
+  /*
+   * No double-tap-to-zoom: quick taps on the message box used to zoom the page on iPhones,
+   * which squashed the app. Pinch-zoom still works (WCAG SC 1.4.4), and taps no longer wait
+   * to see if a second tap follows.
+   */
+  touch-action: manipulation;
 }
 
-/* No background on body: it would paint over the photo layer below (body::before). */
+/*
+ * No background on body: it would paint over the photo layer below (body::before).
+ *
+ * The page itself never scrolls or bounces: the app is pinned to the visible screen and only
+ * the conversation inside it scrolls (App.module.css). Without this, Safari on iPhone let the
+ * whole page be dragged around while the keyboard was open.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
-  min-height: 100dvh;
 }
 
 /*
@@ -82,16 +100,41 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background-color: var(--color-page-bg);
+  /* The picture's top-edge colour, while it loads and for Safari's top strip (see below). */
+  background-color: var(--color-edge-top-wide);
   background-image: var(--bg-wide);
   background-size: cover;
   background-position: left center;
 }
 
+/*
+ * Safari's strips (iOS 26): Safari fills the strips above and below the page with one solid
+ * colour each, taken from a pinned (`position: fixed`) element at that edge. The picture layer
+ * above gives the top strip its top-edge colour; this thin pinned strip at the bottom gives
+ * the bottom strip the picture's bottom-edge colour. It is 1 px tall and matches the
+ * picture, so on screen it can't be seen.
+ */
+body::after {
+  content: '';
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 1px;
+  background-color: var(--color-edge-bottom-wide);
+  pointer-events: none;
+}
+
 @media (max-aspect-ratio: 1/1) {
   body::before {
+    background-color: var(--color-edge-top-tall);
     background-image: var(--bg-tall);
     background-position: center;
+  }
+
+  body::after {
+    background-color: var(--color-edge-bottom-tall);
   }
 }
 
