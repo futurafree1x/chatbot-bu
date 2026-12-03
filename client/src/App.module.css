@@ -1,24 +1,52 @@
 /*
  * Page layout (NFR-4).
  *
- * The app is exactly one screen tall (`100dvh`, which shrinks when a phone's on-screen keyboard
- * opens, see the viewport meta tag in index.html). Header and message box keep their natural
- * height and only the conversation in between scrolls.
+ * The app fills exactly the part of the screen the user can see, and only the conversation
+ * inside it scrolls; the page itself never does. Header and message box keep their natural
+ * height.
+ *
+ * - Pinned with `position: fixed`, sized to `--app-height` and moved down by `--app-offset`:
+ *   the visible area's height and position, kept up to date by `useVisibleViewport`. That
+ *   is what keeps the header on screen and the message box just above the keyboard on
+ *   iPhones, where Safari slides the page instead of shrinking it. Without the variables
+ *   (older browsers) it falls back to one full screen, `100dvh`.
+ * - Safe areas: the page draws edge to edge, under the iPhone's status bar and Dynamic Island
+ *   (`viewport-fit=cover` in index.html), so the background photo fills the whole screen.
+ *   The padding adds the device's safe-area sizes (`env(safe-area-inset-*)`, 0 on screens
+ *   without them), so the header sits below the island and nothing is hidden behind the
+ *   home-indicator strip or, in landscape, the camera cut-out.
  */
 .app {
+  --page-pad: var(--space-2);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  height: 100dvh;
+  height: var(--app-height, 100dvh);
   max-width: 48rem;
   margin: 0 auto;
-  padding: var(--space-2);
+  padding: calc(var(--page-pad) + env(safe-area-inset-top, 0px))
+    calc(var(--page-pad) + env(safe-area-inset-right, 0px))
+    calc(var(--page-pad) + var(--safe-bottom))
+    calc(var(--page-pad) + env(safe-area-inset-left, 0px));
+  transform: translateY(var(--app-offset, 0px));
+}
+
+/* The keyboard covers the home-indicator strip, so its padding would only leave a gap. */
+:global(:root[data-keyboard-open]) .app {
+  --safe-bottom: 0px;
 }
 
 @media (min-width: 30rem) {
   .app {
+    --page-pad: var(--space-4);
+
     gap: var(--space-4);
-    padding: var(--space-4);
   }
 }
 

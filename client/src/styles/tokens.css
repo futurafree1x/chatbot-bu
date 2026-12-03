@@ -22,6 +22,18 @@
    */
   --color-page-bg: light-dark(#f3e2cf, #120403);
 
+  /*
+   * The background picture's top and bottom edge colours (an average of the outer 3% of each
+   * picture, measured), for each theme and crop. Safari on iOS 26 fills the strips above and
+   * below the page (around the Dynamic Island and the home indicator) with a solid colour it
+   * picks up from the page instead of showing the picture there, so these make the strips
+   * blend into it (see global.css). No text sits on them.
+   */
+  --color-edge-top-tall: light-dark(#5f1109, #0e0101);
+  --color-edge-bottom-tall: light-dark(#3a080d, #180106);
+  --color-edge-top-wide: light-dark(#8a3429, #521f19);
+  --color-edge-bottom-wide: light-dark(#571517, #33070d);
+
   /* Solid panels that hold text. */
   --color-surface: light-dark(#fffaf3, #1f0b07);
   --color-surface-alt: light-dark(#fbe7d4, #341610);
