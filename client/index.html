@@ -10,13 +10,16 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!--
-      interactive-widget=resizes-content: when the on-screen keyboard opens, the page shrinks
-      to the space left above it, so the message box stays visible (NFR-4). Safari ignores it;
-      there the browser scrolls the focused text box into view instead.
+      - interactive-widget=resizes-content: when the on-screen keyboard opens, the page shrinks
+        to the space left above it, so the message box stays visible (NFR-4). Safari ignores
+        it; there `useVisibleViewport` does the same job.
+      - viewport-fit=cover: the page draws edge to edge, under the iPhone's status bar and
+        Dynamic Island, so the background photo fills the screen. The app's padding keeps
+        the header clear of them (env(safe-area-inset-*), App.module.css).
     -->
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <!-- Lets the browser paint the right background (light or dark) before the CSS loads. -->
     <meta name="color-scheme" content="light dark" />

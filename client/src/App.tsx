@@ -2,6 +2,7 @@
  * @file Root component of the client. It owns the colour theme and lays out the page: the
  * header on top, the conversation in the middle and the message box at the bottom.
  */
+import { useState } from 'react';
 import { api as defaultApi, type ChatApi } from './api';
 import styles from './App.module.css';
 import { ChatInput } from './components/ChatInput/ChatInput';
@@ -10,6 +11,8 @@ import { MessageList } from './components/MessageList/MessageList';
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
 import { useStickToBottom } from './hooks/useStickToBottom';
+import { usePreventPageDrag } from './hooks/usePreventPageDrag';
+import { useVisibleViewport } from './hooks/useVisibleViewport';
 import { useTheme } from './hooks/useTheme';
 
 /** Props for {@link App}. */
@@ -33,14 +36,22 @@ export interface AppProps {
  * Layout (NFR-4): the page is exactly one screen tall. The header and the message box stay
  * put and only the conversation scrolls, so the message box is always visible, even with a
  * phone's on-screen keyboard open. The conversation stays at its newest message unless the
- * user scrolls up (FR 4.4), and keeps its place across a visit to the Sources page.
+ * user scrolls up (FR 4.4), and keeps its place across a visit to another page, as does any
+ * half-written message (FR 1.7).
  */
 export function App({ api = defaultApi, typingDelay }: AppProps) {
   const { theme, toggleTheme } = useTheme();
+  // Keeps the app inside the visible screen when the phone keyboard opens, and stops the
+  // page itself being dragged around (NFR-4).
+  useVisibleViewport();
+  usePreventPageDrag();
   const currentPage = useCurrentPage();
   const conversation = useConversation(api, { typingDelay });
   // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
   const { scrollRef, scrollToBottom } = useStickToBottom();
+  // The unsent message, kept here so it survives a visit to any other page (FR 1.7). In
+  // React state only, so a refresh still starts afresh and nothing is stored (FR 4.5, NFR-23).
+  const [draft, setDraft] = useState('');
 
   /**
    * Sends the user's message and jumps back to the newest message, even if they had
@@ -74,6 +85,8 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
               <ChatInput
                 onSend={handleSend}
                 canSend={conversation.status === 'ready' && !conversation.isTyping}
+                draft={draft}
+                onDraftChange={setDraft}
               />
             </div>
           </>
