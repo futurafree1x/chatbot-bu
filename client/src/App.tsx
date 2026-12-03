@@ -4,10 +4,12 @@
  */
 import { api as defaultApi, type ChatApi } from './api';
 import styles from './App.module.css';
+import { ChatInput } from './components/ChatInput/ChatInput';
 import { Header } from './components/Header/Header';
 import { MessageList } from './components/MessageList/MessageList';
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
+import { useStickToBottom } from './hooks/useStickToBottom';
 import { useTheme } from './hooks/useTheme';
 
 /** Props for {@link App}. */
@@ -30,12 +32,25 @@ export interface AppProps {
  *
  * Layout (NFR-4): the page is exactly one screen tall. The header and the message box stay
  * put and only the conversation scrolls, so the message box is always visible, even with a
- * phone's on-screen keyboard open.
+ * phone's on-screen keyboard open. The conversation stays at its newest message unless the
+ * user scrolls up (FR 4.4), and keeps its place across a visit to the Sources page.
  */
 export function App({ api = defaultApi, typingDelay }: AppProps) {
   const { theme, toggleTheme } = useTheme();
   const currentPage = useCurrentPage();
   const conversation = useConversation(api, { typingDelay });
+  // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
+  const { scrollRef, scrollToBottom } = useStickToBottom();
+
+  /**
+   * Sends the user's message and jumps back to the newest message, even if they had
+   * scrolled up, so they see their message and Jimi's reply.
+   * @param text The message, already trimmed by the message box.
+   */
+  const handleSend = (text: string) => {
+    scrollToBottom();
+    conversation.send(text);
+  };
 
   return (
     <div className={styles.app}>
@@ -47,12 +62,19 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
              * The scrolling part. `tabIndex={0}` lets keyboard users focus it and scroll with
              * the arrow keys (WCAG SC 2.1.1).
              */}
-            <section className={styles.conversation} aria-label="Conversation" tabIndex={0}>
+            <section
+              ref={scrollRef}
+              className={styles.conversation}
+              aria-label="Conversation"
+              tabIndex={0}
+            >
               <MessageList messages={conversation.messages} isTyping={conversation.isTyping} />
             </section>
-            {/* Step 6 puts the message box in here. */}
             <div className={styles.composer}>
-              <p>The message box will appear here.</p>
+              <ChatInput
+                onSend={handleSend}
+                canSend={conversation.status === 'ready' && !conversation.isTyping}
+              />
             </div>
           </>
         ) : (

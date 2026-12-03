@@ -18,8 +18,31 @@
 }
 
 /*
+ * A bubble with its time underneath, lined up on the speaker's side. The width limit is here
+ * so the time can never stick out past the bubble's column.
+ */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: min(80%, 32rem);
+}
+
+.rowUser .stack {
+  align-items: flex-end;
+}
+
+/* The stack already limits the width; the bubble's own limit is for the typing indicator. */
+.stack > p {
+  max-width: 100%;
+}
+
+/*
  * The bubble. Long words and links wrap instead of making the page scroll sideways (NFR-4),
- * and line breaks in the text are kept.
+ * and line breaks in the text are kept. `pre-line` (not `pre-wrap`) drops the space at the
+ * end of each wrapped line, so a bubble can be fitted to its longest line exactly
+ * (useFitBubbleToText); runs of spaces show as one.
  *
  * Corners: one corner is tighter, pointing at the speaker (Jimi's top-left, beside his
  * avatar; the user's top-right). The bubbles scroll past the panel's corners rather than
@@ -31,7 +54,7 @@
   margin: 0;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-lg);
-  white-space: pre-wrap;
+  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
@@ -49,19 +72,14 @@
 }
 
 /*
- * The time, in the bubble's bottom-right corner (FR 4.9). Floating it right after the text
- * puts it on the last line when there is room, and on a line of its own when there isn't,
- * the way most messaging apps do it.
+ * The time, just under the bubble (FR 4.9), indented to line up with the bubble's text.
+ * Muted text on the panel surface, checked at 4.5:1 in tokens.test.ts.
  */
 .time {
-  float: right;
-  margin: 0.35em 0 -0.15em var(--space-3);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-/* Muted on Jimi's bubbles (text-muted on surface-alt is checked at 4.5:1). */
-.bubbleJimi .time {
+  margin-top: var(--space-1);
+  padding-inline: var(--space-3);
   color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
 }

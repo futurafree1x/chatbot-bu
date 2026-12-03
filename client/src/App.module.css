@@ -47,8 +47,16 @@
   box-shadow: var(--shadow-panel);
 }
 
-/* A flex column so the message list can sit at the bottom (see MessageList.module.css). */
+/*
+ * A flex column so the message list can sit at the bottom (see MessageList.module.css).
+ *
+ * `position: relative` makes this panel the containing block for the visually hidden
+ * "Jimi:"/"You:" labels in the bubbles (they are `position: absolute`, see global.css).
+ * Without it they are placed relative to the page, so labels of messages scrolled out of
+ * view below the panel stretch the page and make the whole page scrollable (NFR-4).
+ */
 .conversation {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -56,13 +64,14 @@
   overflow-y: auto;
   /* Stops scrolling at the end of the list from scrolling the page behind it on phones. */
   overscroll-behavior: contain;
-  padding: var(--space-4);
+  /* The same gap from the panel's edge as the header's, so Jimi's avatars line up with it. */
+  padding: var(--panel-pad);
 }
 
 /*
- * The conversation and the message box touch the panel's edges (no gap), so by the nested
- * radius rule (tokens.css) their outer corners use the panel's own radius. That keeps the
- * conversation's focus ring, drawn just inside its edge, following the panel's curve.
+ * The conversation touches the panel's top edge (no gap), so by the nested radius rule
+ * (tokens.css) its top corners use the panel's own radius. That keeps its focus ring, drawn
+ * just inside its edge, following the panel's curve.
  */
 .conversation {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -77,15 +86,16 @@
   outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
+/*
+ * The message box sits straight on the panel, with no band or divider of its own. Padding on
+ * three sides only: the conversation's bottom padding already separates it from the last
+ * message. Its field sits `--panel-pad` from the panel's bottom corners (ChatInput.module.css).
+ */
 .composer {
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   flex: none;
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-border);
-  background-color: var(--color-surface-alt);
+  padding: 0 var(--panel-pad) var(--panel-pad);
 }
 
-.conversation p,
-.composer p {
+.conversation p {
   margin: 0;
 }
