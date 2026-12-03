@@ -3,11 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ChatInput } from './ChatInput';
 
-function renderInput(props: { canSend?: boolean } = {}) {
+function renderInput(props: { canSend?: boolean; draft?: string } = {}) {
   const onSend = vi.fn();
-  render(<ChatInput onSend={onSend} {...props} />);
+  const onDraftChange = vi.fn();
+  render(<ChatInput onSend={onSend} onDraftChange={onDraftChange} {...props} />);
   return {
     onSend,
+    onDraftChange,
     box: screen.getByRole('textbox', { name: 'Message to Jimi' }),
     sendButton: screen.getByRole('button', { name: 'Send' }),
   };
@@ -45,6 +47,18 @@ describe('ChatInput', () => {
     await userEvent.type(box, 'Hello');
     await userEvent.pointer({ keys: '[TouchA]', target: sendButton });
     expect(box).toHaveFocus();
+  });
+
+  it('starts from the saved draft and reports every change, so nothing typed is lost (FR 1.7)', async () => {
+    const { box, onDraftChange } = renderInput({ draft: 'Where did' });
+    expect(box).toHaveValue('Where did');
+    expect(box).toHaveAccessibleDescription('91 characters left');
+
+    await userEvent.type(box, ' you grow up?');
+    expect(onDraftChange).toHaveBeenLastCalledWith('Where did you grow up?');
+
+    await userEvent.type(box, '{Enter}');
+    expect(onDraftChange).toHaveBeenLastCalledWith(''); // sent, so nothing left to keep
   });
 
   it('will not send an empty or whitespace-only message (FR 1.3)', async () => {

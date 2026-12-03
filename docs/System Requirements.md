@@ -2,7 +2,7 @@
 
 ## Functional requirements
 
-There are 39 functional requirements in seven groups: 23 Must, 14 Should and 2 Could. Endpoint paths are working names.
+There are 40 functional requirements in seven groups: 23 Must, 14 Should and 3 Could. Endpoint paths are working names.
 
 | ID | Requirement | Rationale | Priority | Verification | Source |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -13,6 +13,7 @@ There are 39 functional requirements in seven groups: 23 Must, 14 Should and 2 C
 | 1.4 | The system shall send the message when the user presses Enter or selects the Send button. | Matches how people use messaging apps. | Must | E2E | Comparable apps |
 | 1.5 | The system shall reveal two suggested questions when the user selects a "Need ideas?" button. | Suggestions are optional, so they stay hidden until asked for. | Should | E2E | Team decision |
 | 1.6 | The system shall send a suggested question as the user's message when the user selects it. | Lets users start without typing. | Should | E2E | Team decision |
+| 1.7 | The system shall keep the unsent text in the message box when the user moves to another page of the app and back, held in memory only. | Users don't lose a half-written question by visiting another page. | Could | Component, E2E | Team decision; NFR-23 |
 | **2\. Response matching** |  |  |  |  |  |
 | 2.1 | The backend shall match each message to an intent in the JSON dialogue data using the team's own keyword-matching logic. | The core conversation must not use an LLM. | Must | Unit | Brief |
 | 2.2 | The backend shall pick each reply at random from the matched intent's reply variants, weighted by the probability set for each variant. | Repeat questions get varied answers, e.g. favourite guitar: Stratocaster 70%, "whatever's around" 30%. | Must | Unit | Team decision |
