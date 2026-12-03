@@ -10,6 +10,9 @@ import { useEffect } from 'react';
  */
 export const KEYBOARD_THRESHOLD_PX = 150;
 
+/** Above this zoom level the page counts as pinch- or double-tap-zoomed, not at normal size. */
+export const ZOOMED_SCALE = 1.01;
+
 /**
  * True when the focused element is a text field, the only time a phone shows its keyboard.
  * @param el The focused element.
@@ -45,8 +48,15 @@ function isTextField(el: Element | null): boolean {
  * - Closing the keyboard: Safari only reports the bigger space once the keyboard has gone, so
  *   the chat grew back late. The keyboard closes because the text box loses focus, so the
  *   app goes back to full height the moment that happens, while the keyboard slides away.
- * - Pinch-zoom also shrinks the visible area, but the app must stay page-sized then, so the
- *   person can zoom in and move around it.
+ * - Zooming in also shrinks the visible area, but the app must stay page-sized then, so the
+ *   person can move around it. A zoomed view is therefore never taken for the keyboard
+ *   (rapid taps on the message box used to zoom the page and squash the app to the top).
+ * - Safety net: the page itself must never be scrolled, and if it has been, it is put back
+ *   straight away, typing or not. When a text box is focused without the stand-in trick
+ *   (`useFocusWithoutPan`), Safari scrolls the page to show it, and while the keyboard is
+ *   open iPhones let pinned elements scroll with the page, so the app slid up until the
+ *   message box sat at the top of the screen. Scrolling back leaves the app exactly over
+ *   the space above the keyboard, where the message box is visible, so Safari is satisfied.
  *
  * Updates happen at most once per animation frame: Safari can fire several events in one
  * frame while the keyboard slides, and moving the app once per frame is smoother.
@@ -59,9 +69,12 @@ export function useVisibleViewport() {
     const root = document.documentElement;
 
     const update = () => {
+      const typing = isTextField(document.activeElement);
+      const zoomed = viewport.scale > ZOOMED_SCALE;
+      // First, so the position read below is the one after scrolling back.
+      if (!zoomed && (window.scrollX !== 0 || window.scrollY !== 0)) window.scrollTo(0, 0);
       const keyboardOpen =
-        isTextField(document.activeElement) &&
-        window.innerHeight - viewport.height > KEYBOARD_THRESHOLD_PX;
+        typing && !zoomed && window.innerHeight - viewport.height > KEYBOARD_THRESHOLD_PX;
       const height = keyboardOpen ? viewport.height : window.innerHeight;
       root.style.setProperty('--app-height', `${height}px`);
       root.style.setProperty('--app-offset', `${keyboardOpen ? viewport.offsetTop : 0}px`);

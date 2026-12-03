@@ -85,7 +85,8 @@ function limitBand(remaining: number): number {
  *   (WCAG SC 1.4.1).
  * - Screen readers (NFR-3): the box has a label, its description says how many characters
  *   are left, and a hidden live region speaks up only as the limit gets close.
- * - After sending, the box is cleared and keeps the focus, ready for the next question.
+ * - After sending, the box is cleared and keeps the focus, ready for the next question
+ *   (but a finger on Send doesn't reopen a phone keyboard that was put away).
  * - On iPhones, tapping the box opens the keyboard without the page jumping
  *   (`useFocusWithoutPan`).
  */
@@ -116,11 +117,18 @@ export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
   }
 
   /** Sends the message if allowed, then clears the box and keeps the focus in it. */
+  // Whether to put the focus back in the box after sending. Yes for Enter, a mouse or the
+  // keyboard; for a finger on the Send button only if the box was already focused. On a
+  // phone with the keyboard put away, focusing the box from code reopened the keyboard
+  // without the iPhone trick (`useFocusWithoutPan`), and Safari slid the page.
+  const refocusAfterSend = useRef(true);
+
   function send() {
     if (!sendEnabled) return;
     onSend(text.trim());
     update('');
-    boxRef.current?.focus();
+    if (refocusAfterSend.current) boxRef.current?.focus();
+    refocusAfterSend.current = true;
   }
 
   function handleSubmit(event: FormEvent) {
@@ -186,6 +194,10 @@ export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
           disabled={!sendEnabled}
           aria-label="Send"
           title="Send"
+          onPointerDown={(event) => {
+            refocusAfterSend.current =
+              event.pointerType !== 'touch' || document.activeElement === boxRef.current;
+          }}
         >
           <SendIcon />
         </button>

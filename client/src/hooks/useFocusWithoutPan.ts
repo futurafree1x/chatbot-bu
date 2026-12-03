@@ -3,12 +3,17 @@
  * sliding the whole page up first.
  */
 import { useEffect, useRef, type RefObject } from 'react';
-import { KEYBOARD_THRESHOLD_PX } from './useVisibleViewport';
+import { KEYBOARD_THRESHOLD_PX, ZOOMED_SCALE } from './useVisibleViewport';
 
 /** How long the app's glide into the space above the keyboard takes (App.module.css), in ms. */
 export const SETTLE_MS = 350;
 /** Hand over anyway after this long, e.g. when a hardware keyboard means none appears, in ms. */
 export const GIVE_UP_MS = 1200;
+/**
+ * How far a finger may move during a tap, in pixels. Quick taps often wobble a pixel or two,
+ * and treating that as a scroll skipped the trick, which let Safari slide the page.
+ */
+export const TAP_SLOP_PX = 10;
 
 /** True on iPhones and iPads, where Safari slides the page instead of resizing it. */
 export function isAppleTouchDevice(): boolean {
@@ -65,17 +70,32 @@ export function useFocusWithoutPan(
     document.body.append(standIn);
 
     let dragged = false;
+    let startX = 0;
+    let startY = 0;
     let cancelHandOver = () => {};
 
-    const onTouchStart = () => {
+    const onTouchStart = (event: TouchEvent) => {
       dragged = false;
+      startX = event.touches[0]?.clientX ?? 0;
+      startY = event.touches[0]?.clientY ?? 0;
     };
-    const onTouchMove = () => {
-      dragged = true;
+    const onTouchMove = (event: TouchEvent) => {
+      const finger = event.touches[0];
+      if (!finger) return;
+      if (Math.hypot(finger.clientX - startX, finger.clientY - startY) > TAP_SLOP_PX) {
+        dragged = true;
+      }
     };
+    const keyboardIsOpen = () =>
+      viewport.scale <= ZOOMED_SCALE &&
+      window.innerHeight - viewport.height > KEYBOARD_THRESHOLD_PX;
+
     const onTouchEnd = (event: TouchEvent) => {
-      // Already typing (tap to move the cursor), or the finger was scrolling: leave it be.
-      if (dragged || document.activeElement === box) return;
+      // Already typing with the keyboard up (a tap to move the cursor), the finger was
+      // scrolling, or other fingers are still down (a pinch): leave it be. A box that still
+      // has focus after the keyboard was put away gets the trick too.
+      const typing = document.activeElement === box && keyboardIsOpen();
+      if (dragged || event.touches.length > 0 || typing) return;
       event.preventDefault();
       cancelHandOver();
       standIn.value = '';
@@ -94,12 +114,15 @@ export function useFocusWithoutPan(
       };
       // Wait for the keyboard, then for the app's glide into the space above it.
       const onResize = () => {
-        if (window.innerHeight - viewport.height <= KEYBOARD_THRESHOLD_PX) return;
+        if (!keyboardIsOpen()) return;
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(handOver, SETTLE_MS);
       };
       const giveUpTimer = window.setTimeout(handOver, GIVE_UP_MS);
       viewport.addEventListener('resize', onResize);
+      // A quick second tap while the stand-in still has focus: the keyboard is already up,
+      // so no new resize will come. Start the settle wait now instead of waiting to give up.
+      onResize();
       cancelHandOver = () => {
         viewport.removeEventListener('resize', onResize);
         window.clearTimeout(settleTimer);

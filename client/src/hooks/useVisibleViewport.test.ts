@@ -5,6 +5,7 @@ import { useVisibleViewport } from './useVisibleViewport';
 /** A stand-in for `window.visualViewport`, which jsdom doesn't have. */
 class FakeViewport extends EventTarget {
   height = 800;
+  scale = 1;
   offsetTop = 0;
   /** Changes the visible area, as a browser would, and fires the matching event. */
   set(height: number, offsetTop: number) {
@@ -93,6 +94,33 @@ describe('useVisibleViewport (NFR-4)', () => {
     viewport.set(400, 150); // zoomed in 2x and panned down
     expect(root.style.getPropertyValue('--app-height')).toBe('800px');
     expect(root.style.getPropertyValue('--app-offset')).toBe('0px');
+  });
+
+  it('never takes a zoomed-in view for the keyboard, even while typing', () => {
+    renderHook(() => useVisibleViewport());
+    focusTextBox();
+    viewport.scale = 2; // a double tap zoomed the page
+    viewport.set(400, 150);
+    expect(root.style.getPropertyValue('--app-height')).toBe('800px');
+    expect(root).not.toHaveAttribute('data-keyboard-open');
+  });
+
+  it('puts the page back even while typing, so the app never slides up with it', () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal('scrollTo', scrollTo);
+    renderHook(() => useVisibleViewport());
+    focusTextBox();
+    vi.stubGlobal('scrollY', 290); // Safari scrolled the page to show the box
+    viewport.set(450, 0);
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('puts the page back if it was scrolled while nobody is typing', () => {
+    const scrollTo = vi.fn();
+    vi.stubGlobal('scrollTo', scrollTo);
+    vi.stubGlobal('scrollY', 120);
+    renderHook(() => useVisibleViewport());
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
   it('removes everything it set when the app goes away', () => {

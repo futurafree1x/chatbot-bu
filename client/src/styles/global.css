@@ -30,6 +30,12 @@ html {
   background-color: var(--color-page-bg);
   /* Stop phones enlarging text on rotation; users can still zoom. */
   text-size-adjust: 100%;
+  /*
+   * No double-tap-to-zoom: quick taps on the message box used to zoom the page on iPhones,
+   * which squashed the app. Pinch-zoom still works (WCAG SC 1.4.4), and taps no longer wait
+   * to see if a second tap follows.
+   */
+  touch-action: manipulation;
 }
 
 /*

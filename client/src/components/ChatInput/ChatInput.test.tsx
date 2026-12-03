@@ -31,6 +31,22 @@ describe('ChatInput', () => {
     expect(box).toHaveFocus();
   });
 
+  it("doesn't reopen a phone keyboard that was put away when Send is tapped", async () => {
+    const { onSend, box, sendButton } = renderInput();
+    await userEvent.type(box, 'Hello');
+    box.blur(); // the keyboard was put away
+    await userEvent.pointer({ keys: '[TouchA]', target: sendButton });
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('Hello');
+    expect(box).not.toHaveFocus();
+  });
+
+  it('keeps the focus in the box when Send is tapped while typing', async () => {
+    const { box, sendButton } = renderInput();
+    await userEvent.type(box, 'Hello');
+    await userEvent.pointer({ keys: '[TouchA]', target: sendButton });
+    expect(box).toHaveFocus();
+  });
+
   it('will not send an empty or whitespace-only message (FR 1.3)', async () => {
     const { onSend, box, sendButton } = renderInput();
     expect(sendButton).toBeDisabled();
