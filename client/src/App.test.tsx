@@ -13,6 +13,26 @@ function renderApp(api: ChatApi = createMockApi({ latencyMs: 0 })) {
   return render(<App api={api} typingDelay={noDelay} />);
 }
 
+/**
+ * The mock API, but `start()` or `sendMessage()` waits until the test calls the matching
+ * `release` function, so the test can look at the page while Jimi is typing.
+ */
+function heldApi() {
+  const mock = createMockApi({ latencyMs: 0 });
+  let releaseStart!: () => void;
+  let releaseReply!: () => void;
+  const startGate = new Promise<void>((resolve) => (releaseStart = resolve));
+  const api: ChatApi = {
+    ...mock,
+    start: () => startGate.then(() => mock.start()),
+    sendMessage: (request) =>
+      new Promise<void>((resolve) => (releaseReply = resolve)).then(() =>
+        mock.sendMessage(request),
+      ),
+  };
+  return { api, releaseStart: () => releaseStart(), releaseReply: () => releaseReply() };
+}
+
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   window.location.hash = '';
@@ -68,6 +88,43 @@ describe('App', () => {
 
     const log = await screen.findByRole('log', { name: 'Messages' });
     expect(log).toHaveTextContent(/Hey, how's it going/);
+  });
+
+  it('sends a message and shows Jimi typing, then his reply (FR 1.4, FR 4.3, FR 5.2)', async () => {
+    const { api, releaseStart, releaseReply } = heldApi();
+    renderApp(api);
+    const log = screen.getByRole('log', { name: 'Messages' });
+    releaseStart();
+    await screen.findByText(/Hey, how's it going/);
+
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+    await userEvent.type(box, 'What guitar do you play?{Enter}');
+
+    expect(log).toHaveTextContent('You: What guitar do you play?');
+    expect(log).toHaveTextContent(/Jimi is typing/);
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+
+    releaseReply();
+    expect(await screen.findByText(/Stratocaster flipped upside down/)).toBeVisible();
+    expect(log).not.toHaveTextContent(/Jimi is typing/);
+  });
+
+  it('lets the user type, but not send, while Jimi is typing (FR 6.2)', async () => {
+    const { api, releaseStart } = heldApi();
+    renderApp(api);
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+    const sendButton = screen.getByRole('button', { name: 'Send' });
+
+    // Jimi is still typing his greeting.
+    await userEvent.type(box, 'Hello{Enter}');
+    expect(box).toHaveValue('Hello');
+    expect(sendButton).toBeDisabled();
+
+    releaseStart();
+    await screen.findByText(/Hey, how's it going/);
+    expect(sendButton).toBeEnabled();
+    await userEvent.type(box, '{Enter}');
+    expect(screen.getByRole('log', { name: 'Messages' })).toHaveTextContent('You: Hello');
   });
 
   it('switches the whole page theme from the toggle (FR 4.6)', async () => {

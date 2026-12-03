@@ -60,6 +60,13 @@
   --space-6: 1.5rem;
 
   /*
+   * Padding inside the header band and the chat panel, so the gap from a panel's edge to its
+   * content is the same everywhere: header edge to avatar, chat panel edge to Jimi's avatar,
+   * and the message area's edge to the message field. Wider on desktop (see below).
+   */
+  --panel-pad: var(--space-2);
+
+  /*
    * Shapes.
    *
    * Nested border radius rule (used everywhere in the UI): when a rounded element sits inside
@@ -78,6 +85,12 @@
   --radius-pill: 999px;
   --focus-ring-width: 3px;
 
+  /*
+   * Thickness of every visible outline, taken from the theme switch's track: the switch, the
+   * message field and the drop-down menu (and the menu's current-page marker).
+   */
+  --border-width: 2px;
+
   /* Lifts the solid panels off the photo. */
   --shadow-panel: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
 
@@ -92,4 +105,11 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+/* Desktop: a little more room inside the panels (see --panel-pad above). */
+@media (min-width: 48rem) {
+  :root {
+    --panel-pad: var(--space-3);
+  }
 }

@@ -2,17 +2,18 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, type ChatApi } from '../api';
 import {
+  addDiscussedIntent,
   randomTypingDelay,
   TYPING_MAX_MS,
   TYPING_MIN_MS,
   useConversation,
 } from './useConversation';
 
-/** A fake API whose `start()` the test controls. */
-function fakeApi(start: ChatApi['start']): ChatApi {
+/** A fake API whose `start()` (and optionally `sendMessage()`) the test controls. */
+function fakeApi(start: ChatApi['start'], sendMessage: ChatApi['sendMessage'] = vi.fn()): ChatApi {
   return {
     start,
-    sendMessage: vi.fn(),
+    sendMessage,
     getSuggestions: vi.fn(),
     getSources: vi.fn(),
   };
@@ -45,7 +46,7 @@ describe('useConversation', () => {
   it('starts with Jimi typing and no messages', () => {
     const api = fakeApi(() => new Promise(() => {}));
     const { result } = renderHook(() => useConversation(api, { typingDelay: noDelay }));
-    expect(result.current).toEqual({ messages: [], status: 'loading', isTyping: true });
+    expect(result.current).toMatchObject({ messages: [], status: 'loading', isTyping: true });
   });
 
   it("shows Jimi's greeting from the server, stamped when it appears (FR 4.1, FR 4.9)", async () => {
@@ -97,5 +98,146 @@ describe('useConversation', () => {
     resolve(START);
     await Promise.resolve();
     expect(result.current.messages).toEqual([]);
+  });
+});
+
+describe('addDiscussedIntent (FR 5.6)', () => {
+  it('adds a new intent at the end', () => {
+    expect(addDiscussedIntent(['a', 'b'], 'c')).toEqual(['a', 'b', 'c']);
+  });
+
+  it('moves an intent that comes up again to the end, without repeating it', () => {
+    expect(addDiscussedIntent(['a', 'b', 'c'], 'a')).toEqual(['b', 'c', 'a']);
+  });
+
+  it('keeps at most 100, dropping the oldest', () => {
+    const full = Array.from({ length: 100 }, (_, i) => `i${i}`);
+    const next = addDiscussedIntent(full, 'new');
+    expect(next).toHaveLength(100);
+    expect(next[0]).toBe('i1');
+    expect(next.at(-1)).toBe('new');
+  });
+});
+
+describe('useConversation: sending', () => {
+  /** Renders the hook and waits for the greeting, so the user can send. */
+  async function ready(sendMessage: ChatApi['sendMessage'], typingDelay = noDelay) {
+    const api = fakeApi(() => Promise.resolve(START), sendMessage);
+    const hook = renderHook(() => useConversation(api, { typingDelay }));
+    await waitFor(() => expect(hook.result.current.status).toBe('ready'));
+    return hook;
+  }
+
+  const reply = (intentId: string | null) =>
+    Promise.resolve({ reply: `Reply to ${intentId}`, intentId, areaId: null });
+
+  it("adds the user's message at once, then Jimi's reply after typing (FR 4.2, FR 4.3, FR 5.2)", async () => {
+    let answer!: (value: Awaited<ReturnType<ChatApi['sendMessage']>>) => void;
+    const sendMessage = vi.fn(() => new Promise<never>((r) => (answer = r as never)));
+    const { result } = await ready(sendMessage);
+
+    act(() => result.current.send('  Where did you grow up?  '));
+    expect(sendMessage).toHaveBeenCalledWith({
+      message: 'Where did you grow up?',
+      discussedIntentIds: [],
+    });
+    expect(result.current.isTyping).toBe(true);
+    expect(result.current.messages.at(-1)).toMatchObject({
+      author: 'user',
+      text: 'Where did you grow up?',
+    });
+
+    answer({ reply: 'Seattle, man.', intentId: 'childhood', areaId: null });
+    await waitFor(() => expect(result.current.isTyping).toBe(false));
+    expect(result.current.messages.map((m) => [m.author, m.text])).toEqual([
+      ['jimi', "Hey, I'm Jimi."],
+      ['user', 'Where did you grow up?'],
+      ['jimi', 'Seattle, man.'],
+    ]);
+  });
+
+  it('keeps "Jimi is typing" up for the typing time even when the server is faster (FR 4.3)', async () => {
+    const sendMessage = vi.fn(() => reply('a'));
+    let delay = 0;
+    const typingDelay = () => delay;
+    const { result } = await ready(sendMessage, typingDelay);
+
+    vi.useFakeTimers();
+    delay = 1500;
+    act(() => result.current.send('hi'));
+    await act(() => vi.advanceTimersByTimeAsync(1499));
+    expect(result.current.isTyping).toBe(true);
+    expect(result.current.messages).toHaveLength(2);
+
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current.isTyping).toBe(false);
+    expect(result.current.messages).toHaveLength(3);
+  });
+
+  it('sends the intents discussed so far with each message (FR 5.6)', async () => {
+    const intents = ['childhood', null, 'woodstock', 'childhood'];
+    const sendMessage = vi.fn<ChatApi['sendMessage']>(() => reply(intents.shift() ?? null));
+    const { result } = await ready(sendMessage);
+
+    for (let i = 0; i < 5; i++) {
+      act(() => result.current.send(`message ${i}`));
+      await waitFor(() => expect(result.current.isTyping).toBe(false));
+    }
+
+    expect(sendMessage.mock.calls.map(([request]) => request.discussedIntentIds)).toEqual([
+      [],
+      ['childhood'],
+      ['childhood'],
+      ['childhood', 'woodstock'],
+      ['woodstock', 'childhood'],
+    ]);
+  });
+
+  it('will not send a second message while a reply is on its way (FR 6.2)', async () => {
+    const sendMessage = vi.fn(() => new Promise<never>(() => {}));
+    const { result } = await ready(sendMessage);
+
+    act(() => {
+      result.current.send('first');
+      result.current.send('second');
+    });
+    expect(sendMessage).toHaveBeenCalledTimes(1);
+    expect(result.current.messages.filter((m) => m.author === 'user')).toHaveLength(1);
+  });
+
+  it('ignores empty, whitespace-only and too-long messages (FR 1.1, FR 1.3)', async () => {
+    const sendMessage = vi.fn(() => reply(null));
+    const { result } = await ready(sendMessage);
+
+    act(() => result.current.send(''));
+    act(() => result.current.send('   '));
+    act(() => result.current.send('a'.repeat(101)));
+    expect(sendMessage).not.toHaveBeenCalled();
+
+    act(() => result.current.send(` ${'a'.repeat(100)} `));
+    expect(sendMessage).toHaveBeenCalledOnce();
+  });
+
+  it('will not send before the greeting has arrived', () => {
+    const sendMessage = vi.fn();
+    const api = fakeApi(() => new Promise(() => {}), sendMessage);
+    const { result } = renderHook(() => useConversation(api, { typingDelay: noDelay }));
+    act(() => result.current.send('hello'));
+    expect(sendMessage).not.toHaveBeenCalled();
+  });
+
+  it('stops typing when a reply fails, so the user can send again (step 9 adds the error notice)', async () => {
+    const sendMessage = vi
+      .fn<ChatApi['sendMessage']>()
+      .mockRejectedValueOnce(new ApiError('timeout', 'too slow'))
+      .mockImplementation(() => reply(null));
+    const { result } = await ready(sendMessage);
+
+    act(() => result.current.send('first'));
+    await waitFor(() => expect(result.current.isTyping).toBe(false));
+    expect(result.current.messages.at(-1)).toMatchObject({ author: 'user', text: 'first' });
+
+    act(() => result.current.send('second'));
+    await waitFor(() => expect(result.current.messages.at(-1)?.author).toBe('jimi'));
   });
 });

@@ -121,6 +121,36 @@ textarea {
   outline-offset: 2px;
 }
 
+/*
+ * Scrollbars: thin, with a muted handle in the border colour on a see-through track, so they
+ * blend with the panels in both themes. `scrollbar-color` is inherited, so setting it once
+ * here covers the conversation and the message box. Phones show their own overlay scrollbars.
+ */
+:root {
+  scrollbar-color: var(--color-border) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+/* Safari doesn't support the two properties above yet, so it gets the older WebKit styling. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-pill);
+    background-color: var(--color-border);
+  }
+}
+
 /* Hidden visually but still read by screen readers. */
 .visually-hidden {
   position: absolute;

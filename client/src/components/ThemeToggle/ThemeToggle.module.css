@@ -18,14 +18,17 @@
   cursor: pointer;
 }
 
-/* The switch track. Its 2px border is the control's visible outline (WCAG SC 1.4.11). */
+/*
+ * The switch track. Its border is the control's visible outline (WCAG SC 1.4.11), and its
+ * thickness is the one every outline in the app uses (--border-width, tokens.css).
+ */
 .track {
   position: relative;
   display: inline-block;
   flex: none;
   width: 3rem;
   height: 1.75rem;
-  border: 2px solid currentColor;
+  border: var(--border-width) solid currentColor;
   border-radius: var(--radius-pill);
 }
 
