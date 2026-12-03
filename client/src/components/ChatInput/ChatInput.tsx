@@ -24,6 +24,13 @@ export interface ChatInputProps {
    * (FR 6.2). Send is disabled and Enter does nothing, but the user can keep typing.
    */
   canSend?: boolean;
+  /**
+   * Text to start with: the unsent message the user left when they went to another page
+   * (FR 1.7). Read once, when the box appears.
+   */
+  draft?: string;
+  /** Called with the box's text after every change, so the parent can keep it (FR 1.7). */
+  onDraftChange?: (text: string) => void;
 }
 
 /**
@@ -85,13 +92,16 @@ function limitBand(remaining: number): number {
  *   (WCAG SC 1.4.1).
  * - Screen readers (NFR-3): the box has a label, its description says how many characters
  *   are left, and a hidden live region speaks up only as the limit gets close.
+ * - Unsent text isn't lost by visiting another page: the box starts from `draft` and reports
+ *   every change through `onDraftChange`, and `App` keeps it while the box is off screen
+ *   (FR 1.7).
  * - After sending, the box is cleared and keeps the focus, ready for the next question
  *   (but a finger on Send doesn't reopen a phone keyboard that was put away).
  * - On iPhones, tapping the box opens the keyboard without the page jumping
  *   (`useFocusWithoutPan`).
  */
-export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
-  const [text, setText] = useState('');
+export function ChatInput({ onSend, canSend = true, draft = '', onDraftChange }: ChatInputProps) {
+  const [text, setText] = useState(draft);
   const [announcement, setAnnouncement] = useState('');
   const boxRef = useRef<HTMLTextAreaElement>(null);
   const ids = useId();
@@ -114,6 +124,7 @@ export function ChatInput({ onSend, canSend = true }: ChatInputProps) {
       setAnnouncement(limitAnnouncement(nextRemaining));
     }
     setText(oneLine);
+    onDraftChange?.(oneLine);
   }
 
   /** Sends the message if allowed, then clears the box and keeps the focus in it. */

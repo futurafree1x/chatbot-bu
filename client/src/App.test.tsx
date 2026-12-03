@@ -127,6 +127,22 @@ describe('App', () => {
     expect(screen.getByRole('log', { name: 'Messages' })).toHaveTextContent('You: Hello');
   });
 
+  it('keeps a half-written message across a visit to the Sources page (FR 1.7)', async () => {
+    renderApp();
+    await userEvent.type(screen.getByRole('textbox', { name: 'Message to Jimi' }), 'Where did');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Talk to Jimi Hendrix' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Sources' }));
+    await screen.findByRole('heading', { level: 1, name: 'Sources' });
+    expect(screen.queryByRole('textbox', { name: 'Message to Jimi' })).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sources' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Talk to Jimi Hendrix' }));
+    expect(await screen.findByRole('textbox', { name: 'Message to Jimi' })).toHaveValue(
+      'Where did',
+    );
+  });
+
   it('switches the whole page theme from the toggle (FR 4.6)', async () => {
     renderApp();
     expect(document.documentElement.dataset.theme).toBe('light');
