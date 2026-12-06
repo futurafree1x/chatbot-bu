@@ -4,7 +4,7 @@ export function findIntent(message: string, intents: Intent[]): Intent | undefin
   const words = message
     .toLowerCase()
     .replace(/['\u2019]/g, '') // remove apostrophes: ' and the curly ’ 
-    .split(/[^a-z0-9]+/)
+    .split(/[^a-z0-9]+/) // split words into anything that isnt a letter or a digit
     .filter((word) => word !== ''); // splits sentences by characters that aren't a letter or digits to find keywords
     
     const padded = ` ${words.join(' ')} `;
