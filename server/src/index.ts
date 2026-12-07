@@ -7,13 +7,13 @@ import {
   type StartResponse,
 } from '@hendrix/shared';
 import { loadDialogue } from './content/loadDialogue';
-import { findIntent } from './engine/findIntent';
+import { createMatcher } from './engine/createMatcher';
 import { pickVariant } from './engine/pickVariant';
 import { sendError } from './http/sendError';
 
 // Load and validate Jimi's dialogue before accepting any requests (FR 5.1, FR 5.5).
 const dialogue = loadDialogue();
-
+const matchIntent = createMatcher(dialogue.intents);
 const app = express();
 const PORT = 3001;
 
@@ -57,7 +57,7 @@ app.post(API_PATHS.messages, (req, res) => {
     return;
   }
 
-  const intent = findIntent(parsed.data.message, dialogue.intents);
+    const intent = matchIntent(parsed.data.message);
 
   const body: SendMessageResponse = intent
     ? { reply: pickVariant(intent.variants).text, intentId: intent.id, areaId: intent.area }
