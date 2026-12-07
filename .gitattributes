@@ -1,2 +1,5 @@
 # Keep LF line endings on every OS so Prettier checks pass on Windows too.
 * text=auto eol=lf
+
+# Except Windows batch files, which can misbehave without CRLF line endings.
+*.cmd text eol=crlf
