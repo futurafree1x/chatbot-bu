@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
     "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w client",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate:content": "npm run validate:content -w server",
     "format": "prettier --write ."
