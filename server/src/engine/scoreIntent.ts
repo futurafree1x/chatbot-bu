@@ -1,8 +1,9 @@
-import { Intent } from '@hendrix/shared';
+import type { Intent } from '@hendrix/shared';
 
 /**
- * Score how well intent matches a msg - each matched keyword adds 1 point per word
- * e.g. "little richard" scores two, "guitar" scores one
+ * Score how well intent matches a msg - each matched keyword adds
+ *  1 / (how many intents use that word) so rare specific keywords
+ * count for more than common ones
  */
 
 export function scoreIntent(
