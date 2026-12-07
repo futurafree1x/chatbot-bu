@@ -36,4 +36,15 @@ describe('scoreIntent', () => {
   it('only matches whole words', () => {
     expect(scoreIntent(toWords('this is history'), intentWith(['hi']))).toBe(0);
   });
+
+  it('makes a word worth less the more intents use it', () => {
+    const wordUse = new Map([
+      ['guitar', 4],
+      ['monterey', 1],
+    ]);
+    const message = toWords('why did you burn your guitar at monterey');
+
+    expect(scoreIntent(message, intentWith(['guitar']), wordUse)).toBe(0.25);
+    expect(scoreIntent(message, intentWith(['monterey']), wordUse)).toBe(1);
+  });
 });
