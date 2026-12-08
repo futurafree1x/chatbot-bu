@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import type { ChatMessage } from '../../types/chat';
 import { MessageList } from './MessageList';
 
@@ -34,5 +35,22 @@ describe('MessageList', () => {
     const items = within(screen.getByRole('list')).getAllByRole('listitem');
     expect(items).toHaveLength(3);
     expect(items[2]).toHaveTextContent(/^Jimi is typing/);
+  });
+
+  it("shows Jimi's error notice with Retry last when a request failed (FR 6.1)", async () => {
+    const onRetry = vi.fn();
+    render(<MessageList messages={[GREETING]} error="reply" onRetry={onRetry} />);
+    const items = within(screen.getByRole('list')).getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+    expect(items[1]).toHaveTextContent(/^Jimi: .*back in the box/);
+
+    await userEvent.click(within(items[1]).getByRole('button', { name: 'Retry' }));
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it('shows the typing indicator, not the notice, while a retry is on its way (FR 4.3, FR 6.1)', () => {
+    render(<MessageList messages={[GREETING]} error="greeting" isTyping />);
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+    expect(screen.getByRole('list')).toHaveTextContent(/Jimi is typing/);
   });
 });

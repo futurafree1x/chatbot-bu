@@ -1,0 +1,26 @@
+/*
+ * The Retry button, under the bubble where a message's time would be. The same pill as the
+ * crash screen's Reload button; --color-on-accent on --color-accent passes 4.5:1 in both
+ * themes (tokens.test.ts). At least 44 px tall for fingers (NFR-4, WCAG SC 2.5.8).
+ */
+.retry {
+  height: var(--target-min);
+  margin-top: var(--space-2);
+  padding: 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/*
+ * Disabled while the message box is empty or too long (Retry sends what is in it). As with
+ * Send, WCAG doesn't require contrast for disabled controls; fading it shows it can't be used.
+ */
+.retry:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -2,7 +2,8 @@
  * @file Root component of the client. It owns the colour theme and lays out the page: the
  * header on top, the conversation in the middle and the message box at the bottom.
  */
-import { useMemo, useState } from 'react';
+import { MESSAGE_MAX_LENGTH } from '@hendrix/shared';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { api as defaultApi, type ChatApi } from './api';
 import styles from './App.module.css';
 import { ChatInput } from './components/ChatInput/ChatInput';
@@ -39,6 +40,14 @@ export interface AppProps {
  * phone's on-screen keyboard open. The conversation stays at its newest message unless the
  * user scrolls up (FR 4.4), and keeps its place across a visit to another page, as does any
  * half-written message (FR 1.7).
+ *
+ * Errors (FR 6.1): when a request fails or takes longer than 5 seconds, Jimi says so in
+ * character, with a Retry button, where his reply would have gone, and his status dot shows
+ * him offline (FR 4.10). If his greeting failed, Retry loads it again. If a message got no
+ * reply, its bubble is taken away and its text put back in the message box (unless the user
+ * has already typed something new there). Send stays disabled until Retry works, and Retry
+ * sends whatever is in the box, so the user can fix the message first; Enter in the box
+ * does the same.
  */
 export function App({ api = defaultApi, typingDelay }: AppProps) {
   const { theme, toggleTheme } = useTheme();
@@ -47,12 +56,31 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
   useVisibleViewport();
   usePreventPageDrag();
   const currentPage = useCurrentPage();
-  const conversation = useConversation(api, { typingDelay });
-  // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
-  const { scrollRef, scrollToBottom } = useStickToBottom();
   // The unsent message, kept here so it survives a visit to any other page (FR 1.7). In
   // React state only, so a refresh still starts afresh and nothing is stored (FR 4.5, NFR-23).
   const [draft, setDraft] = useState('');
+  // A message that got no reply goes back in the box for a retry (FR 6.1), unless the user
+  // has started a new one while waiting, which is then the one Retry sends.
+  const restoreDraft = useCallback(
+    (text: string) => setDraft((current) => (current.trim() === '' ? text : current)),
+    [],
+  );
+  const conversation = useConversation(api, { typingDelay, onReplyFailed: restoreDraft });
+  // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
+  const { scrollRef, scrollToBottom } = useStickToBottom();
+  // The conversation panel, so Retry can hand the focus to it (see handleRetry).
+  const conversationPanel = useRef<HTMLElement | null>(null);
+  const conversationRef = useCallback(
+    (element: HTMLElement | null) => {
+      conversationPanel.current = element;
+      const stopSticking = scrollRef(element);
+      return () => {
+        conversationPanel.current = null;
+        stopSticking?.();
+      };
+    },
+    [scrollRef],
+  );
   // Whether the user has agreed to Spotify's cookies (FR 8.7). Here at the top so one answer
   // covers every song player and lasts across a visit to Sources; React state only, so a
   // refresh asks again and nothing is stored in the browser (NFR-23).
@@ -72,13 +100,33 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
     conversation.send(text);
   };
 
+  // Retry sends what is in the box, so it can't be used while that is empty or too long.
+  const trimmedDraft = draft.trim();
+  const draftSendable = trimmedDraft.length > 0 && trimmedDraft.length <= MESSAGE_MAX_LENGTH;
+
+  /**
+   * The error notice's Retry button (FR 6.1): loads the greeting again, or sends the message
+   * box's text and clears the box, as Send would. The button then disappears, so the focus
+   * moves to the conversation panel next to where it was, rather than being lost.
+   */
+  const handleRetry = () => {
+    if (conversation.status === 'error') {
+      conversation.retryGreeting();
+    } else {
+      if (!draftSendable) return;
+      handleSend(trimmedDraft);
+      setDraft('');
+    }
+    conversationPanel.current?.focus({ preventScroll: true });
+  };
+
   return (
     <div className={styles.app}>
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
         currentPage={currentPage}
-        online={conversation.status === 'ready'}
+        online={conversation.status === 'ready' && !conversation.replyFailed}
       />
       <main className={styles.chat}>
         {currentPage === 'chat' ? (
@@ -88,19 +136,32 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
              * the arrow keys (WCAG SC 2.1.1).
              */}
             <section
-              ref={scrollRef}
+              ref={conversationRef}
               className={styles.conversation}
               aria-label="Conversation"
               tabIndex={0}
             >
               <SpotifyConsentContext value={spotifyConsent}>
-                <MessageList messages={conversation.messages} isTyping={conversation.isTyping} />
+                <MessageList
+                  messages={conversation.messages}
+                  isTyping={conversation.isTyping}
+                  error={
+                    conversation.status === 'error'
+                      ? 'greeting'
+                      : conversation.replyFailed
+                        ? 'reply'
+                        : null
+                  }
+                  onRetry={handleRetry}
+                  retryDisabled={conversation.replyFailed && !draftSendable}
+                />
               </SpotifyConsentContext>
             </section>
             <div className={styles.composer}>
               <ChatInput
                 onSend={handleSend}
                 canSend={conversation.status === 'ready' && !conversation.isTyping}
+                sendButtonBlocked={conversation.replyFailed}
                 draft={draft}
                 onDraftChange={setDraft}
               />
