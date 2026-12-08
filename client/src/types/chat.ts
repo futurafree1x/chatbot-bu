@@ -19,6 +19,11 @@ export interface ChatMessage {
   author: Author;
   /** The message text. Always shown as plain text, never as HTML (NFR-13). */
   text: string;
+  /**
+   * For Jimi's replies: the intent the server answered with, or absent for a fallback reply.
+   * Used to stop suggesting questions that have already been answered (FR 1.5).
+   */
+  intentId?: string;
   /** Optional player attached to Jimi's reply. */
   spotifyEmbed?: SpotifyEmbed;
   /** When the user sent it, or when Jimi's reply appeared on screen (FR 4.9). */

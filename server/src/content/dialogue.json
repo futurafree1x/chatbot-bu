@@ -2001,5 +2001,71 @@
         }
       ]
     }
+  ],
+  "suggestions": [
+    {
+      "text": "Where were you born?",
+      "area": "life-story"
+    },
+    {
+      "text": "What was your childhood like?",
+      "area": "life-story"
+    },
+    {
+      "text": "What was your first guitar?",
+      "area": "life-story"
+    },
+    {
+      "text": "Why did you join the army?",
+      "area": "life-story"
+    },
+    {
+      "text": "What was Woodstock like?",
+      "area": "famous-gigs"
+    },
+    {
+      "text": "Why did you set your guitar on fire at Monterey?",
+      "area": "famous-gigs"
+    },
+    {
+      "text": "What was the Isle of Wight festival like?",
+      "area": "famous-gigs"
+    },
+    {
+      "text": "Where was your last concert?",
+      "area": "famous-gigs"
+    },
+    {
+      "text": "What guitar do you play?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "How do you play a right-handed guitar left-handed?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What is the Hendrix chord?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "How do you get that feedback sound?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What was your first album?",
+      "area": "music-albums"
+    },
+    {
+      "text": "Tell me about Electric Ladyland.",
+      "area": "music-albums"
+    },
+    {
+      "text": "What is Purple Haze about?",
+      "area": "music-albums"
+    },
+    {
+      "text": "How do you write songs?",
+      "area": "music-albums"
+    }
   ]
 }

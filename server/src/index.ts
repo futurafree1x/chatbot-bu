@@ -7,6 +7,7 @@ import {
   type StartResponse,
 } from '@hendrix/shared';
 import { loadDialogue } from './content/loadDialogue';
+import { suggestionsResponse } from './content/suggestionsResponse';
 import { createMatcher } from './engine/createMatcher';
 import { pickVariant } from './engine/pickVariant';
 import { sendError } from './http/sendError';
@@ -34,6 +35,13 @@ app.get(API_PATHS.start, (req, res) => {
     areas: dialogue.areas,
   };
   res.json(body);
+});
+
+// Every suggested question, tagged with the intent that answers it. Worked out once, at
+// start-up; the client shows them one at a time in random order (FR 1.5, FR 5.4).
+const suggestions = suggestionsResponse(dialogue, matchIntent);
+app.get(API_PATHS.suggestions, (req, res) => {
+  res.json(suggestions);
 });
 
 // One message in, one reply out (FR 5.2, FR 5.3, FR 5.6).

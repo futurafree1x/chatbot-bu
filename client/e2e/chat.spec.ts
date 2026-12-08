@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import {
   GREETING,
   START,
+  SUGGESTIONS,
   fakeServer,
   fakeSpotify,
   openChat,
@@ -343,4 +344,76 @@ test('gives up on a reply after 5 seconds and offers Retry (FR 6.1)', async ({ p
   // Enter in the box retries too.
   await box(page).press('Enter');
   await expect(log(page)).toContainText('Jimi: You said: Are you there?');
+});
+
+/** The placeholder or suggestion drawn over the empty message box (FR 1.5). */
+const boxHint = (page: Page) =>
+  page
+    .locator('form')
+    .filter({ has: box(page) })
+    .locator('[aria-hidden="true"]')
+    .first();
+const PLACEHOLDER = 'Message @jimi_hendrix42...';
+
+test('the empty box turns into a suggestion after 7.5 s, and Tab puts it in (FR 1.5, FR 1.6)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones have no Tab key; see the next test.');
+  await page.clock.install();
+  const server = await fakeServer(page);
+  await openChat(page);
+  await expect(boxHint(page)).toHaveText(PLACEHOLDER);
+
+  await page.clock.fastForward(7_500);
+  const pool = SUGGESTIONS.suggestions.map((s) => s.text);
+  await expect(boxHint(page)).not.toHaveText(PLACEHOLDER);
+  const suggestion = (await boxHint(page).textContent())!;
+  expect(pool).toContain(suggestion);
+
+  await box(page).focus();
+  await page.keyboard.press('Tab');
+  await expect(box(page)).toHaveValue(suggestion);
+  await expect(box(page)).toBeFocused();
+  expect(server.sent).toEqual([]);
+
+  // The user can change it before sending; then the box starts again from the placeholder.
+  await box(page).press('End');
+  await box(page).pressSequentially(' Really?');
+  await box(page).press('Enter');
+  await expect(log(page)).toContainText(`You: ${suggestion} Really?`);
+  await expect(boxHint(page)).toHaveText(PLACEHOLDER);
+});
+
+test('the "+" after the suggestion puts it in, on computers and touch screens (FR 1.6)', async ({
+  page,
+  isMobile,
+}) => {
+  await page.clock.install();
+  await fakeServer(page);
+  await openChat(page);
+  await page.clock.fastForward(7_500);
+
+  const use = page.getByRole('button', { name: /^Use suggestion: / });
+  await expect(use).toBeVisible();
+  const suggestion = (await use.getAttribute('aria-label'))!.replace('Use suggestion: ', '');
+  if (isMobile) {
+    await use.tap();
+  } else {
+    await use.click();
+    // With a mouse, the focus goes to the box, so Enter sends it.
+    await expect(box(page)).toBeFocused();
+  }
+  await expect(box(page)).toHaveValue(suggestion);
+});
+
+test('keeps the usual placeholder when the suggestions cannot be loaded (FR 1.5)', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await fakeServer(page, { suggestionsFail: true });
+  await openChat(page);
+  await page.clock.fastForward(7_500);
+  await expect(boxHint(page)).toHaveText(PLACEHOLDER);
+  await expect(retryButton(page)).toHaveCount(0);
 });
