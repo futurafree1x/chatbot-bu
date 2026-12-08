@@ -23,4 +23,15 @@ describe('createMatcher with the real dialogue', () => {
   ])('"$message" → $intentId', ({ message, intentId }) => {
     expect(match(message)?.id).toBe(intentId);
   });
+
+  it.each([
+    ['Tell me about Purple Haze', '0wJoRiX5K5BxlqZTolB2LD'],
+    ['Can you play Voodoo Child (Slight Return)?', '2AxCeJ6PSsBYiTckM0HLY7'],
+    ['Can you play Voodoo Chile?', '0auKlivXpm76wR63mMJ3pR'],
+    ['Play the song Are You Experienced', '02POyqtbrdmYQ3RxsTrYMD'],
+    ['Tell me about the album Are You Experienced', undefined],
+    ['Why did you set your guitar on fire at Monterey?', undefined],
+  ])('matches the Spotify track for "%s"', (message, trackId) => {
+    expect(match(message)?.spotifyTrackId).toBe(trackId);
+  });
 });

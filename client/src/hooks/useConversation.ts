@@ -177,7 +177,9 @@ export function useConversation(
               );
             }
             // Step 11 adds the topic progress (response.areaId) and the closing message.
-            setMessages((previous) => [...previous, newMessage('jimi', response.reply)]);
+            const reply = newMessage('jimi', response.reply);
+            if (response.spotifyEmbed) reply.spotifyEmbed = response.spotifyEmbed;
+            setMessages((previous) => [...previous, reply]);
           },
           () => {
             // Step 9 shows an in-character error and a Retry button here (FR 6.1). Until then

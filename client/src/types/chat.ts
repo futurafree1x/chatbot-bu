@@ -1,6 +1,7 @@
 /**
  * @file Types for the conversation shown on screen.
  */
+import type { SpotifyEmbed } from '@hendrix/shared';
 
 /** Who wrote a message. */
 export type Author = 'jimi' | 'user';
@@ -18,6 +19,8 @@ export interface ChatMessage {
   author: Author;
   /** The message text. Always shown as plain text, never as HTML (NFR-13). */
   text: string;
+  /** Optional player attached to Jimi's reply. */
+  spotifyEmbed?: SpotifyEmbed;
   /** When the user sent it, or when Jimi's reply appeared on screen (FR 4.9). */
   sentAt: Date;
 }
