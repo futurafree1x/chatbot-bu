@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createMockApi } from './api/mockApi';
 import type { ChatApi } from './api';
+import { createHttpApi } from './api/httpApi';
 
 /** No typing pause, so tests don't wait 1–3 s for each reply. */
 const noDelay = () => 0;
@@ -107,6 +108,37 @@ describe('App', () => {
     releaseReply();
     expect(await screen.findByText(/Stratocaster flipped upside down/)).toBeVisible();
     expect(log).not.toHaveTextContent(/Jimi is typing/);
+  });
+
+  it('shows a Spotify player and track link with the written song reply', async () => {
+    const trackId = '0wJoRiX5K5BxlqZTolB2LD';
+    const src = `https://open.spotify.com/embed/track/${trackId}?utm_source=oembed`;
+    const mock = createMockApi({ latencyMs: 0 });
+    const http = createHttpApi({
+      fetchFn: async () =>
+        Response.json({
+          reply: 'Purple Haze was our second British single.',
+          intentId: 'purple-haze',
+          areaId: 'music-albums',
+          spotifyEmbed: { src, title: 'Purple Haze' },
+        }),
+    });
+    renderApp({ ...mock, sendMessage: http.sendMessage });
+    await screen.findByText(/Hey, how's it going/);
+    expect(screen.queryByTitle(/Spotify player/)).toBeNull();
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Message to Jimi' }),
+      'Purple Haze{Enter}',
+    );
+    const player = await screen.findByTitle('Spotify player: Purple Haze');
+    expect(player.tagName).toBe('IFRAME');
+    expect(player).toHaveAttribute('src', src);
+    expect(screen.getByText('Purple Haze was our second British single.')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Open on Spotify: Purple Haze' })).toHaveAttribute(
+      'href',
+      `https://open.spotify.com/track/${trackId}`,
+    );
   });
 
   it('lets the user type, but not send, while Jimi is typing (FR 6.2)', async () => {

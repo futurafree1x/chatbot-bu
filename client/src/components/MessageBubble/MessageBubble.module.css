@@ -33,6 +33,39 @@
   align-items: flex-end;
 }
 
+.playerStack {
+  width: calc(100% - 2rem - var(--space-2));
+  max-width: 32rem;
+}
+
+.spotifyPlayer {
+  width: 100%;
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.spotifyPlayer iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+.spotifyPlayer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  color: var(--color-text);
+}
+
+/* Reclaim the avatar column on narrow screens so Spotify's 280px player can fit. */
+@media (max-width: 22rem) {
+  .spotifyPlayer {
+    width: calc(100% + 2rem + var(--space-2));
+    margin-inline-start: calc(-2rem - var(--space-2));
+  }
+}
+
 /* The stack already limits the width; the bubble's own limit is for the typing indicator. */
 .stack > p {
   max-width: 100%;

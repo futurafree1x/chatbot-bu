@@ -68,6 +68,7 @@ Response (200):
 | `reply` | Jimi's reply. |
 | `intentId` | The matched intent. `null` for the fallback redirect and the safety deflections (FR 2.5–2.7), so those never count as progress. |
 | `areaId` | The area of the matched intent, or `null`. The client marks this area as explored (FR 7.2). |
+| `spotifyEmbed` | *Optional.* A song player with `src` (an HTTPS Spotify track embed URL) and `title`. The server resolves the track ID configured on the matched dialogue intent using Spotify oEmbed and falls back to the standard track player URL if the lookup fails. |
 | `closing` | *Optional.* The one-off closing message (FR 7.3). |
 
 **When to send `closing`:** only when the areas covered by `discussedIntentIds` did **not** include every tracked area, and the areas covered by `discussedIntentIds` plus this reply's intent **do**. That rule fires exactly once per conversation, and the server needs no memory to apply it. The client also refuses to show it twice.

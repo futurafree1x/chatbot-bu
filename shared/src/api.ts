@@ -38,6 +38,15 @@ export const SendMessageRequestSchema = z.object({
     }),
 });
 
+export const SpotifyEmbedSchema = z.object({
+  src: z
+    .string()
+    .regex(/^https:\/\/open\.spotify\.com\/embed\/track\/[a-zA-Z0-9]{22}(\?utm_source=oembed)?$/),
+  title: z.string().trim().min(1),
+});
+
+export type SpotifyEmbed = z.infer<typeof SpotifyEmbedSchema>;
+
 /** Successful (200) response of `POST /api/messages`. */
 export const SendMessageResponseSchema = z.object({
   /** Jimi's reply, always plain text. */
@@ -46,6 +55,8 @@ export const SendMessageResponseSchema = z.object({
   intentId: Id.nullable(),
   /** The topic area of the matched intent, or null. Drives the progress UI (FR 7.2). */
   areaId: Id.nullable(),
+  /** Spotify player for the song discussed in this reply. */
+  spotifyEmbed: SpotifyEmbedSchema.optional(),
   /** One-off closing message, sent only on the reply that first covers every tracked area (FR 7.3). */
   closing: z.string().min(1).optional(),
 });

@@ -10,6 +10,7 @@ import { loadDialogue } from './content/loadDialogue';
 import { createMatcher } from './engine/createMatcher';
 import { pickVariant } from './engine/pickVariant';
 import { sendError } from './http/sendError';
+import { getSpotifyEmbed } from './spotify/getSpotifyEmbed';
 
 // Load and validate Jimi's dialogue before accepting any requests (FR 5.1, FR 5.5).
 const dialogue = loadDialogue();
@@ -34,7 +35,7 @@ app.get(API_PATHS.start, (req, res) => {
 });
 
 // One message in, one reply out (FR 5.2, FR 5.3, FR 5.6).
-app.post(API_PATHS.messages, (req, res) => {
+app.post(API_PATHS.messages, async (req, res) => {
   const parsed = SendMessageRequestSchema.safeParse(req.body);
 
   if (!parsed.success) {
@@ -57,11 +58,15 @@ app.post(API_PATHS.messages, (req, res) => {
     return;
   }
 
-    const intent = matchIntent(parsed.data.message);
+  const intent = matchIntent(parsed.data.message);
 
   const body: SendMessageResponse = intent
     ? { reply: pickVariant(intent.variants).text, intentId: intent.id, areaId: intent.area }
     : { reply: pickVariant(dialogue.fallback).text, intentId: null, areaId: null }; // FR 2.5
+
+  if (intent?.spotifyTrackId) {
+    body.spotifyEmbed = await getSpotifyEmbed(intent.spotifyTrackId);
+  }
 
   res.json(body);
 });

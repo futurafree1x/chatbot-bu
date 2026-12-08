@@ -562,6 +562,7 @@
     },
     {
       "id": "anthem",
+      "spotifyTrackId": "3lpa6fzS3rSAbRogEhWxu7",
       "area": "famous-gigs",
       "keywords": [
         "star spangled banner",
@@ -1230,6 +1231,24 @@
       ]
     },
     {
+      "id": "are-you-experienced-song",
+      "spotifyTrackId": "02POyqtbrdmYQ3RxsTrYMD",
+      "area": "music-albums",
+      "keywords": [
+        "song are you experienced",
+        "track are you experienced",
+        "are you experienced song",
+        "are you experienced track",
+        "play are you experienced"
+      ],
+      "variants": [
+        {
+          "text": "Are You Experienced is the title track of our first album. We used backwards guitar and drums to give the recording its unusual sound.",
+          "weight": 100
+        }
+      ]
+    },
+    {
       "id": "axis",
       "area": "music-albums",
       "keywords": [
@@ -1327,6 +1346,7 @@
     },
     {
       "id": "purple-haze",
+      "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
       "area": "music-albums",
       "keywords": [
         "purple haze"
@@ -1344,6 +1364,7 @@
     },
     {
       "id": "hey-joe",
+      "spotifyTrackId": "0NWPxcsf5vdjdiFUI8NgkP",
       "area": "music-albums",
       "keywords": [
         "hey joe"
@@ -1361,6 +1382,7 @@
     },
     {
       "id": "wind-cries-mary",
+      "spotifyTrackId": "5H6Jp0syB5yEPk7SWYdlmk",
       "area": "music-albums",
       "keywords": [
         "wind cries mary",
@@ -1379,6 +1401,7 @@
     },
     {
       "id": "little-wing",
+      "spotifyTrackId": "1Eolhana7nKHYpcYpdVcT5",
       "area": "music-albums",
       "keywords": [
         "little wing"
@@ -1396,11 +1419,11 @@
     },
     {
       "id": "voodoo-child",
+      "spotifyTrackId": "2AxCeJ6PSsBYiTckM0HLY7",
       "area": "music-albums",
       "keywords": [
         "voodoo child",
-        "slight return",
-        "voodoo chile"
+        "slight return"
       ],
       "variants": [
         {
@@ -1414,7 +1437,20 @@
       ]
     },
     {
+      "id": "voodoo-chile",
+      "spotifyTrackId": "0auKlivXpm76wR63mMJ3pR",
+      "area": "music-albums",
+      "keywords": ["voodoo chile"],
+      "variants": [
+        {
+          "text": "Voodoo Chile is the long blues jam on Electric Ladyland. Steve Winwood played organ and Jack Casady played bass.",
+          "weight": 100
+        }
+      ]
+    },
+    {
       "id": "watchtower",
+      "spotifyTrackId": "2aoo2jlRnM3A0NyLQqMN2f",
       "area": "music-albums",
       "keywords": [
         "all along the watchtower",
@@ -1434,6 +1470,7 @@
     },
     {
       "id": "machine-gun",
+      "spotifyTrackId": "7jwmwJilMUCnDuFKdJcWzV",
       "area": "music-albums",
       "keywords": [
         "machine gun"
@@ -1451,6 +1488,7 @@
     },
     {
       "id": "fire",
+      "spotifyTrackId": "5LI7PoHEolR8plrf3I16sq",
       "area": "music-albums",
       "keywords": [
         "song fire",
@@ -1469,6 +1507,7 @@
     },
     {
       "id": "foxey-lady",
+      "spotifyTrackId": "23MrkN7g6Q5U7GLIxNHN1B",
       "area": "music-albums",
       "keywords": [
         "foxey lady",
@@ -1487,6 +1526,7 @@
     },
     {
       "id": "castles",
+      "spotifyTrackId": "3qebSLgUwaEqbwCM5sj5Kh",
       "area": "music-albums",
       "keywords": [
         "castles made of sand"
@@ -1504,6 +1544,7 @@
     },
     {
       "id": "bold-as-love",
+      "spotifyTrackId": "0uco0wQkB909zpPlHvu5Cc",
       "area": "music-albums",
       "keywords": [
         "song bold as love",
@@ -1523,6 +1564,7 @@
     },
     {
       "id": "if-six",
+      "spotifyTrackId": "0J3CHAStO3pNGTnYnxKZod",
       "area": "music-albums",
       "keywords": [
         "if 6 was 9",
@@ -1541,6 +1583,7 @@
     },
     {
       "id": "third-stone",
+      "spotifyTrackId": "34jAhU99TNRvYwwOEoINl3",
       "area": "music-albums",
       "keywords": [
         "third stone from the sun",
@@ -1559,6 +1602,7 @@
     },
     {
       "id": "1983",
+      "spotifyTrackId": "5uDpwSGjljhIgDB1ZYdp9c",
       "area": "music-albums",
       "keywords": [
         "1983 a merman",
@@ -1577,6 +1621,7 @@
     },
     {
       "id": "crosstown",
+      "spotifyTrackId": "1ntxpzIUbSsizvuAy6lTYY",
       "area": "music-albums",
       "keywords": [
         "crosstown traffic"
@@ -1594,6 +1639,7 @@
     },
     {
       "id": "burning-midnight",
+      "spotifyTrackId": "36SULeBeglappJysOY6WzQ",
       "area": "music-albums",
       "keywords": [
         "burning of the midnight lamp",
@@ -1612,6 +1658,7 @@
     },
     {
       "id": "red-house",
+      "spotifyTrackId": "3XxBSvDZKH5YvZZjTpn6eR",
       "area": "music-albums",
       "keywords": [
         "red house"
@@ -1629,6 +1676,7 @@
     },
     {
       "id": "angel",
+      "spotifyTrackId": "2LmCYpfFW5QcQoytSlyGOf",
       "area": "music-albums",
       "keywords": [
         "song angel",
@@ -1648,6 +1696,7 @@
     },
     {
       "id": "freedom",
+      "spotifyTrackId": "3sdk70DuDRYVvzy7hyHvio",
       "area": "music-albums",
       "keywords": [
         "song freedom",
@@ -1667,6 +1716,7 @@
     },
     {
       "id": "izabella",
+      "spotifyTrackId": "4kETOLpw7MYYo37hZSDXLl",
       "area": "music-albums",
       "keywords": [
         "song izabella",

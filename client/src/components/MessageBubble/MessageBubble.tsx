@@ -31,6 +31,7 @@ export interface MessageBubbleProps {
  */
 export function MessageBubble({ message }: MessageBubbleProps) {
   const isJimi = message.author === 'jimi';
+  const spotifyEmbed = isJimi ? message.spotifyEmbed : undefined;
   const bubbleRef = useRef<HTMLParagraphElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   useFitBubbleToText(bubbleRef, textRef, message.text);
@@ -38,11 +39,31 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   return (
     <li className={isJimi ? styles.rowJimi : styles.rowUser}>
       {isJimi && <Avatar className={styles.avatar} />}
-      <div className={styles.stack}>
+      <div className={spotifyEmbed ? `${styles.stack} ${styles.playerStack}` : styles.stack}>
         <p ref={bubbleRef} className={isJimi ? styles.bubbleJimi : styles.bubbleUser}>
           <span className="visually-hidden">{isJimi ? 'Jimi: ' : 'You: '}</span>
           <span ref={textRef}>{message.text}</span>
         </p>
+        {spotifyEmbed && (
+          <div className={styles.spotifyPlayer}>
+            <iframe
+              src={spotifyEmbed.src}
+              title={`Spotify player: ${spotifyEmbed.title}`}
+              height={152}
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+            <a
+              href={`https://open.spotify.com${new URL(spotifyEmbed.src).pathname.replace('/embed/', '/')}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open on Spotify: ${spotifyEmbed.title}`}
+            >
+              Open on Spotify
+            </a>
+          </div>
+        )}
         <time className={styles.time} dateTime={message.sentAt.toISOString()}>
           {formatTime(message.sentAt)}
         </time>

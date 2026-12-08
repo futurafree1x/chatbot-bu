@@ -42,12 +42,15 @@ export const TopicAreaSchema = z.object({
   tracked: z.boolean().default(true), // for small talk not counting towards exploration
 });
 
+const SpotifyTrackIdSchema = z.string().regex(/^[a-zA-Z0-9]{22}$/);
+
 // something the user might ask about -- the words that trigger it and possible replies
 export const IntentSchema = z.object({
   id: Id,
   area: Id,
   keywords: z.array(KeywordSchema).min(1),
   variants: VariantListSchema,
+  spotifyTrackId: SpotifyTrackIdSchema.optional(),
 });
 
 /* CLAUDE GENERATED - " The whole conversation file: topic areas, 
