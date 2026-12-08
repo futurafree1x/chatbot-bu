@@ -6,10 +6,7 @@
  * human-readable version.
  */
 import { z } from 'zod';
-import { Id, TopicAreaSchema } from './schema';
-
-/** Maximum message length in characters (JavaScript string length). FR 1.1, FR 5.3. */
-export const MESSAGE_MAX_LENGTH = 100;
+import { Id, MESSAGE_MAX_LENGTH, TopicAreaSchema } from './schema';
 
 /** Upper bound on how many discussed intent IDs one request may carry. FR 5.6. */
 export const MAX_DISCUSSED_INTENTS = 100;
@@ -83,12 +80,17 @@ export const StartResponseSchema = z.object({
   areas: z.array(TopicAreaSchema).min(1),
 });
 
-/** Response of `GET /api/suggestions`. Each suggestion is tagged with its area. FR 1.5, FR 5.4. */
+/**
+ * Response of `GET /api/suggestions`. FR 1.5, FR 5.4. Each suggestion is tagged with its area
+ * and with the intent Jimi answers it with, so the client can stop suggesting a question once
+ * that intent has come up in a reply (`intentId` in `POST /api/messages`).
+ */
 export const SuggestionsResponseSchema = z.object({
   suggestions: z.array(
     z.object({
       text: z.string().min(1).max(MESSAGE_MAX_LENGTH),
       areaId: Id,
+      intentId: Id,
     }),
   ),
 });

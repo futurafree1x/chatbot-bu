@@ -56,19 +56,6 @@ body {
   margin: 0;
 }
 
-/*
- * Background picture: stacked amps on a smoky psychedelic stage (credits in
- * public/images/CREDITS.md, NFR-22). There is a sunlit version for the light theme and a
- * darker one for the dark theme, each in two crops:
- * - wide (whole picture) for landscape screens;
- * - tall (a 2:3 crop of the picture's right part, just the swirling pattern) for portrait
- *   phones. On a narrow screen the chat panel covers almost everything, so a calm pattern
- *   works better there than the amps, and it is under half the download (NFR-8).
- *
- * Background images can't use `light-dark()` like the colours in tokens.css, so the theme
- * picks the files through two custom properties, following the same rules as the colours:
- * the device setting by default (FR 4.7), and `data-theme` once the toggle has set it (FR 4.6).
- */
 :root {
   --bg-wide: url('/images/stage-light-wide.webp');
   --bg-tall: url('/images/stage-light-tall.webp');

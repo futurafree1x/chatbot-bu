@@ -14,6 +14,9 @@
   --field-border: var(--border-width);
   --field-radius: calc(var(--radius-lg) - var(--panel-pad));
   --inner-radius: calc(var(--field-radius) - var(--field-pad) - var(--field-border));
+  /* One line of the text box, and the space above and below it: shared with the hint. */
+  --line: 1.5em;
+  --pad-block: calc((var(--target-min) - var(--line)) / 2);
 
   display: flex;
   align-items: flex-end;
@@ -44,10 +47,15 @@
  * component grows it with the text (ChatInput.tsx) up to about four lines, then it scrolls.
  * The font stays at 1rem, so iPhones don't zoom in when the box is focused.
  */
-.box {
-  --line: 1.5em;
-  --pad-block: calc((var(--target-min) - var(--line)) / 2);
+/* Holds the text box and the hint drawn over it. */
+.boxWrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
 
+.box {
   flex: 1;
   min-width: 0;
   min-height: var(--target-min);
@@ -69,9 +77,79 @@
   outline: none;
 }
 
+/*
+ * The real placeholder is kept for screen readers but not drawn: the hint below draws it
+ * instead, so it can fade into the suggestions.
+ */
 .box::placeholder {
+  color: transparent;
+}
+
+/*
+ * The placeholder or suggestion on show in the empty box (FR 1.5): one line, with the same
+ * padding, size and colour a placeholder has, so it looks just like one. Clicks go through
+ * it to the box, except on the "use" icon. Each text after the first fades in, and each fades
+ * out before the next, in 150 ms (SUGGESTION_FADE_MS in useSuggestions.ts); reduced motion
+ * turns both off (global.css).
+ */
+.hint {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: var(--pad-block) var(--space-1) var(--pad-block) var(--space-3);
   color: var(--color-text-muted);
-  opacity: 1;
+  font-size: 1rem;
+  line-height: var(--line);
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.hint[data-fade-in] {
+  animation: hint-in 150ms ease;
+}
+
+.hint[data-leaving] {
+  opacity: 0;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A long suggestion ends in "…" rather than running under the count and the Send button. */
+.hintText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * The bold "+" that puts the suggestion in the box (FR 1.6), for touch screens, which have no
+ * Tab key, and for anyone who doesn't know about Tab. It reaches up and down through the
+ * hint's padding, so it is a full 44 px tall to tap (NFR-4, WCAG SC 2.5.8).
+ */
+.use {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-block: calc(-1 * var(--pad-block));
+  padding: var(--pad-block) var(--space-3);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.use > svg {
+  width: 1em;
+  height: 1em;
 }
 
 /*

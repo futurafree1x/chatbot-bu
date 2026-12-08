@@ -226,6 +226,7 @@ export function useConversation(
             }
             // Step 11 adds the topic progress (response.areaId) and the closing message.
             const reply = newMessage('jimi', response.reply);
+            if (response.intentId !== null) reply.intentId = response.intentId;
             if (response.spotifyEmbed) reply.spotifyEmbed = response.spotifyEmbed;
             setMessages((previous) => [...previous, reply]);
           },

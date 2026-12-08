@@ -80,10 +80,14 @@ const CLOSING_MESSAGE =
 
 const SUGGESTIONS: SuggestionsResponse = {
   suggestions: [
-    { text: 'Where did you grow up?', areaId: 'life-story' },
-    { text: 'What was Woodstock like?', areaId: 'famous-gigs' },
-    { text: 'What guitar do you play?', areaId: 'guitars-technique' },
-    { text: 'Which album are you proudest of?', areaId: 'music-albums' },
+    { text: 'Where did you grow up?', areaId: 'life-story', intentId: 'ask-about-childhood' },
+    { text: 'What was Woodstock like?', areaId: 'famous-gigs', intentId: 'ask-about-woodstock' },
+    { text: 'What guitar do you play?', areaId: 'guitars-technique', intentId: 'ask-about-guitar' },
+    {
+      text: 'Which album are you proudest of?',
+      areaId: 'music-albums',
+      intentId: 'ask-about-albums',
+    },
   ],
 };
 

@@ -1,7 +1,7 @@
 /**
  * @file `ChatInput`: the message box and Send button at the bottom of the chat (FR 1.1–1.4).
  */
-import { MESSAGE_MAX_LENGTH } from '@hendrix/shared';
+import { MESSAGE_MAX_LENGTH, type Suggestion } from '@hendrix/shared';
 import {
   useEffect,
   useId,
@@ -13,7 +13,11 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { useFocusWithoutPan } from '../../hooks/useFocusWithoutPan';
+import { useRotatingSuggestion } from '../../hooks/useSuggestions';
 import styles from './ChatInput.module.css';
+
+/** What the empty box says when it isn't showing a suggestion. */
+const PLACEHOLDER = 'Message @jimi_hendrix42...';
 
 /** Props for {@link ChatInput}. */
 export interface ChatInputProps {
@@ -37,6 +41,11 @@ export interface ChatInputProps {
   draft?: string;
   /** Called with the box's text after every change, so the parent can keep it (FR 1.7). */
   onDraftChange?: (text: string) => void;
+  /**
+   * Suggested questions still to ask, in the order to show them in the empty box (FR 1.5).
+   * Empty: the box just shows its placeholder.
+   */
+  suggestions?: readonly Suggestion[];
 }
 
 /**
@@ -99,6 +108,20 @@ function limitBand(remaining: number): number {
  *   (WCAG SC 1.4.1).
  * - Screen readers (NFR-3): the box has a label, its description says how many characters
  *   are left, and a hidden live region speaks up only as the limit gets close.
+ * - Suggestions (FR 1.5, FR 1.6): while the box is empty, its placeholder takes turns with
+ *   suggested questions, each shown for 7.5 seconds (placeholder, suggestion, placeholder,
+ *   next suggestion, ...), fading from one to the next
+ *   (`useRotatingSuggestion`); with reduced motion on, they just change. On a computer, Tab
+ *   puts the suggestion on show in the box, as text to change or send; the placeholder itself
+ *   can't be put in, and with nothing to put in Tab moves on as usual. A second Tab moves on
+ *   too, so keyboard users never get stuck. A bold "+" after the suggestion does the same
+ *   when clicked or tapped, for touch screens, which have no Tab key, and for anyone who
+ *   doesn't know about Tab. It isn't a Tab stop itself (Tab already does its job, and a stop
+ *   that comes and goes every 7.5 seconds would confuse), but screen readers can reach it.
+ *   After a click the focus goes to the box, ready to send; after a tap it doesn't, because
+ *   on a phone that opens the keyboard and Safari slides the page. The text in the box isn't
+ *   a real placeholder (that can't fade), but drawn over it and hidden from screen readers,
+ *   which get the real placeholder instead.
  * - Unsent text isn't lost by visiting another page: the box starts from `draft` and reports
  *   every change through `onDraftChange`, and `App` keeps it while the box is off screen
  *   (FR 1.7). `App` also uses `draft` to put a message that got no reply back in the box.
@@ -113,6 +136,7 @@ export function ChatInput({
   sendButtonBlocked = false,
   draft = '',
   onDraftChange,
+  suggestions = [],
 }: ChatInputProps) {
   const [text, setText] = useState(draft);
   // Take a new `draft` from the parent, such as a failed message handed back (FR 6.1). Every
@@ -132,6 +156,7 @@ export function ChatInput({
   const tooLong = remaining < 0;
   const isBlank = text.trim().length === 0;
   const sendEnabled = canSend && !isBlank && !tooLong;
+  const { suggestion, leaving, turn } = useRotatingSuggestion(suggestions, text === '');
 
   /**
    * Updates the text, replacing line breaks with spaces, and the screen-reader announcement
@@ -154,6 +179,8 @@ export function ChatInput({
   // phone with the keyboard put away, focusing the box from code reopened the keyboard
   // without the iPhone trick (`useFocusWithoutPan`), and Safari slid the page.
   const refocusAfterSend = useRef(true);
+  // Whether the "+" that puts a suggestion in was pressed with a finger (see the "+" below).
+  const useByTouch = useRef(false);
 
   function send() {
     if (!sendEnabled) return;
@@ -169,6 +196,13 @@ export function ChatInput({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    // Tab puts the suggestion on show in the empty box (FR 1.6). Not Shift+Tab, which moves
+    // back as usual.
+    if (event.key === 'Tab' && !event.shiftKey && text === '' && suggestion) {
+      event.preventDefault();
+      update(suggestion.text);
+      return;
+    }
     if (event.key !== 'Enter') return;
     // Enter never adds a line break. While an input method (e.g. for Chinese or Japanese) is
     // composing, Enter confirms the characters instead, so it mustn't send then.
@@ -195,20 +229,57 @@ export function ChatInput({
         Message to Jimi
       </label>
       <div className={styles.field}>
-        <textarea
-          ref={boxRef}
-          id={`${ids}-box`}
-          className={styles.box}
-          rows={1}
-          value={text}
-          placeholder="Message @jimi_hendrix42..."
-          aria-describedby={countId}
-          aria-invalid={tooLong}
-          enterKeyHint="send"
-          autoComplete="off"
-          onChange={(event: ChangeEvent<HTMLTextAreaElement>) => update(event.target.value)}
-          onKeyDown={handleKeyDown}
-        />
+        <div className={styles.boxWrap}>
+          <textarea
+            ref={boxRef}
+            id={`${ids}-box`}
+            className={styles.box}
+            rows={1}
+            value={text}
+            placeholder={PLACEHOLDER}
+            aria-describedby={countId}
+            aria-invalid={tooLong}
+            enterKeyHint="send"
+            autoComplete="off"
+            onChange={(event: ChangeEvent<HTMLTextAreaElement>) => update(event.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+          {/*
+           * The placeholder or suggestion on show, drawn over the empty box so it can fade.
+           * Keyed by its turn, so each new one fades in (all but the first placeholder).
+           */}
+          {text === '' && (
+            <div
+              key={turn}
+              className={styles.hint}
+              data-fade-in={turn > 0 || undefined}
+              data-leaving={leaving || undefined}
+            >
+              <span className={styles.hintText} aria-hidden="true">
+                {suggestion?.text ?? PLACEHOLDER}
+              </span>
+              {suggestion && (
+                <button
+                  type="button"
+                  className={styles.use}
+                  aria-label={`Use suggestion: ${suggestion.text}`}
+                  title="Use this suggestion"
+                  tabIndex={-1}
+                  onPointerDown={(event) => {
+                    useByTouch.current = event.pointerType === 'touch';
+                  }}
+                  onClick={() => {
+                    update(suggestion.text);
+                    if (!useByTouch.current) boxRef.current?.focus();
+                    useByTouch.current = false;
+                  }}
+                >
+                  <PlusIcon />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
         {/*
          * Inside the field, just left of Send: "87", or "−3" once over the limit. Screen readers
          * get it in words ("87 characters left", "3 characters over the limit"), through the
@@ -238,6 +309,25 @@ export function ChatInput({
         {announcement}
       </p>
     </form>
+  );
+}
+
+/**
+ * A bold "+" with rounded ends: clicked or tapped to put the suggestion in the box.
+ * Drawn by us, so there are no licence issues (NFR-22). It is symmetrical, so its outline's
+ * centre is its visual centre and it needs no optical shift.
+ */
+function PlusIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path
+        d="M8 2.5v11M2.5 8h11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.75"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
