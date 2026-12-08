@@ -3,7 +3,15 @@
  * Test names carry the requirement IDs they check (docs/System Requirements.md).
  */
 import { expect, test, type Page } from '@playwright/test';
-import { GREETING, START, fakeServer, openChat, sendMessage } from './support/fakeServer.ts';
+import {
+  GREETING,
+  START,
+  fakeServer,
+  fakeSpotify,
+  openChat,
+  sendMessage,
+  songReply,
+} from './support/fakeServer.ts';
 
 const log = (page: Page) => page.getByRole('log', { name: 'Messages' });
 const box = (page: Page) => page.getByRole('textbox', { name: 'Message to Jimi' });
@@ -140,12 +148,22 @@ test('keeps a half-written message across a visit to another page (FR 1.7)', asy
 test('keeps the newest message in view as the conversation grows (FR 4.4)', async ({ page }) => {
   // Long replies, so a few exchanges fill the panel on every screen size.
   const story = 'Man, let me tell you all about it. '.repeat(8);
-  await fakeServer(page, { reply: () => ({ reply: story, intentId: null, areaId: null }) });
+  await fakeServer(page, {
+    reply: (message) =>
+      message === 'Purple Haze'
+        ? songReply(message)
+        : { reply: story, intentId: null, areaId: null },
+  });
   await openChat(page);
 
   for (let i = 1; i <= 4; i++) await sendMessage(page, `Question ${i}`);
   await expect(log(page).getByRole('listitem').last()).toBeInViewport();
   await expect(log(page).getByText(GREETING)).not.toBeInViewport();
+
+  // A reply with a song player too: Safari lays one out in two passes, which once left the
+  // conversation stopped short of it on iPhones.
+  await sendMessage(page, 'Purple Haze');
+  await expect(log(page).getByRole('listitem').last()).toBeInViewport({ ratio: 1 });
 });
 
 /** Jimi's status dot on the header avatar (FR 4.10). */
@@ -227,8 +245,34 @@ test('opens the status label on hover, centred on the avatar, and closes it 1 s 
   expect(leftOverhang).toBeGreaterThan(0);
   expect(Math.abs(leftOverhang - rightOverhang)).toBeLessThanOrEqual(1);
 
-  // Moving the mouse off keeps it open a moment, then it closes.
+  // Moving the mouse off keeps it open a moment, then it closes. It closes 1 s after the mouse
+  // leaves; a busy machine can make that later, never sooner, so only the lower bound is tight.
   await page.mouse.move(600, 500);
+  const leftAt = Date.now();
   expect(await labelOpen(page)).toBe(true);
-  await expect.poll(() => labelOpen(page), { timeout: 2_000 }).toBe(false);
+  await expect.poll(() => labelOpen(page), { timeout: 5_000 }).toBe(false);
+  expect(Date.now() - leftAt).toBeGreaterThanOrEqual(900);
+});
+
+test('loads Spotify players only after the user agrees to cookies (FR 8.6, FR 8.7)', async ({
+  page,
+}) => {
+  const spotifyRequests = await fakeSpotify(page);
+  await fakeServer(page, { reply: songReply });
+  await openChat(page);
+
+  await sendMessage(page, 'Purple Haze');
+  const load = page.getByRole('button', { name: 'Load Spotify player: Purple Haze' });
+  await expect(load).toBeVisible();
+  // Nothing has been asked of Spotify, so it can't have set any cookies.
+  expect(spotifyRequests).toEqual([]);
+
+  await load.click();
+  await expect(page.getByTitle('Spotify player: Purple Haze')).toBeVisible();
+  await expect.poll(() => spotifyRequests.length).toBeGreaterThan(0);
+
+  // Agreed once: the next song's player loads without asking again.
+  await sendMessage(page, 'Purple Haze again');
+  await expect(page.getByTitle('Spotify player: Purple Haze')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: /Load Spotify player/ })).toHaveCount(0);
 });

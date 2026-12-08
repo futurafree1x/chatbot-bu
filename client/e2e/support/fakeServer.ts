@@ -25,6 +25,8 @@ export interface FakeReply {
   intentId: string | null;
   areaId: string | null;
   closing?: string;
+  /** A song player under the reply (FR 8.6). */
+  spotifyEmbed?: { src: string; title: string };
 }
 
 /** One `POST /api/messages` request body, as the app sent it. */
@@ -99,4 +101,36 @@ export async function sendMessage(page: Page, text: string) {
   await box.press('Enter');
   await expect(typing).toBeVisible();
   await expect(typing).toBeHidden();
+}
+
+/** A Spotify player for Purple Haze, in the shape the server sends (FR 8.6). */
+export const PURPLE_HAZE_EMBED = {
+  src: 'https://open.spotify.com/embed/track/0wJoRiX5K5BxlqZTolB2LD?utm_source=oembed',
+  title: 'Purple Haze',
+};
+
+/** A reply about a song, with its Spotify player. */
+export const songReply = (message: string): FakeReply => ({
+  reply: `You asked about: ${message}`,
+  intentId: 'purple-haze',
+  areaId: 'music-albums',
+  spotifyEmbed: PURPLE_HAZE_EMBED,
+});
+
+/**
+ * Stands in for Spotify: answers every request to open.spotify.com with a blank page, so the
+ * tests never reach the real Spotify, and records the requests so a test can check none were
+ * made before the user agreed to Spotify's cookies (FR 8.7).
+ * @param page The test's page.
+ */
+export async function fakeSpotify(page: Page): Promise<string[]> {
+  const requests: string[] = [];
+  await page.route('https://open.spotify.com/**', (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><title>Spotify</title>',
+    });
+  });
+  return requests;
 }

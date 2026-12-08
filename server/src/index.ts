@@ -10,11 +10,13 @@ import { loadDialogue } from './content/loadDialogue';
 import { createMatcher } from './engine/createMatcher';
 import { pickVariant } from './engine/pickVariant';
 import { sendError } from './http/sendError';
-import { getSpotifyEmbed } from './spotify/getSpotifyEmbed';
+import { createSpotifyEmbedCache } from './spotify/spotifyEmbedCache';
 
 // Load and validate Jimi's dialogue before accepting any requests (FR 5.1, FR 5.5).
 const dialogue = loadDialogue();
 const matchIntent = createMatcher(dialogue.intents);
+// Song players, kept in memory so replies don't wait for Spotify each time (FR 8.9, NFR-7).
+const getSpotifyEmbed = createSpotifyEmbedCache();
 const app = express();
 const PORT = 3001;
 

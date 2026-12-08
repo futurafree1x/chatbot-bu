@@ -63,19 +63,29 @@ export function useStickToBottom(): StickToBottom {
     if (saved.current.atBottom) pinIfFollowing();
     else el.scrollTop = saved.current.scrollTop;
 
-    // Every scroll, by the user or by us, records where we are. Following stops only when the
-    // position moved *up*, which only the user does. Checking "are we at the end?" alone
-    // isn't enough: the browser fires the scroll event for our own jump a frame later, and if
-    // a new message has made the content taller by then, that event would look like the user
-    // scrolling away and wrongly stop following.
+    // Every scroll, by the user, by us or by the browser, records where we are. Following stops
+    // only when the position moved *up* while the panel and its content kept their size: that
+    // is the user scrolling up to read. Two other moves must not count:
+    // - Our own jump. The browser fires its scroll event a frame later, and if a new message
+    //   has made the content taller by then, "are we at the end?" alone would say no.
+    // - The browser's. While it lays out a change, the content can be shorter for a moment,
+    //   and the browser pulls the position up to fit. WebKit (Safari, every iPhone browser)
+    //   does this for a reply with a song player, laying it out in two passes because the
+    //   row is a CSS container. That move up always comes with a change of size.
     let lastTop = el.scrollTop;
+    let lastScrollHeight = el.scrollHeight;
+    let lastClientHeight = el.clientHeight;
     const onScroll = () => {
-      const fromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+      const { scrollTop, scrollHeight, clientHeight } = el;
+      const fromBottom = scrollHeight - scrollTop - clientHeight;
+      const resized = scrollHeight !== lastScrollHeight || clientHeight !== lastClientHeight;
       let { atBottom } = saved.current;
       if (fromBottom <= BOTTOM_SLACK_PX) atBottom = true;
-      else if (el.scrollTop < lastTop) atBottom = false;
-      lastTop = el.scrollTop;
-      saved.current = { atBottom, scrollTop: el.scrollTop };
+      else if (scrollTop < lastTop && !resized) atBottom = false;
+      lastTop = scrollTop;
+      lastScrollHeight = scrollHeight;
+      lastClientHeight = clientHeight;
+      saved.current = { atBottom, scrollTop };
     };
     el.addEventListener('scroll', onScroll, { passive: true });
 

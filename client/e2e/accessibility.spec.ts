@@ -6,7 +6,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fakeServer, openChat, sendMessage } from './support/fakeServer.ts';
+import { fakeServer, fakeSpotify, openChat, sendMessage, songReply } from './support/fakeServer.ts';
 
 /** The WCAG levels the app targets: A and AA, up to WCAG 2.2. */
 const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -35,6 +35,17 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
       // The over-the-limit state: error colour on the count and the field (FR 1.1).
       await box(page).fill('a'.repeat(105));
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
+    test('a song reply and its Spotify placeholder have no problems axe can find (NFR-1, FR 8.7)', async ({
+      page,
+    }) => {
+      await fakeSpotify(page);
+      await fakeServer(page, { reply: songReply });
+      await openChat(page);
+      await sendMessage(page, 'Purple Haze');
+      await expect(page.getByRole('button', { name: /Load Spotify player/ })).toBeVisible();
       expect(await axeProblems(page)).toEqual([]);
     });
 

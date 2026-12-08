@@ -127,7 +127,7 @@ describe('App', () => {
     expect(log).not.toHaveTextContent(/Jimi is typing/);
   });
 
-  it('shows a Spotify player and track link with the written song reply', async () => {
+  it('shows a song reply with a Spotify player that loads only after consent (FR 8.6, FR 8.7)', async () => {
     const trackId = '0wJoRiX5K5BxlqZTolB2LD';
     const src = `https://open.spotify.com/embed/track/${trackId}?utm_source=oembed`;
     const mock = createMockApi({ latencyMs: 0 });
@@ -142,20 +142,29 @@ describe('App', () => {
     });
     renderApp({ ...mock, sendMessage: http.sendMessage });
     await screen.findByText(/Hey, how's it going/);
-    expect(screen.queryByTitle(/Spotify player/)).toBeNull();
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
 
-    await userEvent.type(
-      screen.getByRole('textbox', { name: 'Message to Jimi' }),
-      'Purple Haze{Enter}',
-    );
-    const player = await screen.findByTitle('Spotify player: Purple Haze');
+    await userEvent.type(box, 'Purple Haze{Enter}');
+    const load = await screen.findByRole('button', { name: 'Load Spotify player: Purple Haze' });
+    expect(screen.getByText('Purple Haze was our second British single.')).toBeVisible();
+    // No player (so no request to Spotify) until the user agrees.
+    expect(screen.queryByTitle(/Spotify player/)).toBeNull();
+    expect(
+      screen.getByRole('link', { name: 'Open on Spotify: Purple Haze (opens in a new tab)' }),
+    ).toHaveAttribute('href', `https://open.spotify.com/track/${trackId}`);
+
+    await userEvent.click(load);
+    const player = screen.getByTitle('Spotify player: Purple Haze');
     expect(player.tagName).toBe('IFRAME');
     expect(player).toHaveAttribute('src', src);
-    expect(screen.getByText('Purple Haze was our second British single.')).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Open on Spotify: Purple Haze' })).toHaveAttribute(
-      'href',
-      `https://open.spotify.com/track/${trackId}`,
+    expect(player).toHaveFocus();
+
+    // The answer is remembered: the next song's player loads straight away.
+    await userEvent.type(box, 'Purple Haze again{Enter}');
+    await waitFor(() =>
+      expect(screen.getAllByTitle('Spotify player: Purple Haze')).toHaveLength(2),
     );
+    expect(screen.queryByRole('button', { name: /Load Spotify player/ })).toBeNull();
   });
 
   it('lets the user type, but not send, while Jimi is typing (FR 6.2)', async () => {

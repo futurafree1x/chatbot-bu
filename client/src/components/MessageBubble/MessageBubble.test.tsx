@@ -48,4 +48,25 @@ describe('MessageBubble', () => {
     expect(container.querySelector('b')).toBeNull();
     expect((window as { hacked?: boolean }).hacked).toBeUndefined();
   });
+
+  it('puts the time on the left and "Open on Spotify" on the right under a song player (FR 8.6)', () => {
+    renderBubble({
+      author: 'jimi',
+      text: 'Purple Haze was our second British single.',
+      spotifyEmbed: {
+        src: 'https://open.spotify.com/embed/track/0wJoRiX5K5BxlqZTolB2LD',
+        title: 'Purple Haze',
+      },
+    });
+    const time = screen.getByText('14:05');
+    const link = screen.getByRole('link', { name: /^Open on Spotify: Purple Haze/ });
+    // Same row, time first.
+    expect(time.parentElement).toBe(link.parentElement);
+    expect(time.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('has no Spotify link on a reply without a player', () => {
+    renderBubble({ author: 'jimi', text: 'Hey.' });
+    expect(screen.queryByRole('link')).toBeNull();
+  });
 });

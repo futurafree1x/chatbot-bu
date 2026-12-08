@@ -1,0 +1,82 @@
+/*
+ * The song player under one of Jimi's replies (FR 8.6), or the placeholder that stands in for
+ * it until the user agrees to Spotify's cookies (FR 8.7). The parent sets the width.
+ */
+.player {
+  font-size: 0.875rem;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+/*
+ * The placeholder: the player's size and corners, outlined like the app's other panels. Its
+ * text pairs (text and muted text on the surface, white on the accent button) are checked in
+ * tokens.test.ts (NFR-1).
+ */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+/* An accent button like Send, with a full touch target (NFR-4). */
+.load {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/*
+ * "Open on Spotify": small text in the time's muted colour (4.5:1 on the panel,
+ * tokens.test.ts), underlined so it reads as a link without relying on colour (WCAG SC 1.4.1).
+ * At least 24 px tall, a full target for taps (NFR-4 / WCAG SC 2.5.8).
+ */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}

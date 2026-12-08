@@ -2,12 +2,13 @@
  * @file Root component of the client. It owns the colour theme and lays out the page: the
  * header on top, the conversation in the middle and the message box at the bottom.
  */
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { api as defaultApi, type ChatApi } from './api';
 import styles from './App.module.css';
 import { ChatInput } from './components/ChatInput/ChatInput';
 import { Header } from './components/Header/Header';
 import { MessageList } from './components/MessageList/MessageList';
+import { SpotifyConsentContext } from './components/SpotifyPlayer/spotifyConsent';
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
 import { useStickToBottom } from './hooks/useStickToBottom';
@@ -52,6 +53,14 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
   // The unsent message, kept here so it survives a visit to any other page (FR 1.7). In
   // React state only, so a refresh still starts afresh and nothing is stored (FR 4.5, NFR-23).
   const [draft, setDraft] = useState('');
+  // Whether the user has agreed to Spotify's cookies (FR 8.7). Here at the top so one answer
+  // covers every song player and lasts across a visit to Sources; React state only, so a
+  // refresh asks again and nothing is stored in the browser (NFR-23).
+  const [spotifyAllowed, setSpotifyAllowed] = useState(false);
+  const spotifyConsent = useMemo(
+    () => ({ allowed: spotifyAllowed, allow: () => setSpotifyAllowed(true) }),
+    [spotifyAllowed],
+  );
 
   /**
    * Sends the user's message and jumps back to the newest message, even if they had
@@ -84,7 +93,9 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
               aria-label="Conversation"
               tabIndex={0}
             >
-              <MessageList messages={conversation.messages} isTyping={conversation.isTyping} />
+              <SpotifyConsentContext value={spotifyConsent}>
+                <MessageList messages={conversation.messages} isTyping={conversation.isTyping} />
+              </SpotifyConsentContext>
             </section>
             <div className={styles.composer}>
               <ChatInput

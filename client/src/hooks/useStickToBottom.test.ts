@@ -91,6 +91,22 @@ describe('useStickToBottom (FR 4.4)', () => {
     expect(panel.el.scrollTop).toBe(550);
   });
 
+  it('keeps following when the browser pulls the position up while laying out a new message', () => {
+    const { result } = renderHook(() => useStickToBottom());
+    const panel = fakePanel(500);
+    result.current.scrollRef(panel.el); // at the bottom, 400
+
+    // WebKit lays a reply with a song player out in two passes. In the first, the content is
+    // briefly shorter, so the browser pulls the position up to fit (400 -> 360)...
+    panel.contentHeight = 460;
+    panel.el.scrollTop = 400; // clamped to 360, as the browser does
+    // ...then the reply takes its full height, and only then does the scroll event arrive.
+    panel.contentHeight = 650;
+    panel.el.dispatchEvent(new Event('scroll'));
+    fireResize();
+    expect(panel.el.scrollTop).toBe(550);
+  });
+
   it('follows again once the user scrolls back down to the end', () => {
     const { result } = renderHook(() => useStickToBottom());
     const panel = fakePanel(500);

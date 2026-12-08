@@ -6,6 +6,7 @@ import { useFitBubbleToText } from '../../hooks/useFitBubbleToText';
 import type { ChatMessage } from '../../types/chat';
 import { formatTime } from '../../utils/formatTime';
 import { Avatar } from '../Avatar/Avatar';
+import { SpotifyLink, SpotifyPlayer } from '../SpotifyPlayer/SpotifyPlayer';
 import styles from './MessageBubble.module.css';
 
 /** Props for {@link MessageBubble}. */
@@ -20,6 +21,11 @@ export interface MessageBubbleProps {
  * - The user's messages sit on the right, in the user-bubble colour, without an avatar.
  * - The hh:mm time sits just under each bubble, on the same side as the bubble (FR 4.9).
  * - A bubble whose text wraps is no wider than its longest line (`useFitBubbleToText`).
+ * - Some of Jimi's replies carry a song player under the bubble (FR 8.6, see SpotifyPlayer).
+ *   It sits centred in the space beside the avatar, the same gap from the panel's right edge
+ *   as the avatar column takes on the left; under it, the time stays on the left and "Open on
+ *   Spotify" mirrors it on the right. Where there's room it is at least 510 px wide, still in
+ *   line with the bubble, so Spotify shows its full-size album cover.
  *
  * Accessibility:
  * - A visually hidden "Jimi:" or "You:" starts each message, so screen readers say who is
@@ -36,8 +42,18 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   const textRef = useRef<HTMLSpanElement>(null);
   useFitBubbleToText(bubbleRef, textRef, message.text);
 
+  const time = (
+    <time className={styles.time} dateTime={message.sentAt.toISOString()}>
+      {formatTime(message.sentAt)}
+    </time>
+  );
+
   return (
-    <li className={isJimi ? styles.rowJimi : styles.rowUser}>
+    <li
+      className={
+        isJimi ? `${styles.rowJimi}${spotifyEmbed ? ` ${styles.playerRow}` : ''}` : styles.rowUser
+      }
+    >
       {isJimi && <Avatar className={styles.avatar} />}
       <div className={spotifyEmbed ? `${styles.stack} ${styles.playerStack}` : styles.stack}>
         <p ref={bubbleRef} className={isJimi ? styles.bubbleJimi : styles.bubbleUser}>
@@ -46,27 +62,17 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         </p>
         {spotifyEmbed && (
           <div className={styles.spotifyPlayer}>
-            <iframe
-              src={spotifyEmbed.src}
-              title={`Spotify player: ${spotifyEmbed.title}`}
-              height={152}
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
-            <a
-              href={`https://open.spotify.com${new URL(spotifyEmbed.src).pathname.replace('/embed/', '/')}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open on Spotify: ${spotifyEmbed.title}`}
-            >
-              Open on Spotify
-            </a>
+            <SpotifyPlayer embed={spotifyEmbed} />
           </div>
         )}
-        <time className={styles.time} dateTime={message.sentAt.toISOString()}>
-          {formatTime(message.sentAt)}
-        </time>
+        {spotifyEmbed ? (
+          <div className={styles.footer}>
+            {time}
+            <SpotifyLink embed={spotifyEmbed} className={styles.footerLink} />
+          </div>
+        ) : (
+          time
+        )}
       </div>
     </li>
   );

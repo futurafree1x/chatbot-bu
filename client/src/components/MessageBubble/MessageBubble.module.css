@@ -33,29 +33,26 @@
   align-items: flex-end;
 }
 
+/*
+ * A reply with a song player. The player sits as far from the panel's right edge as it does
+ * from the left (avatar plus gap on each side), so it is centred in the conversation. On the
+ * narrowest phones that would make it thinner than Spotify's 280 px player, so there it gives
+ * up the right-hand gap first (and below 22rem the avatar column too, see .spotifyPlayer).
+ */
 .playerStack {
-  width: calc(100% - 2rem - var(--space-2));
-  max-width: 32rem;
+  --beside-avatar: calc(2rem + var(--space-2));
+
+  width: max(
+    calc(100% - 2 * var(--beside-avatar)),
+    min(17.5rem, calc(100% - var(--beside-avatar)))
+  );
+  max-width: none;
 }
 
+/* The song player under the bubble (FR 8.6); its own styles are in SpotifyPlayer. */
 .spotifyPlayer {
   width: 100%;
   margin-top: var(--space-2);
-  font-size: 0.875rem;
-}
-
-.spotifyPlayer iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: var(--radius-lg);
-}
-
-.spotifyPlayer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.5rem;
-  color: var(--color-text);
 }
 
 /* Reclaim the avatar column on narrow screens so Spotify's 280px player can fit. */
@@ -66,9 +63,54 @@
   }
 }
 
+/*
+ * Full-size album cover: Spotify's player only shows its big cover from 510 px wide, and on
+ * desktops the space above is a little narrower. So wherever there is room for 510 px from
+ * the bubble's left edge (the avatar column plus 510 px, measured on the row), the player and
+ * the line under it widen to 510 px. They stay in line with the bubble, taking the extra from
+ * the right-hand gap. Where the space is already 510 px or more, max() leaves them as they
+ * are; on narrower windows and phones Spotify shows its smaller cover.
+ */
+.playerRow {
+  container-type: inline-size;
+}
+
+@container (min-width: calc(510px + 2rem + 0.5rem)) {
+  .spotifyPlayer,
+  .footer {
+    width: max(100%, 510px);
+  }
+}
+
 /* The stack already limits the width; the bubble's own limit is for the typing indicator. */
 .stack > p {
   max-width: 100%;
+}
+
+/* A player's stack can be wider than usual; its text bubble keeps the usual limit. */
+.playerStack > p {
+  max-width: min(100%, 32rem);
+}
+
+/*
+ * Under a song player: the time on the left and "Open on Spotify" on the right, each the
+ * same padding in from its edge, mirroring each other.
+ */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.footer .time {
+  margin-top: 0;
+}
+
+.footerLink {
+  padding-inline: var(--space-3);
 }
 
 /*

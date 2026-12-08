@@ -3,10 +3,13 @@
  * scrolling, the message box always on screen, and controls big enough to tap.
  */
 import { expect, test } from '@playwright/test';
-import { fakeServer, openChat, sendMessage } from './support/fakeServer.ts';
+import { fakeServer, fakeSpotify, openChat, sendMessage, songReply } from './support/fakeServer.ts';
 
 /** The widths NFR-4 names, in CSS pixels. */
 const WIDTHS = [360, 768, 1280];
+
+/** Spotify's player only shows its full-size album cover from this wide, in CSS pixels. */
+const BIG_COVER_WIDTH = 510;
 
 /** WCAG SC 2.5.8 Target Size (Minimum): at least 24 × 24 CSS pixels. */
 const MIN_TARGET = 24;
@@ -42,6 +45,41 @@ for (const width of WIDTHS) {
       const size = await control.boundingBox();
       expect(size?.width).toBeGreaterThanOrEqual(MIN_TARGET);
       expect(size?.height).toBeGreaterThanOrEqual(MIN_TARGET);
+    }
+  });
+}
+
+for (const width of [...WIDTHS, 1440]) {
+  test(`lines the Spotify player up with Jimi's bubble at ${width}px, full-size where it fits (FR 8.6)`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'The iPhone project has its own fixed screen size.');
+    await page.setViewportSize({ width, height: 800 });
+    await fakeSpotify(page);
+    await fakeServer(page, { reply: songReply });
+    await openChat(page);
+    await sendMessage(page, 'Purple Haze');
+    await page.getByRole('button', { name: 'Load Spotify player: Purple Haze' }).click();
+
+    const songRow = page.getByRole('listitem').filter({ has: page.locator('iframe') });
+    const player = await page.getByTitle('Spotify player: Purple Haze').boundingBox();
+    const bubble = await songRow.locator('p').boundingBox();
+    const row = await songRow.boundingBox();
+    if (!player || !bubble || !row) throw new Error('The song reply is not on screen.');
+    const sideways = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(sideways).toBe(false);
+
+    expect(Math.abs(player.x - bubble.x)).toBeLessThanOrEqual(1);
+    expect(player.x + player.width).toBeLessThanOrEqual(row.x + row.width + 1);
+    // The space from the bubble's left edge to the row's right edge.
+    const room = row.x + row.width - bubble.x;
+    if (room >= BIG_COVER_WIDTH) {
+      expect(player.width).toBeGreaterThanOrEqual(BIG_COVER_WIDTH);
+    } else {
+      expect(player.width).toBeLessThan(BIG_COVER_WIDTH); // Spotify's smaller cover.
     }
   });
 }
