@@ -1,0 +1,176 @@
+/*
+ * The online/offline dot on the header avatar (FR 4.10).
+ *
+ *   at rest:  ..........(●)   a circle in the status colour, in the box's bottom-right corner
+ *   open:     [  Online   ]   a rounded rectangle filling the box, the word centred
+ *
+ * How it is built, so the animation is smooth:
+ * - The box (`.root`) never changes size. The parent places it (Header.module.css): along the
+ *   avatar's bottom edge, sticking out the same amount on both sides, so the open label is
+ *   centred on the avatar.
+ * - The shape and the word are always laid out at their open size, and `clip-path` shows only
+ *   part of them: a small circle at rest, the whole rounded rectangle when open. Opening and
+ *   closing animate only the clip, so nothing is re-laid out and the word never moves; the
+ *   shape just grows over it from the corner.
+ * - The word is never faded (half-faded text would fail contrast for a moment, NFR-1); its own
+ *   clip keeps it hidden until the shape has grown under it.
+ * - The button is a 24 px square centred on the dot (NFR-4 / WCAG SC 2.5.8). Clipped-away
+ *   parts can't be clicked or hovered, so the rest of the avatar stays inert; the open shape
+ *   can, so hovering anywhere on the open label keeps it open.
+ * - Ring: the shape is the header colour, with the status colour inset by --ring inside it,
+ *   so the dot stands clear of the photo. Open, the inner corners follow the nested radius
+ *   rule (tokens.css): --radius-sm minus the ring.
+ * - Colours: the status colours and the word on them (the header colour) pass 4.5:1 in both
+ *   themes, which covers the dot against the header too (tokens.test.ts, NFR-1).
+ * - Reduced motion turns every transition off (global.css): the label just appears and goes.
+ */
+.root {
+  --dot-size: 0.875rem;
+  --ring: var(--border-width);
+  --open-height: 1.375rem;
+  --open-radius: var(--radius-sm);
+
+  /* Opening eases out slowly, like the app's other movements; closing is a little quicker. */
+  --open-ease: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --close-ease: 240ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /*
+   * The clips, as `inset(top right bottom left round radius)` of the open box. At rest only a
+   * --dot-size circle in the bottom-right corner shows; the fill sits --ring inside it.
+   */
+  --corner: calc(100% - var(--dot-size));
+  --shape-closed: inset(var(--corner) 0 0 var(--corner) round calc(var(--dot-size) / 2));
+  --shape-open: inset(0 0 0 0 round var(--open-radius));
+  --fill-closed: inset(
+    calc(var(--corner) + var(--ring)) var(--ring) var(--ring) calc(var(--corner) + var(--ring))
+      round calc(var(--dot-size) / 2 - var(--ring))
+  );
+  --fill-open: inset(
+    var(--ring) var(--ring) var(--ring) var(--ring) round calc(var(--open-radius) - var(--ring))
+  );
+  /* The word: nothing at rest (a zero-width strip at the right edge), everything when open. */
+  --word-closed: inset(var(--corner) 0 0 100%);
+  --word-open: inset(0 0 0 0);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: var(--open-height);
+  border-radius: var(--open-radius);
+  /* Only the button and what it shows catch the pointer, not the empty box. */
+  pointer-events: none;
+}
+
+/* The focus ring goes round the open label, not the button's small square (NFR-2). */
+.root:has(.dot:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.dot {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  /* Centres the 24 px square on the dot in the corner. */
+  margin: 0 calc((var(--dot-size) - 1.5rem) / 2) calc((var(--dot-size) - 1.5rem) / 2) 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-header-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.dot:focus-visible {
+  outline: none;
+}
+
+/* The ring (header colour) and, in its ::before, the status colour. */
+.shape,
+.shape::before {
+  position: absolute;
+  inset: 0;
+}
+
+.shape {
+  background-color: var(--color-header-bg);
+  clip-path: var(--shape-closed);
+  transition: clip-path var(--close-ease);
+}
+
+.shape::before {
+  content: '';
+  background-color: var(--color-status-offline);
+  clip-path: var(--fill-closed);
+  transition:
+    clip-path var(--close-ease),
+    background-color 300ms ease;
+}
+
+.dot[data-online='true'] .shape::before {
+  background-color: var(--color-status-online);
+}
+
+/*
+ * The word, laid out at the open size and centred. Written in lower case for screen readers
+ * ("Jimi is online") and capitalised on screen.
+ */
+.label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: capitalize;
+  white-space: nowrap;
+  clip-path: var(--word-closed);
+  transition: clip-path var(--close-ease);
+}
+
+/*
+ * Open: after a status change, a tap or the pointer moving off (data-open, see StatusDot.tsx),
+ * and for as long as the pointer or keyboard focus is on it. Hover only counts on devices with
+ * a real pointer: on touch screens a tap leaves a "sticky" hover that would keep it open.
+ * The transitions set here are the ones used while opening.
+ */
+.dot[data-open='true'] .shape,
+.dot:focus-visible .shape {
+  clip-path: var(--shape-open);
+  transition: clip-path var(--open-ease);
+}
+
+.dot[data-open='true'] .shape::before,
+.dot:focus-visible .shape::before {
+  clip-path: var(--fill-open);
+  transition:
+    clip-path var(--open-ease),
+    background-color 300ms ease;
+}
+
+.dot[data-open='true'] .label,
+.dot:focus-visible .label {
+  clip-path: var(--word-open);
+  transition: clip-path var(--open-ease);
+}
+
+@media (hover: hover) {
+  .dot:hover .shape {
+    clip-path: var(--shape-open);
+    transition: clip-path var(--open-ease);
+  }
+
+  .dot:hover .shape::before {
+    clip-path: var(--fill-open);
+    transition:
+      clip-path var(--open-ease),
+      background-color 300ms ease;
+  }
+
+  .dot:hover .label {
+    clip-path: var(--word-open);
+    transition: clip-path var(--open-ease);
+  }
+}

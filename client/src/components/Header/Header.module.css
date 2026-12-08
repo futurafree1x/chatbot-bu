@@ -41,6 +41,26 @@
   border-radius: calc(var(--radius-lg) - var(--header-pad));
 }
 
+/* Holds the avatar and its status dot, so the dot can be placed on the avatar's corner. */
+.avatarWrap {
+  position: relative;
+}
+
+/*
+ * The status dot (FR 4.10). This box runs along the avatar's bottom edge and sticks out by
+ * `--overhang` on the left, right and bottom. The dot sits in its bottom-right corner,
+ * overlapping the avatar's edge as in messaging apps; open, the label fills the box, so it
+ * sticks out equally on both sides and is centred on the avatar.
+ */
+.status {
+  --overhang: 0.25rem;
+
+  position: absolute;
+  right: calc(-1 * var(--overhang));
+  bottom: calc(-1 * var(--overhang));
+  left: calc(-1 * var(--overhang));
+}
+
 /* Wider screens: the title fits on one line, so the avatar shrinks to match. */
 @media (min-width: 30rem) {
   .header {

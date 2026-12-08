@@ -91,16 +91,18 @@
 .list {
   --list-pad: var(--space-2);
   --list-border: var(--border-width);
+  /* The visible space between entries. It is part of the entries' clickable areas (below). */
+  --item-gap: var(--space-1);
 
   position: absolute;
   top: calc(100% + var(--space-2));
   left: 0;
   z-index: 10;
   display: grid;
-  gap: var(--space-1);
   min-width: 14rem;
   margin: 0;
-  padding: var(--list-pad);
+  /* Less at the top and bottom, because the first and last entries reach half a gap into it. */
+  padding: calc(var(--list-pad) - var(--item-gap) / 2) var(--list-pad);
   list-style: none;
   border: var(--list-border) solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -114,26 +116,43 @@
 }
 
 /*
- * Each entry. Nested radius rule (tokens.css): the list's radius minus its padding and border,
- * so the entries' corners follow the list's corners.
- *
- * Every entry has a border as thick as the list's; it is transparent except on the current page, so selecting a
- * page doesn't make the text jump.
+ * Each entry. Its clickable area runs half a gap above and below what is drawn, so the
+ * entries' areas meet and a click between two entries never falls in a dead gap. What the
+ * user sees (the hover shade, the current-page border and the focus ring) is drawn by
+ * `::before`, inset by that half gap, so the list looks the same as with a plain gap.
  */
 .link {
+  position: relative;
+  /* Keeps `::before` (z-index -1) above the list's background but under the text. */
+  isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: var(--target-min);
-  padding: 0 var(--space-3);
-  border: var(--border-width) solid transparent;
-  border-radius: calc(var(--radius-lg) - var(--list-pad) - var(--list-border));
+  min-height: calc(var(--target-min) + var(--item-gap));
+  /* The visible box's border width is added, so the text sits where the border leaves it. */
+  padding: 0 calc(var(--space-3) + var(--border-width));
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
 
+/*
+ * The visible box. Nested radius rule (tokens.css): the list's radius minus its padding and
+ * border, so its corners follow the list's corners.
+ *
+ * Every entry has a border as thick as the list's; it is transparent except on the current
+ * page, so selecting a page doesn't make the text jump.
+ */
+.link::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--item-gap) / 2) 0;
+  z-index: -1;
+  border: var(--border-width) solid transparent;
+  border-radius: calc(var(--radius-lg) - var(--list-pad) - var(--list-border));
+}
+
 /* Hover darkens the entry; no underline, the background change is enough. */
-.link:hover {
+.link:hover::before {
   background-color: var(--color-surface-alt);
 }
 
@@ -141,6 +160,16 @@
  * The current page: an accent border (at least 3:1 against the surface, tokens.test.ts).
  * It is a shape, not just a colour change, so it doesn't rely on colour alone (WCAG SC 1.4.1).
  */
-.link[aria-current='page'] {
+.link[aria-current='page']::before {
   border-color: var(--color-accent);
+}
+
+/* The focus ring (NFR-2) goes round the visible box, not the taller clickable area. */
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::before {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 2px;
 }

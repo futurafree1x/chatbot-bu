@@ -65,7 +65,12 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
 
   return (
     <div className={styles.app}>
-      <Header theme={theme} onToggleTheme={toggleTheme} currentPage={currentPage} />
+      <Header
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        currentPage={currentPage}
+        online={conversation.status === 'ready'}
+      />
       <main className={styles.chat}>
         {currentPage === 'chat' ? (
           <>

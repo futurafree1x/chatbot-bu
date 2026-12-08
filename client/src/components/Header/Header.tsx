@@ -6,6 +6,7 @@ import type { Theme } from '../../hooks/useTheme';
 import { Avatar } from '../Avatar/Avatar';
 import { NavMenu } from '../NavMenu/NavMenu';
 import type { PageId } from '../NavMenu/navItems';
+import { StatusDot } from '../StatusDot/StatusDot';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle';
 import styles from './Header.module.css';
 
@@ -17,6 +18,8 @@ export interface HeaderProps {
   onToggleTheme: () => void;
   /** The page on screen now, from the URL hash (see `useCurrentPage`). */
   currentPage: PageId;
+  /** Whether Jimi is ready to chat (his greeting has loaded), shown by the avatar's dot (FR 4.10). */
+  online: boolean;
 }
 
 /**
@@ -29,12 +32,17 @@ export interface HeaderProps {
  * ```
  *
  * The title opens a drop-down list of pages (chat, Sources; FR 4.8). See {@link NavMenu}.
+ * A dot on the avatar's bottom-right corner shows whether Jimi is online (FR 4.10). See
+ * {@link StatusDot}.
  * The header has a solid background, so its text never sits on the photo (NFR-1).
  */
-export function Header({ theme, onToggleTheme, currentPage }: HeaderProps) {
+export function Header({ theme, onToggleTheme, currentPage, online }: HeaderProps) {
   return (
     <header className={styles.header}>
-      <Avatar className={styles.avatar} />
+      <div className={styles.avatarWrap}>
+        <Avatar className={styles.avatar} />
+        <StatusDot online={online} className={styles.status} />
+      </div>
       <NavMenu currentPage={currentPage} />
       <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     </header>

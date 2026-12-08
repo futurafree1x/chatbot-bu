@@ -49,6 +49,15 @@
   --color-header-bg: light-dark(#5c1306, #0d0302);
   --color-on-header: light-dark(#fff1d6, #ffd27a);
 
+  /*
+   * Jimi's online/offline dot on the header avatar (FR 4.10). Online is the conventional green
+   * (yellow or amber would read as "away"), warmed slightly to sit with the reds; offline is an
+   * unlit, dusty brown from the palette. It sits on the header, and the word on it is written
+   * in --color-header-bg, so both pairs are checked in tokens.test.ts.
+   */
+  --color-status-online: light-dark(#6cc36a, #79d277);
+  --color-status-offline: light-dark(#c9a493, #9c7d70);
+
   /* Buttons and other controls. */
   --color-accent: light-dark(#a82a0a, #ffb347);
   --color-on-accent: light-dark(#ffffff, #2a1208);

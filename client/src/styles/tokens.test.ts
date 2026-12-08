@@ -47,6 +47,8 @@ const PAIRS: [string, string, number][] = [
   ['color-on-accent', 'color-accent', TEXT],
   ['color-on-header', 'color-header-bg', TEXT],
   ['color-on-user-bubble', 'color-user-bubble', TEXT],
+  ['color-header-bg', 'color-status-online', TEXT],
+  ['color-header-bg', 'color-status-offline', TEXT],
   ['color-border', 'color-surface', NON_TEXT],
   ['color-focus', 'color-surface', NON_TEXT],
   ['color-focus', 'color-surface-alt', NON_TEXT],

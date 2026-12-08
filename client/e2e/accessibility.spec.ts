@@ -84,7 +84,13 @@ test('every control can be reached and used with the keyboard alone (NFR-2)', as
       }),
     );
   }
-  expect(stops).toEqual(['Talk to Jimi Hendrix', 'Dark theme', 'Conversation', 'Message to Jimi']);
+  expect(stops).toEqual([
+    'Jimi is online',
+    'Talk to Jimi Hendrix',
+    'Dark theme',
+    'Conversation',
+    'Message to Jimi',
+  ]);
 
   // A visible focus ring on keyboard focus (WCAG SC 2.4.7).
   await page.keyboard.press('Shift+Tab');

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App';
@@ -75,6 +75,23 @@ describe('App', () => {
 
     expect(await screen.findByText(/Hey, how's it going\? I'm Jimi\./)).toBeVisible();
     expect(log).not.toHaveTextContent(/Jimi is typing/);
+  });
+
+  it('shows Jimi offline until his greeting has loaded, then online (FR 4.10)', async () => {
+    const { api, releaseStart } = heldApi();
+    renderApp(api);
+    expect(screen.getByRole('button', { name: 'Jimi is offline' })).toBeInTheDocument();
+
+    releaseStart();
+    expect(await screen.findByRole('button', { name: 'Jimi is online' })).toBeInTheDocument();
+  });
+
+  it('keeps Jimi offline if his greeting fails to load (FR 4.10)', async () => {
+    const mock = createMockApi({ latencyMs: 0 });
+    renderApp({ ...mock, start: () => Promise.reject(new Error('Test failure')) });
+    const log = screen.getByRole('log', { name: 'Messages' });
+    await waitFor(() => expect(log).not.toHaveTextContent(/Jimi is typing/));
+    expect(screen.getByRole('button', { name: 'Jimi is offline' })).toBeInTheDocument();
   });
 
   it('keeps the conversation after a visit to the Sources page', async () => {

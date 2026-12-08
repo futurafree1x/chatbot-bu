@@ -3,7 +3,7 @@
  * Test names carry the requirement IDs they check (docs/System Requirements.md).
  */
 import { expect, test, type Page } from '@playwright/test';
-import { GREETING, fakeServer, openChat, sendMessage } from './support/fakeServer.ts';
+import { GREETING, START, fakeServer, openChat, sendMessage } from './support/fakeServer.ts';
 
 const log = (page: Page) => page.getByRole('log', { name: 'Messages' });
 const box = (page: Page) => page.getByRole('textbox', { name: 'Message to Jimi' });
@@ -146,4 +146,89 @@ test('keeps the newest message in view as the conversation grows (FR 4.4)', asyn
   for (let i = 1; i <= 4; i++) await sendMessage(page, `Question ${i}`);
   await expect(log(page).getByRole('listitem').last()).toBeInViewport();
   await expect(log(page).getByText(GREETING)).not.toBeInViewport();
+});
+
+/** Jimi's status dot on the header avatar (FR 4.10). */
+const statusDot = (page: Page) => page.getByRole('status').getByRole('button');
+
+/**
+ * Whether the dot's "Online"/"Offline" label is open, as the user sees it. The label is hidden
+ * by clipping, not removed, so this checks what is on screen a quarter of the way along the
+ * label's box: the label when it is open, the avatar under it when it is just a dot. (Hit
+ * testing follows the clipping, so it sees what the user sees.)
+ * @param page The test's page.
+ */
+const labelOpen = (page: Page) =>
+  page.getByRole('status').evaluate((box) => {
+    const { left, top, width, height } = box.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 4, top + height / 2);
+    return hit !== null && box.contains(hit);
+  });
+
+test('shows Jimi offline until his greeting has loaded, then online (FR 4.10)', async ({
+  page,
+}) => {
+  await fakeServer(page);
+  // Hold the greeting back until the test lets it through.
+  let releaseStart!: () => void;
+  const startHeld = new Promise<void>((resolve) => (releaseStart = resolve));
+  await page.route('**/api/start', async (route) => {
+    await startHeld;
+    await route.fulfill({ json: START });
+  });
+
+  await page.goto('/');
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is offline');
+  // At rest it is just a dot.
+  expect(await labelOpen(page)).toBe(false);
+
+  releaseStart();
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is online');
+  // The change opens the label for 2 s, then it shrinks back to a dot.
+  await expect.poll(() => labelOpen(page)).toBe(true);
+  await expect.poll(() => labelOpen(page)).toBe(false);
+
+  // Tapping or clicking the dot opens the label again.
+  await statusDot(page).click();
+  await expect.poll(() => labelOpen(page)).toBe(true);
+});
+
+test('keeps Jimi offline if his greeting fails to load (FR 4.10)', async ({ page }) => {
+  await fakeServer(page);
+  await page.route('**/api/start', (route) =>
+    route.fulfill({ status: 500, json: { error: { code: 'internal', message: 'Test failure' } } }),
+  );
+
+  const failed = page.waitForResponse('**/api/start');
+  await page.goto('/');
+  await failed;
+  // "Jimi is typing" goes once the app has given up on the greeting.
+  await expect(log(page).getByText('Jimi is typing')).toBeHidden();
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is offline');
+});
+
+test('opens the status label on hover, centred on the avatar, and closes it 1 s after (FR 4.10)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones have no hover.');
+  await fakeServer(page);
+  await openChat(page);
+  await expect.poll(() => labelOpen(page)).toBe(false);
+
+  await statusDot(page).hover();
+  await expect.poll(() => labelOpen(page)).toBe(true);
+
+  // The label sticks out the same amount on both sides of the avatar.
+  const avatar = await page.getByRole('banner').locator('img').boundingBox();
+  const label = await page.getByRole('status').boundingBox();
+  const leftOverhang = avatar!.x - label!.x;
+  const rightOverhang = label!.x + label!.width - (avatar!.x + avatar!.width);
+  expect(leftOverhang).toBeGreaterThan(0);
+  expect(Math.abs(leftOverhang - rightOverhang)).toBeLessThanOrEqual(1);
+
+  // Moving the mouse off keeps it open a moment, then it closes.
+  await page.mouse.move(600, 500);
+  expect(await labelOpen(page)).toBe(true);
+  await expect.poll(() => labelOpen(page), { timeout: 2_000 }).toBe(false);
 });
