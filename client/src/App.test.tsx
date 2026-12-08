@@ -1,11 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { createMockApi } from './api/mockApi';
 import type { ChatApi } from './api';
 import { ApiError } from './api/chatApi';
 import { createHttpApi } from './api/httpApi';
+import { SUGGESTION_MS } from './hooks/useSuggestions';
 
 /** No typing pause, so tests don't wait 1–3 s for each reply. */
 const noDelay = () => 0;
@@ -36,6 +37,7 @@ function heldApi() {
 }
 
 afterEach(() => {
+  vi.useRealTimers();
   delete document.documentElement.dataset.theme;
   window.location.hash = '';
 });
@@ -187,6 +189,31 @@ describe('App', () => {
     failReply();
     await screen.findByRole('button', { name: 'Retry' });
     expect(box).toHaveValue('Second question');
+  });
+
+  it('stops suggesting a question once Jimi has answered its topic (FR 1.5)', async () => {
+    // A fake clock that still moves on its own, so the app runs normally but the test can
+    // skip through the 5-second turns of the suggestions.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    renderApp();
+    await screen.findByText(/Hey, how's it going/);
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+
+    // Asked in the user's own words: the mock answers it with the Woodstock intent.
+    await user.type(box, 'Tell me about woodstock{Enter}');
+    await screen.findByText(/Woodstock was something else/);
+
+    // Go round every suggestion still in the queue: Woodstock's isn't among them.
+    const seen = new Set<string>();
+    for (let turn = 0; turn < 6; turn++) {
+      await act(() => vi.advanceTimersByTimeAsync(SUGGESTION_MS));
+      // Every other turn shows the placeholder, with no button.
+      const use = screen.queryByRole('button', { name: /^Use suggestion/ });
+      if (use) seen.add(use.getAttribute('aria-label')!);
+    }
+    expect(seen.size).toBe(3);
+    expect([...seen].join()).not.toMatch(/Woodstock/);
   });
 
   it('keeps the conversation after a visit to the Sources page', async () => {

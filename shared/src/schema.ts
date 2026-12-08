@@ -1,5 +1,12 @@
 import { z } from 'zod';
 
+/**
+ * Maximum message length in characters (JavaScript string length). FR 1.1, FR 5.3.
+ * Here rather than in api.ts because suggested questions in the dialogue file must fit it too,
+ * and api.ts already imports this file.
+ */
+export const MESSAGE_MAX_LENGTH = 100;
+
 /** IDs are kebab-case so content files stay predictable and URL-safe. */
 export const Id = z
   .string()
@@ -53,6 +60,15 @@ export const IntentSchema = z.object({
   spotifyTrackId: SpotifyTrackIdSchema.optional(),
 });
 
+/**
+ * A suggested question the user can pick when they ask for ideas (FR 1.5, FR 5.4). It goes into
+ * the message box as it is, so it must fit the message limit. `area` is the topic it leads to.
+ */
+export const SuggestionSchema = z.object({
+  text: z.string().trim().min(1).max(MESSAGE_MAX_LENGTH),
+  area: Id,
+});
+
 /* CLAUDE GENERATED - " The whole conversation file: topic areas, 
 's greeting and fallback, and every intent.  Also checks that every intent belongs 
 to an area listed in `areas`. " */
@@ -62,9 +78,22 @@ export const DialogueSchema = z
     greeting: VariantListSchema,
     fallback: VariantListSchema,
     intents: z.array(IntentSchema).min(1),
+    // At least two, because the "Need ideas?" button shows two at a time (FR 1.5).
+    suggestions: z.array(SuggestionSchema).min(2),
   })
   .superRefine((dialogue, ctx) => {
     const areaIds = dialogue.areas.map((area) => area.id);
+
+    // Every suggestion must lead to a topic area listed in `areas` (CLAUDE GENERATED).
+    dialogue.suggestions.forEach((suggestion, index) => {
+      if (!areaIds.includes(suggestion.area)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Unknown area "${suggestion.area}". Add it to "areas" first.`,
+          path: ['suggestions', index, 'area'],
+        });
+      }
+    });
 
     dialogue.intents.forEach((intent, index) => {
       if (!areaIds.includes(intent.area)) {
@@ -80,4 +109,5 @@ export const DialogueSchema = z
 export type Variant = z.infer<typeof VariantSchema>;
 export type TopicArea = z.infer<typeof TopicAreaSchema>;
 export type Intent = z.infer<typeof IntentSchema>;
+export type DialogueSuggestion = z.infer<typeof SuggestionSchema>;
 export type Dialogue = z.infer<typeof DialogueSchema>;

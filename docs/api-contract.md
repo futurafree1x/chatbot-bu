@@ -78,13 +78,13 @@ Response (200):
 ```json
 {
   "suggestions": [
-    { "text": "What was Woodstock like?", "areaId": "famous-gigs" },
-    { "text": "What guitar do you play?", "areaId": "guitars-technique" }
+    { "text": "What was Woodstock like?", "areaId": "famous-gigs", "intentId": "woodstock" },
+    { "text": "What guitar do you play?", "areaId": "guitars-technique", "intentId": "favourite-guitar" }
   ]
 }
 ```
 
-Return the whole pool, each suggestion tagged with its area. The client shows two, picking unexplored areas first. Each `text` must be 100 characters or fewer, because it is sent as a message (FR 1.6).
+Return the whole pool, each suggestion tagged with its area and with the intent that answers it. The client shuffles them and shows them one at a time in the empty message box, taking turns with its placeholder, and stops showing one once a reply's `intentId` matches its `intentId` (FR 1.5). Tab, or the "+" beside it, puts its `text` in the message box for the user to change or send (FR 1.6), so each `text` must be 100 characters or fewer. The server keeps them in `dialogue.json` under `suggestions`, where each has a `text` and an `area`; it works out `intentId` itself at start-up, by running each `text` through the same matcher that answers messages, and leaves out any that match no intent.
 
 ### `GET /api/sources`
 

@@ -19,6 +19,16 @@ export const START = {
   ],
 };
 
+/** The `GET /api/suggestions` answer the tests use (FR 1.5, FR 5.4). */
+export const SUGGESTIONS = {
+  suggestions: [
+    { text: 'Where were you born?', areaId: 'life-story', intentId: 'birth' },
+    { text: 'What was Woodstock like?', areaId: 'famous-gigs', intentId: 'woodstock' },
+    { text: 'What guitar do you play?', areaId: 'guitars-technique', intentId: 'favourite-guitar' },
+    { text: 'What was your first album?', areaId: 'music-albums', intentId: 'are-you-experienced' },
+  ],
+};
+
 /** One `POST /api/messages` answer. */
 export interface FakeReply {
   reply: string;
@@ -58,6 +68,8 @@ export interface FakeServerOptions {
   startFails?: () => boolean;
   /** How many of the first `POST /api/messages` requests fail (FR 6.1). */
   failMessages?: number;
+  /** True to make `GET /api/suggestions` fail, so no suggestions show in the box. */
+  suggestionsFail?: boolean;
   /** How the failing requests fail. Defaults to `server-error`. */
   failure?: FakeFailure;
 }
@@ -107,6 +119,7 @@ export async function fakeServer(page: Page, options: FakeServerOptions = {}): P
     replyDelayMs = 0,
     startFails = () => false,
     failMessages = 0,
+    suggestionsFail = false,
     failure = 'server-error',
   } = options;
   const sent: SentMessage[] = [];
@@ -115,6 +128,9 @@ export async function fakeServer(page: Page, options: FakeServerOptions = {}): P
     if (startFails()) return fail(route, failure);
     await route.fulfill({ json: START });
   });
+  await page.route('**/api/suggestions', (route) =>
+    suggestionsFail ? fail(route, failure) : route.fulfill({ json: SUGGESTIONS }),
+  );
   await page.route('**/api/messages', async (route) => {
     const body = route.request().postDataJSON() as SentMessage;
     sent.push(body);

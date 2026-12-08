@@ -13,6 +13,7 @@ import { SpotifyConsentContext } from './components/SpotifyPlayer/spotifyConsent
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
 import { useStickToBottom } from './hooks/useStickToBottom';
+import { useSuggestions } from './hooks/useSuggestions';
 import { usePreventPageDrag } from './hooks/usePreventPageDrag';
 import { useVisibleViewport } from './hooks/useVisibleViewport';
 import { useTheme } from './hooks/useTheme';
@@ -48,6 +49,9 @@ export interface AppProps {
  * has already typed something new there). Send stays disabled until Retry works, and Retry
  * sends whatever is in the box, so the user can fix the message first; Enter in the box
  * does the same.
+ *
+ * Suggestions (FR 1.5, FR 1.6): the empty message box takes turns showing suggested
+ * questions, in a random order, leaving out any Jimi has already answered (see ChatInput).
  */
 export function App({ api = defaultApi, typingDelay }: AppProps) {
   const { theme, toggleTheme } = useTheme();
@@ -66,6 +70,13 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
     [],
   );
   const conversation = useConversation(api, { typingDelay, onReplyFailed: restoreDraft });
+  // Intents Jimi has answered so far, so their suggestions stop showing (FR 1.5).
+  const answeredIntentIds = useMemo(
+    () => new Set(conversation.messages.flatMap((m) => (m.intentId ? [m.intentId] : []))),
+    [conversation.messages],
+  );
+  // Loaded once here, so a visit to Sources doesn't load them again.
+  const suggestions = useSuggestions(api, answeredIntentIds);
   // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
   const { scrollRef, scrollToBottom } = useStickToBottom();
   // The conversation panel, so Retry can hand the focus to it (see handleRetry).
@@ -159,6 +170,7 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
             </section>
             <div className={styles.composer}>
               <ChatInput
+                suggestions={suggestions}
                 onSend={handleSend}
                 canSend={conversation.status === 'ready' && !conversation.isTyping}
                 sendButtonBlocked={conversation.replyFailed}
