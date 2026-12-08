@@ -1,6 +1,6 @@
 /**
  * @file `useConversation`: the conversation's state. It loads Jimi's greeting and sends the
- * user's messages; step 9 adds error handling with Retry.
+ * user's messages, and lets the user retry when the server fails (FR 6.1).
  */
 import { MAX_DISCUSSED_INTENTS, MESSAGE_MAX_LENGTH } from '@hendrix/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -26,6 +26,20 @@ function wait(ms: number): Promise<void> {
 }
 
 /**
+ * Waits for a request and for the typing time, whichever is longer, then settles as the
+ * request did. A failure waits for the typing time too, so pressing Retry while the server is
+ * still down shows "Jimi is typing" again before the notice comes back, rather than the
+ * notice flickering and looking as if Retry did nothing.
+ * @param request The request to the server.
+ * @param ms The typing time, in milliseconds.
+ */
+async function withTypingTime<T>(request: Promise<T>, ms: number): Promise<T> {
+  const [result] = await Promise.allSettled([request, wait(ms)]);
+  if (result.status === 'rejected') throw result.reason;
+  return result.value;
+}
+
+/**
  * Adds an intent to the end of the "discussed so far" list the server needs (FR 5.6).
  *
  * The contract wants the list oldest to newest with no repeats, so an intent that comes up
@@ -42,7 +56,8 @@ export function addDiscussedIntent(ids: readonly string[], intentId: string): st
  * Where the conversation is up to:
  * - `loading`: waiting for the greeting.
  * - `ready`: the greeting is shown; the user can chat.
- * - `error`: the greeting couldn't be loaded. Step 9 shows a notice and a Retry button.
+ * - `error`: the greeting couldn't be loaded. The chat shows a notice with a Retry button
+ *   (FR 6.1), which calls {@link Conversation.retryGreeting}.
  */
 export type ConversationStatus = 'loading' | 'ready' | 'error';
 
@@ -58,11 +73,20 @@ export interface Conversation {
    */
   isTyping: boolean;
   /**
+   * True when the last message got no reply (a network error, a server error, or no answer
+   * within 5 seconds). Its bubble has been taken away and its text handed to `onReplyFailed`,
+   * and the chat shows a notice with a Retry button (FR 6.1). Sending again clears it.
+   */
+  replyFailed: boolean;
+  /**
    * Sends the user's message and fetches Jimi's reply (FR 1.4, FR 5.2). The text is trimmed
    * first. Does nothing if the trimmed text is empty or too long (FR 1.1, FR 1.3), if the
-   * greeting hasn't arrived, or if a reply is still on its way (FR 6.2).
+   * greeting hasn't arrived, or if a reply is still on its way (FR 6.2). After a failed reply
+   * this is also how the user retries.
    */
   send: (text: string) => void;
+  /** Loads the greeting again after it failed (FR 6.1). Does nothing at any other time. */
+  retryGreeting: () => void;
 }
 
 /** Options for {@link useConversation}. */
@@ -73,6 +97,11 @@ export interface ConversationOptions {
    * not inline), or the greeting is loaded again on every render.
    */
   typingDelay?: () => number;
+  /**
+   * Called with the user's message when it got no reply, after its bubble has been taken
+   * away, so `App` can put the text back in the message box for a retry (FR 6.1).
+   */
+  onReplyFailed?: (text: string) => void;
 }
 
 /**
@@ -89,19 +118,28 @@ export interface ConversationOptions {
  *   questions in order.
  * - Each request carries the intents discussed so far (FR 5.6), which the server uses for
  *   follow-up questions and to know when every topic is covered (FR 7.3).
+ * - If a request fails or takes longer than 5 seconds (the API client's time limit), the
+ *   typing indicator goes and the chat shows an error notice with a Retry button (FR 6.1).
+ *   A failed greeting is loaded again by `retryGreeting`. A failed message is taken out of
+ *   the conversation and handed back through `onReplyFailed`, so the user can send it again
+ *   from the message box; until they do, `replyFailed` is true.
  * - Everything is held in React state only, so a refresh starts a new conversation (FR 4.5)
  *   and nothing is saved in the browser (NFR-23).
  * @param api Where to load data from: the real server or the mock (see `src/api`).
  * @param options Timing options; see {@link ConversationOptions}.
  * @param options.typingDelay Returns the typing time before a reply, in ms.
+ * @param options.onReplyFailed Gets back the text of a message that got no reply.
  */
 export function useConversation(
   api: ChatApi,
-  { typingDelay = randomTypingDelay }: ConversationOptions = {},
+  { typingDelay = randomTypingDelay, onReplyFailed }: ConversationOptions = {},
 ): Conversation {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<ConversationStatus>('loading');
   const [isTyping, setIsTyping] = useState(true);
+  const [replyFailed, setReplyFailed] = useState(false);
+  // Goes up by one for each Retry after a failed greeting, which runs the loading effect again.
+  const [greetingAttempt, setGreetingAttempt] = useState(0);
   // Message ids only need to be unique within this page visit, so a counter is enough.
   const nextId = useRef(1);
   // Intents Jimi has talked about so far, oldest first (FR 5.6). A ref, not state, because
@@ -136,8 +174,8 @@ export function useConversation(
     // runs this effect twice), ignore the late answer instead of adding a second greeting.
     let cancelled = false;
 
-    Promise.all([api.start(), wait(typingDelay())]).then(
-      ([start]) => {
+    withTypingTime(api.start(), typingDelay()).then(
+      (start) => {
         if (cancelled) return;
         setMessages([newMessage('jimi', start.greeting)]);
         setStatus('ready');
@@ -153,7 +191,15 @@ export function useConversation(
     return () => {
       cancelled = true;
     };
-  }, [api, typingDelay, newMessage]);
+    // greetingAttempt isn't read inside, but a new value means "load it again" (Retry).
+  }, [api, typingDelay, newMessage, greetingAttempt]);
+
+  const retryGreeting = useCallback(() => {
+    if (status !== 'error') return;
+    setStatus('loading');
+    setIsTyping(true);
+    setGreetingAttempt((attempt) => attempt + 1);
+  }, [status]);
 
   const send = useCallback(
     (text: string) => {
@@ -162,13 +208,15 @@ export function useConversation(
       if (status !== 'ready' || replyPending.current) return;
 
       replyPending.current = true;
-      setMessages((previous) => [...previous, newMessage('user', message)]);
+      const sent = newMessage('user', message);
+      setMessages((previous) => [...previous, sent]);
+      setReplyFailed(false);
       setIsTyping(true);
 
       const request = { message, discussedIntentIds: discussedIntentIds.current };
-      Promise.all([api.sendMessage(request), wait(typingDelay())])
+      withTypingTime(api.sendMessage(request), typingDelay())
         .then(
-          ([response]) => {
+          (response) => {
             if (!mounted.current) return;
             if (response.intentId !== null) {
               discussedIntentIds.current = addDiscussedIntent(
@@ -182,8 +230,11 @@ export function useConversation(
             setMessages((previous) => [...previous, reply]);
           },
           () => {
-            // Step 9 shows an in-character error and a Retry button here (FR 6.1). Until then
-            // the typing indicator just goes away, so the user can try again.
+            if (!mounted.current) return;
+            // Take the unanswered message out and hand its text back for a retry (FR 6.1).
+            setMessages((previous) => previous.filter((m) => m.id !== sent.id));
+            setReplyFailed(true);
+            onReplyFailed?.(message);
           },
         )
         .finally(() => {
@@ -191,8 +242,8 @@ export function useConversation(
           if (mounted.current) setIsTyping(false);
         });
     },
-    [api, typingDelay, status, newMessage],
+    [api, typingDelay, status, newMessage, onReplyFailed],
   );
 
-  return { messages, status, isTyping, send };
+  return { messages, status, isTyping, replyFailed, send, retryGreeting };
 }

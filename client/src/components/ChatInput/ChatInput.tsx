@@ -25,8 +25,14 @@ export interface ChatInputProps {
    */
   canSend?: boolean;
   /**
-   * Text to start with: the unsent message the user left when they went to another page
-   * (FR 1.7). Read once, when the box appears.
+   * True while the error notice after a failed reply is showing (FR 6.1): the Send button is
+   * disabled, because the notice's Retry button sends instead. Enter still sends, as a retry.
+   */
+  sendButtonBlocked?: boolean;
+  /**
+   * The message in the box: the unsent message the user left when they went to another page
+   * (FR 1.7), or a message handed back after it got no reply (FR 6.1). The box starts with it,
+   * and takes it whenever the parent changes it to something other than what is typed.
    */
   draft?: string;
   /** Called with the box's text after every change, so the parent can keep it (FR 1.7). */
@@ -85,7 +91,8 @@ function limitBand(remaining: number): number {
  * - Enter sends; so does the Send button (FR 1.4). Messages are one line: Shift+Enter does
  *   nothing and line breaks in pasted text become spaces.
  * - Send is disabled while the message is empty or only spaces (FR 1.3), longer than
- *   100 characters (FR 1.1), or while Jimi is typing (FR 6.2).
+ *   100 characters (FR 1.1), while Jimi is typing (FR 6.2), or while the error notice's Retry
+ *   button is the way to send (FR 6.1).
  * - The user may type past 100 characters. The count then goes below zero ("−3") and turns
  *   the error colour, and the box is marked invalid, until the message is short enough
  *   (FR 1.1, FR 1.2). The minus sign and the disabled button mean colour is not the only cue
@@ -94,14 +101,28 @@ function limitBand(remaining: number): number {
  *   are left, and a hidden live region speaks up only as the limit gets close.
  * - Unsent text isn't lost by visiting another page: the box starts from `draft` and reports
  *   every change through `onDraftChange`, and `App` keeps it while the box is off screen
- *   (FR 1.7).
+ *   (FR 1.7). `App` also uses `draft` to put a message that got no reply back in the box.
  * - After sending, the box is cleared and keeps the focus, ready for the next question
  *   (but a finger on Send doesn't reopen a phone keyboard that was put away).
  * - On iPhones, tapping the box opens the keyboard without the page jumping
  *   (`useFocusWithoutPan`).
  */
-export function ChatInput({ onSend, canSend = true, draft = '', onDraftChange }: ChatInputProps) {
+export function ChatInput({
+  onSend,
+  canSend = true,
+  sendButtonBlocked = false,
+  draft = '',
+  onDraftChange,
+}: ChatInputProps) {
   const [text, setText] = useState(draft);
+  // Take a new `draft` from the parent, such as a failed message handed back (FR 6.1). Every
+  // key press also comes back as a new `draft`, but that one matches the text already, so
+  // nothing changes. This is React's "adjust state while rendering" pattern.
+  const [previousDraft, setPreviousDraft] = useState(draft);
+  if (draft !== previousDraft) {
+    setPreviousDraft(draft);
+    if (draft !== text) setText(draft);
+  }
   const [announcement, setAnnouncement] = useState('');
   const boxRef = useRef<HTMLTextAreaElement>(null);
   const ids = useId();
@@ -202,7 +223,7 @@ export function ChatInput({ onSend, canSend = true, draft = '', onDraftChange }:
         <button
           type="submit"
           className={styles.send}
-          disabled={!sendEnabled}
+          disabled={!sendEnabled || sendButtonBlocked}
           aria-label="Send"
           title="Send"
           onPointerDown={(event) => {

@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ChatInput } from './ChatInput';
 
-function renderInput(props: { canSend?: boolean; draft?: string } = {}) {
+function renderInput(
+  props: { canSend?: boolean; sendButtonBlocked?: boolean; draft?: string } = {},
+) {
   const onSend = vi.fn();
   const onDraftChange = vi.fn();
   render(<ChatInput onSend={onSend} onDraftChange={onDraftChange} {...props} />);
@@ -148,5 +150,36 @@ describe('ChatInput', () => {
     expect(box).toHaveValue('Tell me more');
     expect(sendButton).toBeDisabled();
     expect(onSend).not.toHaveBeenCalled();
+  });
+
+  it('takes a message handed back by the parent, such as one that got no reply (FR 6.1)', async () => {
+    const { rerender } = render(<ChatInput onSend={() => {}} draft="" />);
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+    expect(box).toHaveValue('');
+
+    rerender(<ChatInput onSend={() => {}} draft="Where did you grow up?" />);
+    expect(box).toHaveValue('Where did you grow up?');
+    expect(box).toHaveAccessibleDescription('78 characters left');
+  });
+
+  it('keeps what the user types when the parent echoes it back as the draft (FR 1.7)', async () => {
+    let draft = '';
+    const { rerender } = render(
+      <ChatInput onSend={() => {}} draft={draft} onDraftChange={(text) => (draft = text)} />,
+    );
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+    await userEvent.type(box, 'Hey');
+    rerender(
+      <ChatInput onSend={() => {}} draft={draft} onDraftChange={(text) => (draft = text)} />,
+    );
+    expect(box).toHaveValue('Hey');
+  });
+
+  it('can block the Send button while Enter still sends, for the error notice (FR 6.1)', async () => {
+    const { onSend, box, sendButton } = renderInput({ sendButtonBlocked: true });
+    await userEvent.type(box, 'Hello');
+    expect(sendButton).toBeDisabled();
+    await userEvent.type(box, '{Enter}');
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('Hello');
   });
 });

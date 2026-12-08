@@ -276,3 +276,71 @@ test('loads Spotify players only after the user agrees to cookies (FR 8.6, FR 8.
   await expect(page.getByTitle('Spotify player: Purple Haze')).toHaveCount(2);
   await expect(page.getByRole('button', { name: /Load Spotify player/ })).toHaveCount(0);
 });
+
+const retryButton = (page: Page) => page.getByRole('button', { name: 'Retry' });
+
+test('shows an in-character notice when the greeting fails, and Retry loads it (FR 6.1)', async ({
+  page,
+}) => {
+  let startFails = true;
+  await fakeServer(page, { startFails: () => startFails });
+  await page.goto('/');
+
+  await expect(retryButton(page)).toBeVisible();
+  await expect(log(page)).toContainText(/Jimi: .*Retry/);
+  await expect(sendButton(page)).toBeDisabled();
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is offline');
+
+  startFails = false;
+  await retryButton(page).click();
+  await expect(log(page).getByText('Jimi is typing')).toBeVisible();
+  await expect(log(page).getByText(GREETING)).toBeVisible();
+  await expect(retryButton(page)).toHaveCount(0);
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is online');
+});
+
+test('puts a message that got no reply back in the box, and Retry sends it (FR 6.1)', async ({
+  page,
+}) => {
+  const server = await fakeServer(page, { failMessages: 1 });
+  await openChat(page);
+
+  await box(page).fill('Where did you grow up?');
+  await box(page).press('Enter');
+  await expect(retryButton(page)).toBeVisible();
+  await expect(log(page)).not.toContainText('You: Where did you grow up?');
+  await expect(log(page)).toContainText('back in the box');
+  await expect(box(page)).toHaveValue('Where did you grow up?');
+  await expect(sendButton(page)).toBeDisabled();
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is offline');
+
+  // Retry sends what is in the box, so the user can change it first.
+  await box(page).fill('Where did you grow up, man?');
+  await retryButton(page).click();
+  await expect(log(page)).toContainText('You: Where did you grow up, man?');
+  await expect(log(page)).toContainText('Jimi: You said: Where did you grow up, man?');
+  await expect(retryButton(page)).toHaveCount(0);
+  await expect(box(page)).toHaveValue('');
+  await expect(statusDot(page)).toHaveAccessibleName('Jimi is online');
+  expect(server.sent.map((m) => m.message)).toEqual([
+    'Where did you grow up?',
+    'Where did you grow up, man?',
+  ]);
+});
+
+test('gives up on a reply after 5 seconds and offers Retry (FR 6.1)', async ({ page }) => {
+  await fakeServer(page, { failMessages: 1, failure: 'no-answer' });
+  await openChat(page);
+
+  await box(page).fill('Are you there?');
+  const sentAt = Date.now();
+  await box(page).press('Enter');
+  await expect(log(page).getByText('Jimi is typing')).toBeVisible();
+  await expect(retryButton(page)).toBeVisible();
+  expect(Date.now() - sentAt).toBeGreaterThanOrEqual(4_900);
+  await expect(log(page).getByText('Jimi is typing')).toBeHidden();
+
+  // Enter in the box retries too.
+  await box(page).press('Enter');
+  await expect(log(page)).toContainText('Jimi: You said: Are you there?');
+});

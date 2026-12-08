@@ -82,12 +82,49 @@ describe('useConversation', () => {
     expect(result.current.messages).toHaveLength(1);
   });
 
-  it('stops typing and reports an error when the greeting cannot be loaded', async () => {
+  it('stops typing and reports an error when the greeting cannot be loaded (FR 6.1)', async () => {
     const api = fakeApi(() => Promise.reject(new ApiError('network', 'offline')));
     const { result } = renderHook(() => useConversation(api, { typingDelay: noDelay }));
     await waitFor(() => expect(result.current.status).toBe('error'));
     expect(result.current.isTyping).toBe(false);
     expect(result.current.messages).toEqual([]);
+  });
+
+  it('shows "Jimi is typing" for the typing time before a failed greeting too (FR 4.3, FR 6.1)', async () => {
+    vi.useFakeTimers();
+    const api = fakeApi(() => Promise.reject(new ApiError('network', 'offline')));
+    const { result } = renderHook(() => useConversation(api, { typingDelay: () => 800 }));
+
+    await act(() => vi.advanceTimersByTimeAsync(799));
+    expect(result.current).toMatchObject({ status: 'loading', isTyping: true });
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current).toMatchObject({ status: 'error', isTyping: false });
+  });
+
+  it('loads the greeting again on retryGreeting, with "Jimi is typing" meanwhile (FR 6.1)', async () => {
+    const start = vi
+      .fn<ChatApi['start']>()
+      .mockRejectedValueOnce(new ApiError('timeout', 'too slow'))
+      .mockResolvedValue(START);
+    const api = fakeApi(start);
+    const { result } = renderHook(() => useConversation(api, { typingDelay: noDelay }));
+    await waitFor(() => expect(result.current.status).toBe('error'));
+
+    act(() => result.current.retryGreeting());
+    expect(result.current).toMatchObject({ status: 'loading', isTyping: true });
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(result.current.messages.map((m) => m.text)).toEqual(["Hey, I'm Jimi."]);
+  });
+
+  it('does nothing on retryGreeting unless the greeting failed', async () => {
+    const start = vi.fn<ChatApi['start']>().mockResolvedValue(START);
+    const api = fakeApi(start);
+    const { result } = renderHook(() => useConversation(api, { typingDelay: noDelay }));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    act(() => result.current.retryGreeting());
+    expect(result.current.status).toBe('ready');
+    expect(start).toHaveBeenCalledOnce();
   });
 
   it('ignores a greeting that arrives after the component has gone', async () => {
@@ -121,9 +158,13 @@ describe('addDiscussedIntent (FR 5.6)', () => {
 
 describe('useConversation: sending', () => {
   /** Renders the hook and waits for the greeting, so the user can send. */
-  async function ready(sendMessage: ChatApi['sendMessage'], typingDelay = noDelay) {
+  async function ready(
+    sendMessage: ChatApi['sendMessage'],
+    typingDelay = noDelay,
+    onReplyFailed?: (text: string) => void,
+  ) {
     const api = fakeApi(() => Promise.resolve(START), sendMessage);
-    const hook = renderHook(() => useConversation(api, { typingDelay }));
+    const hook = renderHook(() => useConversation(api, { typingDelay, onReplyFailed }));
     await waitFor(() => expect(hook.result.current.status).toBe('ready'));
     return hook;
   }
@@ -226,18 +267,85 @@ describe('useConversation: sending', () => {
     expect(sendMessage).not.toHaveBeenCalled();
   });
 
-  it('stops typing when a reply fails, so the user can send again (step 9 adds the error notice)', async () => {
+  it('takes a message that got no reply out and hands its text back (FR 6.1)', async () => {
+    const sendMessage = vi.fn(() => Promise.reject(new ApiError('timeout', 'too slow')));
+    const onReplyFailed = vi.fn();
+    const { result } = await ready(sendMessage, noDelay, onReplyFailed);
+
+    act(() => result.current.send('  Where did you grow up?  '));
+    expect(result.current.replyFailed).toBe(false);
+    await waitFor(() => expect(result.current.replyFailed).toBe(true));
+
+    expect(result.current.isTyping).toBe(false);
+    expect(result.current.messages.map((m) => [m.author, m.text])).toEqual([
+      ['jimi', "Hey, I'm Jimi."],
+    ]);
+    expect(onReplyFailed).toHaveBeenCalledExactlyOnceWith('Where did you grow up?');
+  });
+
+  it('shows "Jimi is typing" for the typing time before a failed reply too (FR 4.3, FR 6.1)', async () => {
+    const sendMessage = vi.fn(() => Promise.reject(new ApiError('network', 'offline')));
+    let delay = 0;
+    const { result } = await ready(sendMessage, () => delay);
+
+    vi.useFakeTimers();
+    delay = 1500;
+    act(() => result.current.send('hi'));
+    await act(() => vi.advanceTimersByTimeAsync(1499));
+    expect(result.current).toMatchObject({ isTyping: true, replyFailed: false });
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current).toMatchObject({ isTyping: false, replyFailed: true });
+  });
+
+  it('retries by sending again, which clears the failure (FR 6.1)', async () => {
     const sendMessage = vi
       .fn<ChatApi['sendMessage']>()
+      .mockRejectedValueOnce(new ApiError('http', 'HTTP 500', { status: 500 }))
+      .mockImplementation(() => reply('childhood'));
+    const { result } = await ready(sendMessage);
+
+    act(() => result.current.send('first'));
+    await waitFor(() => expect(result.current.replyFailed).toBe(true));
+
+    act(() => result.current.send('first, again'));
+    expect(result.current.replyFailed).toBe(false);
+    await waitFor(() => expect(result.current.isTyping).toBe(false));
+    expect(result.current.messages.map((m) => [m.author, m.text])).toEqual([
+      ['jimi', "Hey, I'm Jimi."],
+      ['user', 'first, again'],
+      ['jimi', 'Reply to childhood'],
+    ]);
+  });
+
+  it('does not count a failed reply as a discussed intent (FR 5.6)', async () => {
+    const sendMessage = vi
+      .fn<ChatApi['sendMessage']>()
+      .mockImplementationOnce(() => reply('childhood'))
       .mockRejectedValueOnce(new ApiError('timeout', 'too slow'))
       .mockImplementation(() => reply(null));
     const { result } = await ready(sendMessage);
 
-    act(() => result.current.send('first'));
-    await waitFor(() => expect(result.current.isTyping).toBe(false));
-    expect(result.current.messages.at(-1)).toMatchObject({ author: 'user', text: 'first' });
+    for (const text of ['one', 'two', 'three']) {
+      act(() => result.current.send(text));
+      await waitFor(() => expect(result.current.isTyping).toBe(false));
+    }
+    expect(sendMessage.mock.calls.map(([request]) => request.discussedIntentIds)).toEqual([
+      [],
+      ['childhood'],
+      ['childhood'],
+    ]);
+  });
 
-    act(() => result.current.send('second'));
-    await waitFor(() => expect(result.current.messages.at(-1)?.author).toBe('jimi'));
+  it('ignores a failed reply that arrives after the component has gone', async () => {
+    let fail!: (error: Error) => void;
+    const sendMessage = vi.fn(() => new Promise<never>((_, reject) => (fail = reject)));
+    const onReplyFailed = vi.fn();
+    const { result, unmount } = await ready(sendMessage, noDelay, onReplyFailed);
+
+    act(() => result.current.send('hello'));
+    unmount();
+    fail(new ApiError('network', 'offline'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(onReplyFailed).not.toHaveBeenCalled();
   });
 });
