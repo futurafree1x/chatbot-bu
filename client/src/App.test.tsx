@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createMockApi } from './api/mockApi';
 import type { ChatApi } from './api';
+import { ApiError } from './api/chatApi';
 import { createHttpApi } from './api/httpApi';
 
 /** No typing pause, so tests don't wait 1–3 s for each reply. */
@@ -92,6 +93,100 @@ describe('App', () => {
     const log = screen.getByRole('log', { name: 'Messages' });
     await waitFor(() => expect(log).not.toHaveTextContent(/Jimi is typing/));
     expect(screen.getByRole('button', { name: 'Jimi is offline' })).toBeInTheDocument();
+  });
+
+  it('shows an in-character notice when the greeting fails, and Retry loads it (FR 6.1)', async () => {
+    const mock = createMockApi({ latencyMs: 0 });
+    let fail = true;
+    renderApp({
+      ...mock,
+      start: () => (fail ? Promise.reject(new ApiError('network', 'offline')) : mock.start()),
+    });
+    const retry = await screen.findByRole('button', { name: 'Retry' });
+    expect(screen.getByRole('log', { name: 'Messages' })).toHaveTextContent(/^Jimi: .*Retry/);
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+
+    fail = false;
+    await userEvent.click(retry);
+    expect(await screen.findByText(/Hey, how's it going/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Conversation' })).toHaveFocus();
+    expect(await screen.findByRole('button', { name: 'Jimi is online' })).toBeInTheDocument();
+  });
+
+  it('puts a message that got no reply back in the box, and Retry sends it (FR 6.1, FR 4.10)', async () => {
+    const mock = createMockApi({ latencyMs: 0 });
+    let fail = true;
+    renderApp({
+      ...mock,
+      sendMessage: (request) =>
+        fail ? Promise.reject(new ApiError('timeout', 'too slow')) : mock.sendMessage(request),
+    });
+    await screen.findByRole('button', { name: 'Jimi is online' });
+    const log = screen.getByRole('log', { name: 'Messages' });
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+    const sendButton = screen.getByRole('button', { name: 'Send' });
+
+    await userEvent.type(box, 'What guitar do you play?{Enter}');
+    const retry = await screen.findByRole('button', { name: 'Retry' });
+    expect(log).not.toHaveTextContent('You: What guitar do you play?');
+    expect(log).toHaveTextContent(/back in the box/);
+    expect(box).toHaveValue('What guitar do you play?');
+    expect(sendButton).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Jimi is offline' })).toBeInTheDocument();
+
+    // Retry sends what is in the box, so it can't be used while the box is empty.
+    await userEvent.clear(box);
+    expect(retry).toBeDisabled();
+    await userEvent.type(box, 'What guitar do you play, man?');
+    expect(retry).toBeEnabled();
+    expect(sendButton).toBeDisabled();
+
+    fail = false;
+    await userEvent.click(retry);
+    expect(log).toHaveTextContent('You: What guitar do you play, man?');
+    expect(box).toHaveValue('');
+    expect(await screen.findByText(/Stratocaster flipped upside down/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Jimi is online' })).toBeInTheDocument();
+  });
+
+  it('retries with Enter in the box too (FR 6.1)', async () => {
+    const mock = createMockApi({ latencyMs: 0 });
+    let fail = true;
+    renderApp({
+      ...mock,
+      sendMessage: (request) =>
+        fail ? Promise.reject(new ApiError('network', 'offline')) : mock.sendMessage(request),
+    });
+    await screen.findByText(/Hey, how's it going/);
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+
+    await userEvent.type(box, 'What guitar do you play?{Enter}');
+    await screen.findByRole('button', { name: 'Retry' });
+    fail = false;
+    await userEvent.type(box, '{Enter}');
+    expect(await screen.findByText(/Stratocaster flipped upside down/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
+  });
+
+  it('keeps a new message the user typed while waiting, rather than the failed one (FR 6.1)', async () => {
+    const { api, releaseStart } = heldApi();
+    let failReply!: () => void;
+    renderApp({
+      ...api,
+      sendMessage: () =>
+        new Promise((_, reject) => (failReply = () => reject(new ApiError('network', 'x')))),
+    });
+    releaseStart();
+    await screen.findByText(/Hey, how's it going/);
+    const box = screen.getByRole('textbox', { name: 'Message to Jimi' });
+
+    await userEvent.type(box, 'First question{Enter}');
+    await userEvent.type(box, 'Second question');
+    failReply();
+    await screen.findByRole('button', { name: 'Retry' });
+    expect(box).toHaveValue('Second question');
   });
 
   it('keeps the conversation after a visit to the Sources page', async () => {

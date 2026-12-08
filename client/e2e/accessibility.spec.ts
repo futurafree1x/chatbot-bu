@@ -49,6 +49,15 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(await axeProblems(page)).toEqual([]);
     });
 
+    test("Jimi's error notice has no problems axe can find (NFR-1, FR 6.1)", async ({ page }) => {
+      await fakeServer(page, { failMessages: 1 });
+      await openChat(page);
+      await box(page).fill('Hello?');
+      await box(page).press('Enter');
+      await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
     test('the open menu and the Sources page have no problems axe can find (NFR-1)', async ({
       page,
     }) => {

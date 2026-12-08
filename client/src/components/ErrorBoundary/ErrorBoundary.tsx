@@ -25,7 +25,7 @@ interface ErrorBoundaryState {
  * `getDerivedStateFromError` and `componentDidCatch`; there is no hook for it.
  *
  * Errors in event handlers and network calls are not caught here. Those are handled where they
- * happen, with the in-character error message and Retry button (FR 6.1, step 9).
+ * happen, with the in-character error notice and Retry button (FR 6.1, see ErrorNotice).
  *
  * Reloading starts a fresh conversation, which is expected because nothing is saved (FR 4.5).
  */
