@@ -24,12 +24,16 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - name: Type-check (NFR-18)
+      - name: Type-check the client, server and shared code (NFR-18)
         run: npm run typecheck
       - name: Lint the client (NFR-18, NFR-19)
         run: npm run lint -w client
       - name: Check formatting of the client (NFR-18)
         run: npm run format:check -w client
+      - name: Lint the server and shared code (NFR-18, NFR-19)
+        run: npm run lint:backend
+      - name: Check formatting of the server and shared code (NFR-18)
+        run: npm run format:check:backend
       - name: Unit and integration tests (server and client)
         run: npm test
       - name: No high or critical vulnerabilities (NFR-16)

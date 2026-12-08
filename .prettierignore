@@ -5,3 +5,6 @@ playwright-report
 test-results
 package-lock.json
 docs
+
+# Edited by hand by the whole team; reformatting it would conflict with their changes.
+server/src/content/dialogue.json

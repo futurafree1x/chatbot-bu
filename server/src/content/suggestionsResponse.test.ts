@@ -21,7 +21,7 @@ describe('suggestionsResponse (FR 5.4)', () => {
 
   it('leaves out a suggestion that matches no intent', () => {
     const body = suggestionsResponse(dialogue, (text) =>
-      text === dialogue.suggestions[0].text ? null : match(text),
+      text === dialogue.suggestions[0].text ? undefined : match(text),
     );
     expect(body.suggestions).toHaveLength(dialogue.suggestions.length - 1);
     expect(body.suggestions.map((s) => s.text)).not.toContain(dialogue.suggestions[0].text);

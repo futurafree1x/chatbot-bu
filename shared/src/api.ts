@@ -35,6 +35,7 @@ export const SendMessageRequestSchema = z.object({
     }),
 });
 
+/** A song player in a reply: Spotify's embed URL for the track, and its title (FR 8.6). */
 export const SpotifyEmbedSchema = z.object({
   src: z
     .string()
@@ -42,6 +43,7 @@ export const SpotifyEmbedSchema = z.object({
   title: z.string().trim().min(1),
 });
 
+/** A song player in a reply; see {@link SpotifyEmbedSchema}. */
 export type SpotifyEmbed = z.infer<typeof SpotifyEmbedSchema>;
 
 /** Successful (200) response of `POST /api/messages`. */

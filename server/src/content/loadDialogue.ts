@@ -1,3 +1,4 @@
+/** @file `loadDialogue`: reads and validates Jimi's dialogue at start-up (FR 5.1, FR 5.5). */
 //CLAUDE GENERATED
 
 import { readFileSync } from 'node:fs';
@@ -22,7 +23,9 @@ export function loadDialogue(file: URL = DIALOGUE_FILE): Dialogue {
   try {
     json = JSON.parse(raw);
   } catch (error) {
-    throw new Error(`Dialogue file is not valid JSON: ${(error as Error).message}`);
+    throw new Error(`Dialogue file is not valid JSON: ${(error as Error).message}`, {
+      cause: error,
+    });
   }
 
   const result = DialogueSchema.safeParse(json);

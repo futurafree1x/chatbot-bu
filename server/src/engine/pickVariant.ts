@@ -1,3 +1,4 @@
+/** @file `pickVariant`: picks a weighted random reply (FR 2.2, NFR-11). */
 import type { Variant } from '@hendrix/shared';
 
 /**
