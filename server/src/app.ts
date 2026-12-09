@@ -20,8 +20,9 @@ import { pickVariant } from './engine/pickVariant';
 import { findFollowUp } from './engine/findFollowUp';
 import { sendError } from './http/sendError';
 
-/**set messages one client may send per minute before getting 429 (NFR 14) */
+/** how many messages one client may send per minute before getting 429 (NFR-14). */
 export const MESSAGES_PER_MINUTE = 30;
+
 /** The largest request body accepted (NFR-12; see docs/api-contract.md). */
 export const BODY_LIMIT = '10kb';
 
