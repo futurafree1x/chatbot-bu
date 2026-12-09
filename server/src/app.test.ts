@@ -92,6 +92,21 @@ describe('POST /api/messages (FR 5.2)', () => {
     expect(woodstock.variants.map((v) => v.text)).toContain(body.reply);
   });
 
+  it('answers "tell me more" with a follow-up about the previous intent (FR 7.1)', async () => {
+    const response = await send({ message: 'Tell me more', discussedIntentIds: ['woodstock'] });
+    expect(response.status).toBe(200);
+    const body = SendMessageResponseSchema.parse(await response.json());
+    const woodstock = dialogue.intents.find((intent) => intent.id === 'woodstock');
+    expect(body.intentId).toBe('woodstock');
+    expect(woodstock?.followUps?.map((v) => v.text)).toContain(body.reply);
+  });
+
+  it('treats "tell me more" as unmatched when nothing has been discussed yet', async () => {
+    const response = await send({ message: 'Tell me more', discussedIntentIds: [] });
+    const body = SendMessageResponseSchema.parse(await response.json());
+    expect(body.intentId).toBeNull();
+  });
+
   it('answers a message it cannot match with the fallback (FR 2.5)', async () => {
     const response = await send({ message: 'qwertyuiop', discussedIntentIds: [] });
     const body = SendMessageResponseSchema.parse(await response.json());
