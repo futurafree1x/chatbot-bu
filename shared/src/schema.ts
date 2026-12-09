@@ -69,6 +69,7 @@ export const IntentSchema = z.object({
   keywords: z.array(KeywordSchema).min(1),
   variants: VariantListSchema,
   spotifyTrackId: SpotifyTrackIdSchema.optional(),
+  followUps: VariantListSchema.optional(),
 });
 
 /**
@@ -93,6 +94,8 @@ export const DialogueSchema = z
     intents: z.array(IntentSchema).min(1),
     // At least two, so the empty message box has more than one idea to show (FR 1.5).
     suggestions: z.array(SuggestionSchema).min(2),
+    // Phrases that mean "tell me more about the last thing" (FR 7.1), e.g. "go on".
+    followUpPhrases: z.array(KeywordSchema).default([]),
   })
   .superRefine((dialogue, ctx) => {
     const areaIds = dialogue.areas.map((area) => area.id);

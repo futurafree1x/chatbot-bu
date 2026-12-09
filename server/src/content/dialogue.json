@@ -558,7 +558,14 @@
           "text": "I played Woodstock with an expanded group known as Gypsy Sun and Rainbows, not the original Experience lineup.",
           "weight": 45
         }
+      ],
+      "followUps": [
+        {
+          "text": "We were the last act of the whole festival. By the time we finished, the fields were half empty, but the people who stayed really listened.",
+          "weight": 100
+        }
       ]
+      
     },
     {
       "id": "anthem",
@@ -2001,6 +2008,15 @@
         }
       ]
     }
+  ],
+    "followUpPhrases": [
+    "tell me more",
+    "go on",
+    "and then",
+    "what happened next",
+    "what else",
+    "why",
+    "how come"
   ],
   "suggestions": [
     {

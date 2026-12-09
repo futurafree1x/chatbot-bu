@@ -15,6 +15,7 @@ import {
 } from '@hendrix/shared';
 import { suggestionsResponse } from './content/suggestionsResponse';
 import { pickVariant } from './engine/pickVariant';
+import { findFollowUp } from './engine/findFollowUp';
 import { sendError } from './http/sendError';
 
 /** The largest request body accepted (NFR-12; see docs/api-contract.md). */
@@ -84,11 +85,24 @@ export function createApp({ dialogue, matchIntent, getSpotifyEmbed }: AppDepende
       return;
     }
 
-    const intent = matchIntent(parsed.data.message);
+    const { message, discussedIntentIds } = parsed.data;
+    const intent = matchIntent(message);
 
-    const body: SendMessageResponse = intent
-      ? { reply: pickVariant(intent.variants).text, intentId: intent.id, areaId: intent.area }
-      : { reply: pickVariant(dialogue.fallback).text, intentId: null, areaId: null }; // FR 2.5
+    // Nothing matched: is it a follow-up such as "tell me more" about the last topic? (FR 7.1)
+    const followUp = intent
+      ? undefined
+      : findFollowUp(message, discussedIntentIds, dialogue.followUpPhrases, dialogue.intents);
+
+    let body: SendMessageResponse;
+    if (intent) {
+      body = { reply: pickVariant(intent.variants).text, intentId: intent.id, areaId: intent.area };
+    } else if (followUp) {
+      // Its follow-up replies if it has any, otherwise another of its usual replies.
+      const replies = followUp.followUps ?? followUp.variants;
+      body = { reply: pickVariant(replies).text, intentId: followUp.id, areaId: followUp.area };
+    } else {
+      body = { reply: pickVariant(dialogue.fallback).text, intentId: null, areaId: null }; // FR 2.5
+    }
 
     if (intent?.spotifyTrackId) {
       body.spotifyEmbed = await getSpotifyEmbed(intent.spotifyTrackId);
