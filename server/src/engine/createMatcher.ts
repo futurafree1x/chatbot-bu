@@ -1,3 +1,4 @@
+/** @file `createMatcher`: finds the best intent for a message (FR 2.1, FR 2.5). */
 import type { Intent } from '@hendrix/shared';
 import { countWordUse } from './countWordUse';
 import { scoreIntent } from './scoreIntent';

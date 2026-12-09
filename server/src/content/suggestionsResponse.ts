@@ -1,3 +1,4 @@
+/** @file `suggestionsResponse`: the body of `GET /api/suggestions` (FR 1.5, FR 5.4). */
 import type { Dialogue, Intent, SuggestionsResponse } from '@hendrix/shared';
 
 /**
@@ -18,7 +19,7 @@ import type { Dialogue, Intent, SuggestionsResponse } from '@hendrix/shared';
  */
 export function suggestionsResponse(
   dialogue: Dialogue,
-  matchIntent: (message: string) => Intent | null,
+  matchIntent: (message: string) => Intent | undefined,
 ): SuggestionsResponse {
   const suggestions: SuggestionsResponse['suggestions'] = [];
   for (const { text, area } of dialogue.suggestions) {

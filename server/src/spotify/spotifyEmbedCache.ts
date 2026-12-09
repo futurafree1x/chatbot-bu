@@ -1,3 +1,4 @@
+/** @file `createSpotifyEmbedCache`: keeps Spotify players in server memory (FR 8.9, NFR-7). */
 import type { SpotifyEmbed } from '@hendrix/shared';
 import { fallbackSpotifyEmbed, fetchSpotifyEmbed } from './getSpotifyEmbed';
 

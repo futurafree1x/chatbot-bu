@@ -123,11 +123,9 @@ The client gives up after **5 seconds** (FR 6.1). It treats a timeout, a network
 
 `@hendrix/shared` now has a `src/index.ts`. Its `package.json` already pointed `main` at that file, but the file didn't exist, so imports of `@hendrix/shared` failed.
 
-## Open question: request size limit (NFR-12 vs FR 5.6)
+## Request size limit (NFR-12 and FR 5.6)
 
-NFR-12 sets a 1 KB body limit. A full conversation can go over it: 35–40 intent IDs such as `"ask-about-woodstock",` take about 900 bytes, and the message adds up to 400 bytes more, because 100 emoji are 400 bytes in UTF-8. The worst case at the 100-ID cap is about 2.5 KB.
-
-**Suggested fix:** change NFR-12 to a **4 KB** limit. It still blocks large payloads. The alternative is having the client send fewer IDs, which would weaken repeat detection (FR 7.4).
+NFR-12 sets a **10 KB** body limit. It used to be 1 KB, which a full conversation could go over: 35–40 intent IDs such as `"ask-about-woodstock",` take about 900 bytes, and the message adds up to 400 bytes more, because 100 emoji are 400 bytes in UTF-8. The worst case at the 100-ID cap is about 2.5 KB, so 10 KB leaves plenty of room while still blocking large payloads.
 
 ## Development mock
 

@@ -1,3 +1,4 @@
+/** @file `sendError`: sends an error in the API contract's shape (NFR-12). */
 import type { Response } from 'express';
 import type { ApiErrorBody, ApiErrorCode } from '@hendrix/shared';
 
