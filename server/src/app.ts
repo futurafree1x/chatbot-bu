@@ -3,6 +3,7 @@
  * starts it; the integration tests (`app.test.ts`) start their own copy on a free port.
  */
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
+import helmet from 'helmet';
 import {
   API_PATHS,
   MESSAGE_MAX_LENGTH,
@@ -37,6 +38,7 @@ export interface AppDependencies {
  */
 export function createApp({ dialogue, matchIntent, getSpotifyEmbed }: AppDependencies): Express {
   const app = express();
+  app.use(helmet());
 
   // Parse JSON bodies, refusing anything over the limit (NFR-12).
   app.use(express.json({ limit: BODY_LIMIT }));
