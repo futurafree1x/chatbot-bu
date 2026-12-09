@@ -63,6 +63,15 @@ async function expectError(response: Response, status: number, code: string) {
   expect(text).not.toMatch(/at .+\(|node_modules|\.ts:\d+/); // no stack trace or file paths
 }
 
+describe('security headers (NFR-15)', () => {
+  it('sends helmet security headers and hides that the server runs Express', async () => {
+    const response = await fetch(`${base}/api/health`);
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(response.headers.get('content-security-policy')).toBeTruthy();
+    expect(response.headers.get('x-powered-by')).toBeNull();
+  });
+});
+
 describe('GET /api/start (FR 4.1)', () => {
   it("sends Jimi's greeting and the topic areas in the contract's shape", async () => {
     const response = await fetch(`${base}/api/start`);
