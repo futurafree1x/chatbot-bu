@@ -27,18 +27,26 @@ export function createMatcher(intents: Intent[]): (message: string) => Intent | 
 
   return (message) => {
     const messageWords = toWords(message).map(singular);
-    let best: Intent | undefined;
+        let best: Intent | undefined;
     let bestScore = 0;
+    let bestSafety: Intent | undefined;
+    let bestSafetyScore = 0;
 
     for (const [index, intent] of intents.entries()) {
       const score = scoreIntent(messageWords, comparable[index], wordUse);
       // ">" not ">=", so on a tie the earlier intent is kept
-      if (score > bestScore) {
+      if (intent.safety) {
+        if (score > bestSafetyScore) {
+          bestSafety = intent;
+          bestSafetyScore = score;
+        }
+      } else if (score > bestScore) {
         best = intent;
         bestScore = score;
       }
     }
 
-    return best;
+    // a safety reply wins whenever one matched, e.g. "did drugs change your guitar playing?"
+    return bestSafety ?? best;
   };
 }
