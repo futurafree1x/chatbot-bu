@@ -2329,7 +2329,7 @@
       "area": "life-story"
     },
     {
-      "text": "Why did you join the army?",
+      "text": "Did you serve in the army?",
       "area": "life-story"
     },
     {
@@ -2369,7 +2369,7 @@
       "area": "music-albums"
     },
     {
-      "text": "Tell me about Electric Ladyland.",
+      "text": "Tell me about Electric Ladyland",
       "area": "music-albums"
     },
     {
@@ -2379,6 +2379,46 @@
     {
       "text": "How do you write songs?",
       "area": "music-albums"
+    },
+    {
+      "text": "What amps did you use?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What is a vibrato arm?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What other guitars did you play?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What does a wah pedal do?",
+      "area": "guitars-technique"
+    },
+    {
+      "text": "What was Cafe Wha?",
+      "area": "life-story"
+    },
+    {
+      "text": "Tell me about 23 Brook Street",
+      "area": "life-story"
+    },
+    {
+      "text": "Tell me about Electric Lady Studios",
+      "area": "music-albums"
+    },
+    {
+      "text": "Tell me about Band of Gypsys",
+      "area": "music-albums"
+    },
+    {
+      "text": "What happened on Lulu's TV show?",
+      "area": "famous-gigs"
+    },
+    {
+      "text": "Tell me a joke",
+      "area": "general"
     }
   ]
 }
