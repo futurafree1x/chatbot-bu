@@ -16,11 +16,93 @@ export const Id = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'IDs must be kebab-case, e.g. "ask-about-guitar"');
 
-/** One possible reply: its text, its chance of being picked (in %), and its source (NFR-21). */
+/** A Spotify track or album ID: 22 letters and digits, the last part of its open.spotify.com link. */
+const SpotifyIdSchema = z
+  .string()
+  .regex(
+    /^[a-zA-Z0-9]{22}$/,
+    'Spotify IDs are 22 letters and digits, e.g. "0wJoRiX5K5BxlqZTolB2LD"',
+  );
+
+/**
+ * A single emoji sent on its own under one of Jimi's replies (FR 8.5), such as "🎶" or "✌️".
+ * Emoji and the joiners, skin tones and variation selectors that build them, and at least one
+ * real emoji or flag letter: so not plain text, and not digits (which also count as emoji
+ * components).
+ */
+export const EmojiSchema = z
+  .string()
+  .max(16)
+  .regex(
+    /^(?=.*(?:\p{Extended_Pictographic}|\p{Regional_Indicator}))(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator}|\u200D|\uFE0F|[\u{E0020}-\u{E007F}])+$/u,
+    'emoji must be emoji only, e.g. "🎶" (one emoji, no text)',
+  );
+
+/** A web address starting with https://. */
+const HttpsUrlSchema = z.string().regex(/^https:\/\/\S+$/, 'must be an https:// address');
+
+/**
+ * Who made a picture and under what licence (NFR-22), shown under it in the app as
+ * "Image: author, licence": the author links to `source`, the licence to `licenceUrl`.
+ * Creative Commons licences ask for this credit where people see the picture.
+ */
+export const ImageCreditSchema = z.object({
+  /** The author, as the source page names them. */
+  author: z.string().trim().min(1).max(80),
+  /** The page the picture came from, e.g. its Wikimedia Commons or Flickr page. */
+  source: HttpsUrlSchema,
+  /** The licence's short name, e.g. "CC BY 2.0" or "Public domain". */
+  licence: z.string().trim().min(1).max(40),
+  /** The licence's page; none for public domain. */
+  licenceUrl: HttpsUrlSchema.optional(),
+});
+
+/**
+ * A picture shown under one of Jimi's replies (FR 8.10): a file in `client/public/images`,
+ * its alt text for screen readers, and its credits, shown under it (several for a picture made
+ * from several photos). Every picture is also listed in `client/public/images/CREDITS.md`.
+ */
+export const ReplyImageSchema = z.object({
+  src: z
+    .string()
+    .regex(
+      /^\/images\/[a-z0-9-]+\.(webp|png|jpe?g)$/,
+      'image src must be a file in client/public/images, e.g. "/images/hendrix-strat.webp"',
+    ),
+  alt: z.string().trim().min(1).max(200),
+  credits: z.array(ImageCreditSchema).min(1).max(4),
+});
+
+/**
+ * A GIF from GIPHY shown under one of Jimi's replies (FR 8.3, FR 8.4): its GIPHY ID (the last
+ * part of its giphy.com link), its alt text, and its size in pixels, so the space for it is
+ * the right shape before it loads. The size is on GIPHY's oEmbed page:
+ * https://giphy.com/services/oembed?url=https://giphy.com/gifs/ID
+ */
+export const GiphyGifSchema = z.object({
+  id: z
+    .string()
+    .regex(/^[a-zA-Z0-9]{6,40}$/, 'GIPHY IDs are letters and digits, e.g. "7g8qU5SESGzyE"'),
+  alt: z.string().trim().min(1).max(200),
+  width: z.number().int().min(1).max(4000),
+  height: z.number().int().min(1).max(4000),
+});
+
+/**
+ * One possible reply: its text, its chance of being picked (in %), its source (NFR-21), and
+ * optionally an emoji, a picture, a GIF and a Spotify player shown under it (FR 8.3–8.6,
+ * FR 8.10). A Spotify track or album here is for a song named in this reply only, and wins
+ * over one set on the whole intent.
+ */
 export const VariantSchema = z.object({
   text: z.string().min(1).max(500),
   weight: z.number().int().min(1).max(100),
   sourceId: Id.optional(),
+  emoji: EmojiSchema.optional(),
+  image: ReplyImageSchema.optional(),
+  gif: GiphyGifSchema.optional(),
+  spotifyTrackId: SpotifyIdSchema.optional(),
+  spotifyAlbumId: SpotifyIdSchema.optional(),
 });
 
 /**
@@ -60,15 +142,15 @@ export const TopicAreaSchema = z.object({
   tracked: z.boolean().default(true), // for small talk not counting towards exploration
 });
 
-const SpotifyTrackIdSchema = z.string().regex(/^[a-zA-Z0-9]{22}$/);
-
 /** something the user might ask about -- the words that trigger it and possible replies */
 export const IntentSchema = z.object({
   id: Id,
   area: Id,
   keywords: z.array(KeywordSchema).min(1),
   variants: VariantListSchema,
-  spotifyTrackId: SpotifyTrackIdSchema.optional(),
+  // A Spotify player for every reply to this intent (FR 8.6): a track or an album, not both.
+  spotifyTrackId: SpotifyIdSchema.optional(),
+  spotifyAlbumId: SpotifyIdSchema.optional(),
   followUps: VariantListSchema.optional(),
 });
 
@@ -111,6 +193,28 @@ export const DialogueSchema = z
       }
     });
 
+    // One Spotify player at most: a track or an album, on an intent or on one reply (FR 8.3).
+    const bothSpotify = (item: { spotifyTrackId?: string; spotifyAlbumId?: string }) =>
+      item.spotifyTrackId !== undefined && item.spotifyAlbumId !== undefined;
+    dialogue.intents.forEach((intent, index) => {
+      const replies = [
+        ...intent.variants.map((variant, v) => ({ variant, path: ['variants', v] })),
+        ...(intent.followUps ?? []).map((variant, v) => ({ variant, path: ['followUps', v] })),
+      ];
+      for (const { item, path } of [
+        { item: intent, path: [] as (string | number)[] },
+        ...replies.map(({ variant, path }) => ({ item: variant, path })),
+      ]) {
+        if (bothSpotify(item)) {
+          ctx.addIssue({
+            code: 'custom',
+            message: 'Use spotifyTrackId or spotifyAlbumId, not both.',
+            path: ['intents', index, ...path],
+          });
+        }
+      }
+    });
+
     dialogue.intents.forEach((intent, index) => {
       if (!areaIds.includes(intent.area)) {
         ctx.addIssue({
@@ -122,6 +226,14 @@ export const DialogueSchema = z
     });
   });
 
+/** An emoji under a reply; see {@link EmojiSchema}. */
+export type Emoji = z.infer<typeof EmojiSchema>;
+/** Who made a picture and its licence; see {@link ImageCreditSchema}. */
+export type ImageCredit = z.infer<typeof ImageCreditSchema>;
+/** A picture under a reply; see {@link ReplyImageSchema}. */
+export type ReplyImage = z.infer<typeof ReplyImageSchema>;
+/** A GIF under a reply; see {@link GiphyGifSchema}. */
+export type GiphyGif = z.infer<typeof GiphyGifSchema>;
 /** One possible reply; see {@link VariantSchema}. */
 export type Variant = z.infer<typeof VariantSchema>;
 /** A topic area; see {@link TopicAreaSchema}. */

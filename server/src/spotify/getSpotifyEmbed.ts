@@ -8,27 +8,49 @@ const SpotifyOEmbedSchema = z.object({
   title: z.string(),
 });
 
+/** A track or an album on Spotify, as the dialogue data names it (FR 8.3). */
+export interface SpotifyItem {
+  /** Whether it is a single track or a whole album. */
+  type: 'track' | 'album';
+  /** Its Spotify ID, from the dialogue data. */
+  id: string;
+}
+
 /**
- * Spotify's standard player for a track, used whenever the oEmbed lookup fails (FR 8.6).
- * @param trackId - The track's Spotify ID, from the dialogue data.
+ * The Spotify item a reply variant or an intent names, if any: `spotifyTrackId` or
+ * `spotifyAlbumId` in the dialogue data (the schema allows only one of the two).
+ * @param source - A reply variant or an intent from the dialogue data.
  */
-export function fallbackSpotifyEmbed(trackId: string): SpotifyEmbed {
+export function spotifyItemOf(source: {
+  spotifyTrackId?: string;
+  spotifyAlbumId?: string;
+}): SpotifyItem | undefined {
+  if (source.spotifyTrackId) return { type: 'track', id: source.spotifyTrackId };
+  if (source.spotifyAlbumId) return { type: 'album', id: source.spotifyAlbumId };
+  return undefined;
+}
+
+/**
+ * Spotify's standard player for a track or album, used whenever the oEmbed lookup fails (FR 8.6).
+ * @param item - The track or album, from the dialogue data.
+ */
+export function fallbackSpotifyEmbed(item: SpotifyItem): SpotifyEmbed {
   return {
-    src: `https://open.spotify.com/embed/track/${trackId}`,
-    title: 'Jimi Hendrix track',
+    src: `https://open.spotify.com/embed/${item.type}/${item.id}`,
+    title: item.type === 'album' ? 'Jimi Hendrix album' : 'Jimi Hendrix track',
   };
 }
 
 /**
- * Asks Spotify's oEmbed endpoint for a track's player and title (FR 8.6).
- * @param trackId - The track's Spotify ID, from the dialogue data.
+ * Asks Spotify's oEmbed endpoint for a track's or album's player and title (FR 8.6).
+ * @param item - The track or album, from the dialogue data.
  * @returns The validated player, or null if Spotify fails, times out or answers with
  * something unexpected (such as a player for a different track).
  */
-export async function fetchSpotifyEmbed(trackId: string): Promise<SpotifyEmbed | null> {
-  const expectedSrc = fallbackSpotifyEmbed(trackId).src;
+export async function fetchSpotifyEmbed(item: SpotifyItem): Promise<SpotifyEmbed | null> {
+  const expectedSrc = fallbackSpotifyEmbed(item).src;
   const endpoint = new URL('https://open.spotify.com/oembed');
-  endpoint.searchParams.set('url', `https://open.spotify.com/track/${trackId}`);
+  endpoint.searchParams.set('url', `https://open.spotify.com/${item.type}/${item.id}`);
 
   try {
     const response = await fetch(endpoint, {
@@ -53,9 +75,9 @@ export async function fetchSpotifyEmbed(trackId: string): Promise<SpotifyEmbed |
 }
 
 /**
- * Looks up a configured track and falls back to Spotify's standard player URL.
- * @param trackId - The track's Spotify ID, from the dialogue data.
+ * Looks up a configured track or album and falls back to Spotify's standard player URL.
+ * @param item - The track or album, from the dialogue data.
  */
-export async function getSpotifyEmbed(trackId: string): Promise<SpotifyEmbed> {
-  return (await fetchSpotifyEmbed(trackId)) ?? fallbackSpotifyEmbed(trackId);
+export async function getSpotifyEmbed(item: SpotifyItem): Promise<SpotifyEmbed> {
+  return (await fetchSpotifyEmbed(item)) ?? fallbackSpotifyEmbed(item);
 }

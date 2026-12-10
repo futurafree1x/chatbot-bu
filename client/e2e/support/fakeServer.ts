@@ -37,6 +37,16 @@ export interface FakeReply {
   closing?: string;
   /** A song player under the reply (FR 8.6). */
   spotifyEmbed?: { src: string; title: string };
+  /** An emoji on its own under the reply (FR 8.5). */
+  emoji?: string;
+  /** A picture under the reply (FR 8.10). */
+  image?: {
+    src: string;
+    alt: string;
+    credits: { author: string; source: string; licence: string; licenceUrl?: string }[];
+  };
+  /** A GIF from GIPHY under the reply (FR 8.4). */
+  gif?: { id: string; alt: string; width: number; height: number };
 }
 
 /** One `POST /api/messages` request body, as the app sent it. */
@@ -197,3 +207,59 @@ export async function fakeSpotify(page: Page): Promise<string[]> {
   });
   return requests;
 }
+
+/** The Monterey GIF, in the shape the server sends (FR 8.4). */
+export const FIRE_GIF = {
+  id: '7g8qU5SESGzyE',
+  alt: 'Jimi Hendrix setting his guitar on fire on stage',
+  width: 322,
+  height: 240,
+};
+
+/** A reply with an emoji and a GIF under it. */
+export const gifReply = (message: string): FakeReply => ({
+  reply: `You asked about: ${message}`,
+  intentId: 'monterey',
+  areaId: 'famous-gigs',
+  emoji: '🔥',
+  gif: FIRE_GIF,
+});
+
+/**
+ * Stands in for GIPHY: answers every request to giphy.com (its player and its still pictures)
+ * with a blank page or a tiny picture, so the tests never reach the real GIPHY, and records
+ * the requests so a test can check none were made before the user agreed to its cookies.
+ * @param page The test's page.
+ */
+export async function fakeGiphy(page: Page): Promise<string[]> {
+  const requests: string[] = [];
+  // A 1 × 1 transparent GIF.
+  const pixel = Buffer.from('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64');
+  await page.route(/^https:\/\/([a-z0-9]+\.)?giphy\.com\//, (route) => {
+    const url = route.request().url();
+    requests.push(url);
+    return url.endsWith('.gif')
+      ? route.fulfill({ contentType: 'image/gif', body: pixel })
+      : route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>GIPHY</title>' });
+  });
+  return requests;
+}
+
+/** A reply with a credited picture under it (FR 8.10, NFR-22). */
+export const pictureReply = (message: string): FakeReply => ({
+  reply: `You asked about: ${message}`,
+  intentId: 'favourite-guitar',
+  areaId: 'guitars-technique',
+  image: {
+    src: '/images/hendrix-strat.webp',
+    alt: "Jimi Hendrix's white Fender Stratocaster",
+    credits: [
+      {
+        author: 'Eden, Janine and Jim',
+        source: 'https://www.flickr.com/photos/edenpictures/47847772491',
+        licence: 'CC BY 2.0',
+        licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
+      },
+    ],
+  },
+});

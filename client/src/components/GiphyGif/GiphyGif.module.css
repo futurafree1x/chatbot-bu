@@ -1,0 +1,141 @@
+/*
+ * The GIF under one of Jimi's replies (FR 8.4), the placeholder that stands in for it until
+ * the user agrees to GIPHY's cookies, its pause button and "Powered by GIPHY".
+ */
+
+/*
+ * The GIF's own shape (aspect-ratio, set from its size in the data), so the space is right
+ * before it loads. No wider than the GIF itself or 20rem. The placeholder may make it taller
+ * on narrow screens rather than cut its text off.
+ */
+.box {
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+}
+
+/* GIPHY's player, or the still frame while paused: filling the box exactly. */
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/*
+ * The placeholder, outlined like the Spotify one. Its text pairs (text and muted text on the
+ * surface, white on the accent button) are checked in tokens.test.ts (NFR-1).
+ */
+.placeholder {
+  --pad: var(--space-3);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 100%;
+  padding: var(--pad);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+/*
+ * An accent button like Send, with a full touch target (NFR-4). It sits in the placeholder's
+ * bottom-left corner, so its radius follows the nested radius rule (tokens.css).
+ */
+.load {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: calc(var(--radius-lg) - var(--pad) - var(--border-width));
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/*
+ * The pause and play button beside the time: just the icon, in the accent colour (at least
+ * 3:1 against the panel, tokens.test.ts), on a 28 px target (NFR-4 / WCAG SC 2.5.8 asks for
+ * 24 px). Round, so the focus ring follows it.
+ */
+.pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  overflow: visible;
+}
+
+/*
+ * The morph: the two bars squash to nothing towards the middle while the triangle grows and
+ * turns into place, and back again, in 200 ms. Both shapes are always drawn; `data-paused`
+ * says which is showing. Reduced motion makes it an instant swap (global.css).
+ */
+.bars,
+.triangle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.pause[data-paused='true'] .bars {
+  opacity: 0;
+  transform: scale(0.2, 0.6);
+}
+
+.pause[data-paused='false'] .triangle {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+/*
+ * "Powered by GIPHY": like "Open on Spotify", small text in the time's muted colour (4.5:1 on
+ * the panel), underlined so it reads as a link without relying on colour (WCAG SC 1.4.1), and
+ * at least 24 px tall for taps (NFR-4).
+ */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}

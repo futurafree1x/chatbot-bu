@@ -62,11 +62,13 @@
       "variants": [
         {
           "text": "Hey there! Pull up a chair.",
-          "weight": 50
+          "weight": 50,
+          "emoji": "🪑"
         },
         {
           "text": "Hey, man. Good to see you.",
-          "weight": 50
+          "weight": 50,
+          "emoji": "🫂"
         }
       ]
     },
@@ -82,11 +84,35 @@
       "variants": [
         {
           "text": "It's gotta be the Strat, man. I'm left handed, so I like to flip em upside down and restring em.",
-          "weight": 40
+          "weight": 40,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "I've played plenty of Strats, man. There's the white one I played at Woodstock and the black one I used in my later years. Each has its own character.",
-          "weight": 60
+          "weight": 60,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -241,7 +267,18 @@
       "variants": [
         {
           "text": "I joined the US Army in 1961 and served with the 101st Airborne Division at Fort Campbell.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/airborne-patch.webp",
+            "alt": "The 101st Airborne Division shoulder patch: a white eagle's head on a black shield under an \"Airborne\" tab",
+            "credits": [
+              {
+                "author": "US Army (drawing by Darz Mol)",
+                "source": "https://commons.wikimedia.org/wiki/File:US_101st_Airborne_Division_patch.svg",
+                "licence": "Public domain"
+              }
+            ]
+          }
         },
         {
           "text": "I left the Army in 1962. That's where I met Billy Cox, who became a musical partner for years.",
@@ -314,7 +351,8 @@
       "variants": [
         {
           "text": "I worked with the Isley Brothers and played on their 1964 recording of Testify.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "1zColUUu1GYzXY9EXQoKoq"
         },
         {
           "text": "Before the Experience, I was cutting rhythm and blues records with people like the Isleys.",
@@ -356,7 +394,19 @@
         },
         {
           "text": "Cafe Wha? in New York was one of the places where I began finding my own sound.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/cafe-wha.webp",
+            "alt": "Cafe Wha? on MacDougal Street in Greenwich Village, New York, with its painted signs over the door",
+            "credits": [
+              {
+                "author": "Jim Linwood",
+                "source": "https://www.flickr.com/photos/brighton/729325708",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -409,7 +459,8 @@
       "variants": [
         {
           "text": "I arrived in London in September 1966. That's where the Experience came together.",
-          "weight": 55
+          "weight": 55,
+          "emoji": "💂"
         },
         {
           "text": "England gave me a chance to lead my own band and make records under my own name.",
@@ -498,7 +549,19 @@
         },
         {
           "text": "Kathy and I shared a home in Brook Street in London for a time.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -513,11 +576,35 @@
       "variants": [
         {
           "text": "I lived at 23 Brook Street in London. Handel had lived next door centuries earlier.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "That Brook Street flat was a little corner of London I could call home.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -533,11 +620,19 @@
       "variants": [
         {
           "text": "Monterey in June 1967 was a big return to America for the Experience. I set my guitar alight at the end of Wild Thing.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID",
+          "gif": {
+            "id": "7g8qU5SESGzyE",
+            "alt": "Jimi Hendrix setting his guitar on fire on stage",
+            "width": 322,
+            "height": 240
+          }
         },
         {
           "text": "At Monterey Pop we played blues, rock and our own tunes. Wild Thing finished the set with quite a spectacle.",
-          "weight": 45
+          "weight": 45,
+          "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID"
         }
       ]
     },
@@ -552,7 +647,19 @@
       "variants": [
         {
           "text": "Woodstock was in Bethel, New York, in August 1969. We played on Monday morning, after much of the crowd had gone.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/woodstock-monument.webp",
+            "alt": "The monument marking the original site of the 1969 Woodstock festival in Bethel, New York, with the festival field behind it",
+            "credits": [
+              {
+                "author": "Marc Holstein",
+                "source": "https://commons.wikimedia.org/wiki/File:1969_Woodstock_Monument.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "I played Woodstock with an expanded group known as Gypsy Sun and Rainbows, not the original Experience lineup.",
@@ -619,7 +726,8 @@
         },
         {
           "text": "Those Fillmore East concerts gave us the live recordings for Band of Gypsys.",
-          "weight": 45
+          "weight": 45,
+          "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
       ]
     },
@@ -653,7 +761,19 @@
       "variants": [
         {
           "text": "My final concert was on the German island of Fehmarn on September 6, 1970.",
-          "weight": 100
+          "weight": 100,
+          "image": {
+            "src": "/images/fehmarn-memorial.webp",
+            "alt": "The Jimi Hendrix memorial stone on the island of Fehmarn, with a guitar carved into it",
+            "credits": [
+              {
+                "author": "4spring",
+                "source": "https://commons.wikimedia.org/wiki/File:Jimi_Hendrix_Gedenkstein_auf_Fehmarn_3.jpg",
+                "licence": "CC0",
+                "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -722,7 +842,8 @@
       "variants": [
         {
           "text": "We opened a show at London's Saville Theatre in June 1967 with Sgt. Pepper's Lonely Hearts Club Band, just after the Beatles released it.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "4fUKE8EULjQdHF4zb0M8FO"
         },
         {
           "text": "Playing that Beatles tune so soon after it came out was a fun musical challenge.",
@@ -741,7 +862,8 @@
       "variants": [
         {
           "text": "On Lulu's television show in January 1969 we stopped Hey Joe and played part of Cream's Sunshine of Your Love.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "6FRwDxXsvSasw0y2eDArsz"
         },
         {
           "text": "That BBC appearance didn't exactly follow the planned script, man.",
@@ -800,7 +922,19 @@
         },
         {
           "text": "Flipping the guitar changed where the controls and vibrato arm sat under my hands.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/vibrato-arm.webp",
+            "alt": "A Stratocaster-style guitar with its vibrato arm circled: the metal bar by the bridge that bends the pitch",
+            "credits": [
+              {
+                "author": "Shunichi Kouroki",
+                "source": "https://commons.wikimedia.org/wiki/File:Line_6_Variax_Standard_-_body_angled_with_tremolo_arm_(2015-10-13_01.53.50_by_Shunichi_kourok).jpg",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -810,13 +944,26 @@
       "keywords": [
         "marshall",
         "amplifier",
+        "amp",
         "amp setup",
         "super lead"
       ],
       "variants": [
         {
           "text": "Marshall stacks were a big part of my live sound, especially the powerful hundred-watt heads.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/marshall-stacks.webp",
+            "alt": "A row of Marshall amplifier stacks: amplifier heads on top of tall speaker cabinets",
+            "credits": [
+              {
+                "author": "fvancini",
+                "source": "https://www.flickr.com/photos/50794637@N00/2874742229",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "I used different amplifiers in the studio and onstage. The Marshall sound is only one part of the picture.",
@@ -854,11 +1001,18 @@
       "variants": [
         {
           "text": "A wah pedal lets me shape the guitar's tone almost like a mouth forming vowels.",
-          "weight": 55
+          "weight": 55,
+          "gif": {
+            "id": "PhNGmHhYe02HZ9S0TC",
+            "alt": "A wah pedal being rocked back and forth",
+            "width": 480,
+            "height": 270
+          }
         },
         {
           "text": "Listen to the opening of Voodoo Child (Slight Return) for that moving wah sound.",
-          "weight": 45
+          "weight": 45,
+          "spotifyTrackId": "2AxCeJ6PSsBYiTckM0HLY7"
         }
       ]
     },
@@ -877,7 +1031,8 @@
         },
         {
           "text": "That octave sound is part of the lead guitar texture on Purple Haze.",
-          "weight": 45
+          "weight": 45,
+          "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD"
         }
       ]
     },
@@ -895,7 +1050,8 @@
         },
         {
           "text": "You can hear that kind of movement in my Band of Gypsys period.",
-          "weight": 45
+          "weight": 45,
+          "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
       ]
     },
@@ -910,7 +1066,13 @@
       "variants": [
         {
           "text": "Feedback can be another musical voice if you learn how the guitar responds to the amplifier.",
-          "weight": 55
+          "weight": 55,
+          "gif": {
+            "id": "8p9O3TyoTaNlXDwmSj",
+            "alt": "Marty McFly blown backwards by a giant amplifier",
+            "width": 480,
+            "height": 360
+          }
         },
         {
           "text": "Try listening to the note as it sustains instead of treating every bit of feedback as unwanted noise.",
@@ -988,7 +1150,19 @@
       "variants": [
         {
           "text": "The Strat's vibrato arm lets me bend the pitch of several strings together.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/vibrato-arm.webp",
+            "alt": "A Stratocaster-style guitar with its vibrato arm circled: the metal bar by the bridge that bends the pitch",
+            "credits": [
+              {
+                "author": "Shunichi Kouroki",
+                "source": "https://commons.wikimedia.org/wiki/File:Line_6_Variax_Standard_-_body_angled_with_tremolo_arm_(2015-10-13_01.53.50_by_Shunichi_kourok).jpg",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "I use the arm for little shivers as well as much wilder changes in pitch.",
@@ -1008,11 +1182,36 @@
       "variants": [
         {
           "text": "People call the E7 sharp nine the Hendrix chord because of tunes like Purple Haze, but that sound existed long before me.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
+          "image": {
+            "src": "/images/hendrix-chord.webp",
+            "alt": "Chord diagram of E7#9, the \"Hendrix chord\", fretted at the seventh fret",
+            "credits": [
+              {
+                "author": "Drew Von Buseck",
+                "source": "https://commons.wikimedia.org/wiki/File:Hendrix_Chord.svg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "That dominant seventh with a raised ninth has a lovely tension between its major and bluesy minor colours.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/hendrix-chord.webp",
+            "alt": "Chord diagram of E7#9, the \"Hendrix chord\", fretted at the seventh fret",
+            "credits": [
+              {
+                "author": "Drew Von Buseck",
+                "source": "https://commons.wikimedia.org/wiki/File:Hendrix_Chord.svg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1028,11 +1227,41 @@
       "variants": [
         {
           "text": "The Strat wasn't my only guitar. I also played Gibson Flying Vs and an SG Custom, among others.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/flying-v-and-sg.webp",
+            "alt": "Two Gibson guitars side by side: a cream Flying V, shaped like a V, and a white SG Custom with two pointed horns",
+            "credits": [
+              {
+                "author": "CasinoKat",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              },
+              {
+                "author": "Sellenman",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_sg_custom_standard_2007.JPG",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              }
+            ]
+          }
         },
         {
           "text": "Different guitars bring different colours to the music. I've used a Flying V for blues playing too.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/flying-v.webp",
+            "alt": "A cream Gibson Flying V, a guitar shaped like a V, between two others",
+            "credits": [
+              {
+                "author": "CasinoKat",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1047,7 +1276,19 @@
       "variants": [
         {
           "text": "The Woodstock guitar was an Olympic White 1968 Fender Stratocaster with a maple neck.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "That white Strat is closely associated with my Woodstock performance.",
@@ -1220,6 +1461,7 @@
     },
     {
       "id": "are-you-experienced",
+      "spotifyAlbumId": "7rSZXXHHvIhF4yUFdaOCy9",
       "area": "music-albums",
       "keywords": [
         "are you experienced",
@@ -1257,6 +1499,7 @@
     },
     {
       "id": "axis",
+      "spotifyAlbumId": "3uFZf8rykoHo7XMIQVYW6r",
       "area": "music-albums",
       "keywords": [
         "axis bold as love",
@@ -1276,6 +1519,7 @@
     },
     {
       "id": "electric-ladyland",
+      "spotifyAlbumId": "5z090LQztiqh13wYspQvKQ",
       "area": "music-albums",
       "keywords": [
         "electric ladyland",
@@ -1295,6 +1539,7 @@
     },
     {
       "id": "band-of-gypsys",
+      "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5",
       "area": "music-albums",
       "keywords": [
         "band of gypsys",
@@ -1323,11 +1568,35 @@
       "variants": [
         {
           "text": "Electric Lady Studios opened in Greenwich Village in August 1970. I wanted a place where I could work on music in my own way.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/electric-lady-studios.webp",
+            "alt": "Inside Electric Lady Studios: a drum kit in front of a curtain with the studio's name in pink lights",
+            "credits": [
+              {
+                "author": "Doc9871",
+                "source": "https://commons.wikimedia.org/wiki/File:ElectricLadyStudioA.jpg",
+                "licence": "CC0",
+                "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+              }
+            ]
+          }
         },
         {
           "text": "Eddie Kramer and architect John Storyk helped shape the studio that became Electric Lady.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/electric-lady-studios.webp",
+            "alt": "Inside Electric Lady Studios: a drum kit in front of a curtain with the studio's name in pink lights",
+            "credits": [
+              {
+                "author": "Doc9871",
+                "source": "https://commons.wikimedia.org/wiki/File:ElectricLadyStudioA.jpg",
+                "licence": "CC0",
+                "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1347,7 +1616,8 @@
         },
         {
           "text": "The Cry of Love came out in 1971, and First Rays of the New Rising Sun in 1997. Both draw on my later recordings.",
-          "weight": 45
+          "weight": 45,
+          "spotifyAlbumId": "3ZGvhPoskm22Tpc9bUkk84"
         }
       ]
     },
@@ -1477,7 +1747,7 @@
     },
     {
       "id": "machine-gun",
-      "spotifyTrackId": "7jwmwJilMUCnDuFKdJcWzV",
+      "spotifyTrackId": "3bepDVJI8tECicV9bDsSxt",
       "area": "music-albums",
       "keywords": [
         "machine gun"
@@ -1659,7 +1929,19 @@
         },
         {
           "text": "The track has harpsichord and wah guitar, colours that make it quite different from a straight blues tune.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/harpsichord.webp",
+            "alt": "A harpsichord from 1531: a keyboard instrument like a small piano, with a painted lid",
+            "credits": [
+              {
+                "author": "Royal College of Music",
+                "source": "https://commons.wikimedia.org/wiki/File:Harpsichord,_Alessandro_Trasuntino,_Venice,_1531.jpg",
+                "licence": "CC BY 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1810,7 +2092,8 @@
       "variants": [
         {
           "text": "You're welcome, man. Keep the music going.",
-          "weight": 55
+          "weight": 55,
+          "emoji": "👍"
         },
         {
           "text": "Glad we could talk about it.",
@@ -1830,11 +2113,13 @@
       "variants": [
         {
           "text": "Take care, man. Keep listening.",
-          "weight": 55
+          "weight": 55,
+          "emoji": "🙏"
         },
         {
           "text": "Catch you later. Hope you find some good music today.",
-          "weight": 45
+          "weight": 45,
+          "emoji": "🎶"
         }
       ]
     },
@@ -1849,7 +2134,8 @@
       "variants": [
         {
           "text": "Doing fine in this little musical corner. What's on your mind?",
-          "weight": 55
+          "weight": 55,
+          "emoji": "🤠"
         },
         {
           "text": "Ready to talk guitars or records whenever you are.",
@@ -1905,7 +2191,8 @@
       "variants": [
         {
           "text": "Different tunes give me different places to go musically. Little Wing and Machine Gun are very different worlds.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "1Eolhana7nKHYpcYpdVcT5"
         },
         {
           "text": "I wouldn't claim one tune as my documented favourite. What kind of sound are you drawn to?",
@@ -1924,7 +2211,8 @@
       "variants": [
         {
           "text": "Music can bring people together for a little while, even when the world outside is divided.",
-          "weight": 55
+          "weight": 55,
+          "emoji": "✌️"
         },
         {
           "text": "I'd rather put those feelings into a song than pretend music alone can solve everything.",
@@ -1962,11 +2250,18 @@
       "variants": [
         {
           "text": "Why did the guitar player bring a pencil? In case the band needed a sharp note.",
-          "weight": 55
+          "weight": 55,
+          "gif": {
+            "id": "fb5lozVxhBwVFFByW8",
+            "alt": "Jerry the mouse from Tom and Jerry laughing",
+            "width": 463,
+            "height": 450
+          }
         },
         {
           "text": "A guitarist walks into rehearsal with one pedal. Now that's a short story.",
-          "weight": 45
+          "weight": 45,
+          "emoji": "😉"
         }
       ]
     },
@@ -1981,11 +2276,13 @@
       "variants": [
         {
           "text": "Try Are You Experienced for the early trio, Axis for the softer colours, and Electric Ladyland for the studio adventures.",
-          "weight": 55
+          "weight": 55,
+          "spotifyAlbumId": "7rSZXXHHvIhF4yUFdaOCy9"
         },
         {
           "text": "If you like live improvisation and funk, give Band of Gypsys a listen.",
-          "weight": 45
+          "weight": 45,
+          "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
       ]
     },
