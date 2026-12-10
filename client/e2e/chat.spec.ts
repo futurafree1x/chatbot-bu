@@ -7,6 +7,9 @@ import {
   GREETING,
   START,
   SUGGESTIONS,
+  FIRE_GIF,
+  fakeGiphy,
+  gifReply,
   fakeServer,
   fakeSpotify,
   openChat,
@@ -416,4 +419,49 @@ test('keeps the usual placeholder when the suggestions cannot be loaded (FR 1.5)
   await page.clock.fastForward(7_500);
   await expect(boxHint(page)).toHaveText(PLACEHOLDER);
   await expect(retryButton(page)).toHaveCount(0);
+});
+
+test('shows an emoji and a GIF as parts of the reply, GIPHY only after consent (FR 8.4, FR 8.5)', async ({
+  page,
+}) => {
+  const giphyRequests = await fakeGiphy(page);
+  // The second reply brings a different GIF; the third brings the first one again.
+  const WAH_GIF = { id: 'PhNGmHhYe02HZ9S0TC', alt: 'A wah pedal', width: 480, height: 270 };
+  await fakeServer(page, {
+    reply: (message, i) => (i === 1 ? { ...gifReply(message), gif: WAH_GIF } : gifReply(message)),
+  });
+  await openChat(page);
+  await sendMessage(page, 'Monterey');
+
+  const reply = log(page).getByRole('listitem').last();
+  await expect(reply).toContainText('Jimi: You asked about: Monterey');
+  await expect(reply.getByText('🔥')).toBeVisible();
+  // One time, under the last part: the emoji, which comes after the GIF.
+  await expect(reply.locator('time')).toHaveCount(1);
+
+  const load = reply.getByRole('button', { name: `Load GIF: ${FIRE_GIF.alt}` });
+  await expect(load).toBeVisible();
+  expect(giphyRequests).toEqual([]);
+
+  await load.click();
+  await expect(reply.getByTitle(`GIF: ${FIRE_GIF.alt}`)).toBeVisible();
+  const pause = reply.getByRole('button', { name: `Pause GIF: ${FIRE_GIF.alt}` });
+  await expect(pause).toBeFocused();
+  expect(giphyRequests.some((url) => url.includes(`/embed/${FIRE_GIF.id}`))).toBe(true);
+
+  // Pausing swaps GIPHY's player for its still first frame; playing brings it back.
+  await pause.click();
+  await expect(reply.getByRole('img', { name: FIRE_GIF.alt })).toBeVisible();
+  await expect(reply.locator('iframe')).toHaveCount(0);
+  await reply.getByRole('button', { name: `Play GIF: ${FIRE_GIF.alt}` }).click();
+  await expect(reply.getByTitle(`GIF: ${FIRE_GIF.alt}`)).toBeVisible();
+
+  // Agreed once: the next, different GIF loads straight away.
+  await sendMessage(page, 'Wah');
+  await expect(log(page).getByTitle(`GIF: ${WAH_GIF.alt}`)).toBeVisible();
+
+  // A GIF that was already shown isn't shown again; the reply's text still is.
+  await sendMessage(page, 'Monterey again');
+  await expect(log(page)).toContainText('You asked about: Monterey again');
+  await expect(log(page).getByTitle(`GIF: ${FIRE_GIF.alt}`)).toHaveCount(1);
 });

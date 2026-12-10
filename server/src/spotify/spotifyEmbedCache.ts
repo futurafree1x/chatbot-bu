@@ -1,6 +1,6 @@
 /** @file `createSpotifyEmbedCache`: keeps Spotify players in server memory (FR 8.9, NFR-7). */
 import type { SpotifyEmbed } from '@hendrix/shared';
-import { fallbackSpotifyEmbed, fetchSpotifyEmbed } from './getSpotifyEmbed';
+import { fallbackSpotifyEmbed, fetchSpotifyEmbed, type SpotifyItem } from './getSpotifyEmbed';
 
 /**
  * How long a track's player details are kept: Spotify's terms allow only temporary caching,
@@ -18,7 +18,7 @@ export const SPOTIFY_RETRY_MS = 60 * 1000;
 /** Options for {@link createSpotifyEmbedCache}; tests replace both. */
 export interface SpotifyEmbedCacheOptions {
   /** Asks Spotify for a track's player; null on failure. */
-  fetchEmbed?: (trackId: string) => Promise<SpotifyEmbed | null>;
+  fetchEmbed?: (item: SpotifyItem) => Promise<SpotifyEmbed | null>;
   /** The current time in ms. */
   now?: () => number;
 }
@@ -31,38 +31,40 @@ interface CacheEntry {
 }
 
 /**
- * Returns a lookup for a track's Spotify player that keeps each answer in server memory
- * (FR 8.9), so a song reply only waits for Spotify the first time that track comes up in a
- * day, and every other time answers straight away (NFR-7).
+ * Returns a lookup for a track's or album's Spotify player that keeps each answer in server
+ * memory (FR 8.9), so a song reply only waits for Spotify the first time that track or album
+ * comes up in a day, and every other time answers straight away (NFR-7).
  *
  * - Successful answers are kept for {@link SPOTIFY_CACHE_MS}, failures for
  *   {@link SPOTIFY_RETRY_MS}. When Spotify fails, the reply still gets the standard player.
  * - Requests for the same track while a lookup is running share it, so Spotify is asked once.
  * - Memory only: nothing is written to disk, and a server restart starts afresh.
- * - Track IDs come from the dialogue data, never from users, so the cache can't grow beyond
- *   the tracks in the data.
+ * - Track and album IDs come from the dialogue data, never from users, so the cache can't grow
+ *   beyond the items in the data.
  * @param options Where to fetch from and what clock to use; see {@link SpotifyEmbedCacheOptions}.
  */
 export function createSpotifyEmbedCache({
   fetchEmbed = fetchSpotifyEmbed,
   now = Date.now,
-}: SpotifyEmbedCacheOptions = {}): (trackId: string) => Promise<SpotifyEmbed> {
+}: SpotifyEmbedCacheOptions = {}): (item: SpotifyItem) => Promise<SpotifyEmbed> {
+  // Keyed by "track/ID" or "album/ID", so a track and an album can never share an entry.
   const entries = new Map<string, CacheEntry>();
 
-  return async (trackId) => {
-    let entry = entries.get(trackId);
+  return async (item) => {
+    const key = `${item.type}/${item.id}`;
+    let entry = entries.get(key);
     if (!entry || entry.expiresAt <= now()) {
       const newEntry: CacheEntry = {
-        result: fetchEmbed(trackId),
+        result: fetchEmbed(item),
         expiresAt: now() + SPOTIFY_CACHE_MS,
       };
       // Once the lookup has finished: a failure is only kept for a short while.
       void newEntry.result.then((embed) => {
         if (embed === null) newEntry.expiresAt = now() + SPOTIFY_RETRY_MS;
       });
-      entries.set(trackId, newEntry);
+      entries.set(key, newEntry);
       entry = newEntry;
     }
-    return (await entry.result) ?? fallbackSpotifyEmbed(trackId);
+    return (await entry.result) ?? fallbackSpotifyEmbed(item);
   };
 }

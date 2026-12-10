@@ -6,7 +6,16 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fakeServer, fakeSpotify, openChat, sendMessage, songReply } from './support/fakeServer.ts';
+import {
+  fakeGiphy,
+  fakeServer,
+  fakeSpotify,
+  gifReply,
+  openChat,
+  pictureReply,
+  sendMessage,
+  songReply,
+} from './support/fakeServer.ts';
 
 /** The WCAG levels the app targets: A and AA, up to WCAG 2.2. */
 const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -46,6 +55,32 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await openChat(page);
       await sendMessage(page, 'Purple Haze');
       await expect(page.getByRole('button', { name: /Load Spotify player/ })).toBeVisible();
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
+    test('a reply with an emoji and a GIF has no problems axe can find (NFR-1, FR 8.4)', async ({
+      page,
+    }) => {
+      await fakeGiphy(page);
+      await fakeServer(page, { reply: gifReply });
+      await openChat(page);
+      await sendMessage(page, 'Monterey');
+      await expect(page.getByRole('button', { name: /^Load GIF/ })).toBeVisible();
+      expect(await axeProblems(page)).toEqual([]);
+
+      await page.getByRole('button', { name: /^Load GIF/ }).click();
+      await expect(page.getByRole('button', { name: /^Pause GIF/ })).toBeVisible();
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
+    test('a reply with a credited picture has no problems axe can find (NFR-1, FR 8.10)', async ({
+      page,
+    }) => {
+      await fakeServer(page, { reply: pictureReply });
+      await openChat(page);
+      await sendMessage(page, 'Strat');
+      await expect(page.getByRole('img', { name: /Stratocaster/ })).toBeVisible();
+      await expect(page.getByRole('link', { name: /^Eden, Janine and Jim/ })).toBeVisible();
       expect(await axeProblems(page)).toEqual([]);
     });
 

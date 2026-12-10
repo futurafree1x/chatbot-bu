@@ -1,18 +1,19 @@
 import type { SpotifyEmbed } from '@hendrix/shared';
 import { describe, expect, it, vi } from 'vitest';
+import type { SpotifyItem } from './getSpotifyEmbed';
 import { SPOTIFY_CACHE_MS, SPOTIFY_RETRY_MS, createSpotifyEmbedCache } from './spotifyEmbedCache';
 
-const PURPLE_HAZE = '0wJoRiX5K5BxlqZTolB2LD';
-const LITTLE_WING = '1Eolhana7nKHYpcYpdVcT5';
+const PURPLE_HAZE: SpotifyItem = { type: 'track', id: '0wJoRiX5K5BxlqZTolB2LD' };
+const LITTLE_WING: SpotifyItem = { type: 'track', id: '1Eolhana7nKHYpcYpdVcT5' };
 
-const embedFor = (trackId: string): SpotifyEmbed => ({
-  src: `https://open.spotify.com/embed/track/${trackId}?utm_source=oembed`,
-  title: `Track ${trackId}`,
+const embedFor = (item: SpotifyItem): SpotifyEmbed => ({
+  src: `https://open.spotify.com/embed/${item.type}/${item.id}?utm_source=oembed`,
+  title: `${item.type} ${item.id}`,
 });
 
 /** A fake Spotify that answers every lookup. */
 const fakeSpotify = () =>
-  vi.fn(async (trackId: string): Promise<SpotifyEmbed | null> => embedFor(trackId));
+  vi.fn(async (item: SpotifyItem): Promise<SpotifyEmbed | null> => embedFor(item));
 
 /** A cache with a fake Spotify and a clock the test moves by hand. */
 function setup(fetchEmbed = fakeSpotify()) {
@@ -33,6 +34,14 @@ describe('createSpotifyEmbedCache (FR 8.9)', () => {
     const { lookup, fetchEmbed } = setup();
     await lookup(PURPLE_HAZE);
     await expect(lookup(LITTLE_WING)).resolves.toEqual(embedFor(LITTLE_WING));
+    expect(fetchEmbed).toHaveBeenCalledTimes(2);
+  });
+
+  it('never mixes up a track and an album with the same ID (FR 8.3)', async () => {
+    const { lookup, fetchEmbed } = setup();
+    const album: SpotifyItem = { type: 'album', id: PURPLE_HAZE.id };
+    await lookup(PURPLE_HAZE);
+    await expect(lookup(album)).resolves.toEqual(embedFor(album));
     expect(fetchEmbed).toHaveBeenCalledTimes(2);
   });
 
@@ -60,7 +69,7 @@ describe('createSpotifyEmbedCache (FR 8.9)', () => {
     const { lookup, advance } = setup(fetchEmbed);
 
     await expect(lookup(PURPLE_HAZE)).resolves.toEqual({
-      src: `https://open.spotify.com/embed/track/${PURPLE_HAZE}`,
+      src: `https://open.spotify.com/embed/track/${PURPLE_HAZE.id}`,
       title: 'Jimi Hendrix track',
     });
     // Within the minute, the failure is remembered: no new wait for Spotify.

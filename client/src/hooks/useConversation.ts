@@ -116,6 +116,9 @@ export interface ConversationOptions {
  *   works the same way. Each reply is stamped when it appears.
  * - Only one reply can be on its way at a time (FR 6.2), so replies always follow their
  *   questions in order.
+ * - Each picture, GIF and emoji is shown only the first time a reply brings it: the same one
+ *   can be attached to several replies in the dialogue data, but once it has appeared, later
+ *   replies come without it (FR 8.4, FR 8.5, FR 8.10). Song players can repeat.
  * - Each request carries the intents discussed so far (FR 5.6), which the server uses for
  *   follow-up questions and to know when every topic is covered (FR 7.3).
  * - If a request fails or takes longer than 5 seconds (the API client's time limit), the
@@ -145,6 +148,9 @@ export function useConversation(
   // Intents Jimi has talked about so far, oldest first (FR 5.6). A ref, not state, because
   // nothing on screen shows it; it is only read when the next message is sent.
   const discussedIntentIds = useRef<string[]>([]);
+  // Every picture, GIF and emoji shown so far, so none is shown twice (FR 8.4, FR 8.5, FR 8.10).
+  // Keys like "image:/images/x.webp", "gif:ID" and "emoji:🎶". A ref, like the intents above.
+  const shownMedia = useRef(new Set<string>());
   // Set the moment a message is sent, before React re-renders, so even two Enter presses in
   // the same instant can't send twice (FR 6.2).
   const replyPending = useRef(false);
@@ -228,6 +234,19 @@ export function useConversation(
             const reply = newMessage('jimi', response.reply);
             if (response.intentId !== null) reply.intentId = response.intentId;
             if (response.spotifyEmbed) reply.spotifyEmbed = response.spotifyEmbed;
+            // A picture, GIF or emoji already shown earlier in the conversation is left out;
+            // the rest of the reply still appears.
+            const firstTime = (key: string) => {
+              if (shownMedia.current.has(key)) return false;
+              shownMedia.current.add(key);
+              return true;
+            };
+            if (response.emoji && firstTime(`emoji:${response.emoji}`))
+              reply.emoji = response.emoji;
+            if (response.image && firstTime(`image:${response.image.src}`)) {
+              reply.image = response.image;
+            }
+            if (response.gif && firstTime(`gif:${response.gif.id}`)) reply.gif = response.gif;
             setMessages((previous) => [...previous, reply]);
           },
           () => {

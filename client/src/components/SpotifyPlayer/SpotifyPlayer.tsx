@@ -116,8 +116,11 @@ export function SpotifyLink({ embed, className }: SpotifyLinkProps) {
   );
 }
 
-/** A box with an arrow leaving its corner. Drawn by us, so there are no licence issues (NFR-22). */
-function ExternalIcon() {
+/**
+ * A box with an arrow leaving its corner, one em square. Drawn by us, so there are no licence
+ * issues (NFR-22). Also used by "Powered by GIPHY" (GiphyGif).
+ */
+export function ExternalIcon() {
   return (
     <svg viewBox="0 0 16 16" className={styles.icon} aria-hidden="true" focusable="false">
       <path

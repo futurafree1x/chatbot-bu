@@ -20,6 +20,13 @@ describe('createMatcher with the real dialogue', () => {
     { message: 'Tell me about Woodstock', intentId: 'woodstock' },
     { message: 'Did you play with Little Richard?', intentId: 'little-richard' },
     { message: 'How\u2019s it going?', intentId: 'how-are-you' },
+    // plurals and possessives (FR 2.3)
+    { message: 'What guitars do you play?', intentId: 'favourite-guitar' },
+    { message: 'Do you have any brothers?', intentId: 'brother' },
+    { message: 'Who was your parent?', intentId: 'parents' },
+    { message: "What happened on Lulu's TV show?", intentId: 'lulu' },
+    { message: 'Tell me about Band of Gypsies', intentId: 'band-of-gypsys' },
+    { message: 'What amps did you use?', intentId: 'amps' },
   ])('"$message" → $intentId', ({ message, intentId }) => {
     expect(match(message)?.id).toBe(intentId);
   });

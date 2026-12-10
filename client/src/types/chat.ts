@@ -1,7 +1,7 @@
 /**
  * @file Types for the conversation shown on screen.
  */
-import type { SpotifyEmbed } from '@hendrix/shared';
+import type { Emoji, GiphyGif, ReplyImage, SpotifyEmbed } from '@hendrix/shared';
 
 /** Who wrote a message. */
 export type Author = 'jimi' | 'user';
@@ -26,6 +26,12 @@ export interface ChatMessage {
   intentId?: string;
   /** Optional player attached to Jimi's reply. */
   spotifyEmbed?: SpotifyEmbed;
+  /** For Jimi's replies: an emoji shown on its own under the text (FR 8.5). */
+  emoji?: Emoji;
+  /** For Jimi's replies: a picture shown under the text (FR 8.10). */
+  image?: ReplyImage;
+  /** For Jimi's replies: a GIF from GIPHY shown under the text (FR 8.4). */
+  gif?: GiphyGif;
   /** When the user sent it, or when Jimi's reply appeared on screen (FR 4.9). */
   sentAt: Date;
 }

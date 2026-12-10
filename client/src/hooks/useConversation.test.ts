@@ -348,4 +348,42 @@ describe('useConversation: sending', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(onReplyFailed).not.toHaveBeenCalled();
   });
+
+  it('shows each picture, GIF and emoji only the first time a reply brings it (FR 8.4, FR 8.5, FR 8.10)', async () => {
+    const image = {
+      src: '/images/brook-street.webp',
+      alt: 'Brook Street',
+      credits: [{ author: 'Spudgun67', source: 'https://example.org/p', licence: 'CC0' }],
+    };
+    const gif = { id: '7g8qU5SESGzyE', alt: 'A guitar on fire', width: 322, height: 240 };
+    const media = { image, gif, emoji: '🎶' };
+    const sendMessage = vi
+      .fn<ChatApi['sendMessage']>()
+      .mockResolvedValueOnce({ reply: 'First', intentId: 'brook-street', areaId: null, ...media })
+      .mockResolvedValueOnce({
+        reply: 'Again',
+        intentId: 'kathy',
+        areaId: null,
+        ...media,
+        emoji: '💂',
+      })
+      .mockResolvedValueOnce({ reply: 'Third', intentId: 'kathy', areaId: null, ...media });
+    const { result } = await ready(sendMessage);
+
+    for (const text of ['one', 'two', 'three']) {
+      act(() => result.current.send(text));
+      await waitFor(() => expect(result.current.isTyping).toBe(false));
+    }
+    const replies = result.current.messages.filter((m) => m.author === 'jimi').slice(1);
+    expect(replies[0]).toMatchObject({ text: 'First', image, gif, emoji: '🎶' });
+    // The same picture and GIF again: left out, but a new emoji still comes through.
+    expect(replies[1].text).toBe('Again');
+    expect(replies[1]).not.toHaveProperty('image');
+    expect(replies[1]).not.toHaveProperty('gif');
+    expect(replies[1].emoji).toBe('💂');
+    // All three already shown: just the text.
+    expect(replies[2]).not.toHaveProperty('image');
+    expect(replies[2]).not.toHaveProperty('gif');
+    expect(replies[2]).not.toHaveProperty('emoji');
+  });
 });

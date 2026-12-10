@@ -2,11 +2,15 @@
 import type { Intent } from '@hendrix/shared';
 import { countWordUse } from './countWordUse';
 import { scoreIntent } from './scoreIntent';
-import { toWords } from './toWords';
+import { singular, toWords } from './toWords';
 
 /**
  * Builds the matcher for a set of intents (FR 2.1). Word counts are worked out once here,
  * so each message only needs scoring, not recounting.
+ *
+ * Plurals and possessives (FR 2.3): the message's words and every keyword's words go through
+ * `singular` first, so "What guitars do you play?" and "Lulu's show" match the keywords
+ * "guitar" and "lulu". Both sides change the same way, so they always meet in the middle.
  *
  * @param intents - Every intent from the dialogue file.
  * @returns A function that takes a message and returns the highest-scoring intent, or
@@ -14,15 +18,20 @@ import { toWords } from './toWords';
  *   If two intents tie, the one listed first in the dialogue file wins.
  */
 export function createMatcher(intents: Intent[]): (message: string) => Intent | undefined {
-  const wordUse = countWordUse(intents);
+  // The intents as the matcher compares them: keywords with plural endings dropped.
+  const comparable = intents.map((intent) => ({
+    ...intent,
+    keywords: intent.keywords.map((keyword) => keyword.split(' ').map(singular).join(' ')),
+  }));
+  const wordUse = countWordUse(comparable);
 
   return (message) => {
-    const messageWords = toWords(message);
+    const messageWords = toWords(message).map(singular);
     let best: Intent | undefined;
     let bestScore = 0;
 
-    for (const intent of intents) {
-      const score = scoreIntent(messageWords, intent, wordUse);
+    for (const [index, intent] of intents.entries()) {
+      const score = scoreIntent(messageWords, comparable[index], wordUse);
       // ">" not ">=", so on a tie the earlier intent is kept
       if (score > bestScore) {
         best = intent;

@@ -13,11 +13,32 @@ import {
   type SendMessageResponse,
   type SpotifyEmbed,
   type StartResponse,
+  type Variant,
 } from '@hendrix/shared';
 import { suggestionsResponse } from './content/suggestionsResponse';
 import { pickVariant } from './engine/pickVariant';
 import { findFollowUp } from './engine/findFollowUp';
 import { sendError } from './http/sendError';
+import { spotifyItemOf, type SpotifyItem } from './spotify/getSpotifyEmbed';
+
+/**
+ * The reply body for a picked variant: its text, plus the emoji, picture and GIF that go with
+ * that variant, if it has any (FR 8.3–8.5, FR 8.10).
+ * @param variant - The reply variant that was picked.
+ * @param intentId - The intent it belongs to, or null for the fallback.
+ * @param areaId - That intent's topic area, or null.
+ */
+function replyFrom(
+  variant: Variant,
+  intentId: string | null,
+  areaId: string | null,
+): SendMessageResponse {
+  const body: SendMessageResponse = { reply: variant.text, intentId, areaId };
+  if (variant.emoji) body.emoji = variant.emoji;
+  if (variant.image) body.image = variant.image;
+  if (variant.gif) body.gif = variant.gif;
+  return body;
+}
 
 /** The largest request body accepted (NFR-12; see docs/api-contract.md). */
 export const BODY_LIMIT = '10kb';
@@ -29,7 +50,7 @@ export interface AppDependencies {
   /** Finds the intent for a message, or `undefined` for the fallback (FR 2.1). */
   matchIntent: (message: string) => Intent | undefined;
   /** Looks up a track's Spotify player (FR 8.6). Tests pass a fake, so they never call Spotify. */
-  getSpotifyEmbed: (trackId: string) => Promise<SpotifyEmbed>;
+  getSpotifyEmbed: (item: SpotifyItem) => Promise<SpotifyEmbed>;
 }
 
 /**
@@ -95,19 +116,24 @@ export function createApp({ dialogue, matchIntent, getSpotifyEmbed }: AppDepende
       ? undefined
       : findFollowUp(message, discussedIntentIds, dialogue.followUpPhrases, dialogue.intents);
 
+    let variant: Variant;
     let body: SendMessageResponse;
     if (intent) {
-      body = { reply: pickVariant(intent.variants).text, intentId: intent.id, areaId: intent.area };
+      variant = pickVariant(intent.variants);
+      body = replyFrom(variant, intent.id, intent.area);
     } else if (followUp) {
       // Its follow-up replies if it has any, otherwise another of its usual replies.
-      const replies = followUp.followUps ?? followUp.variants;
-      body = { reply: pickVariant(replies).text, intentId: followUp.id, areaId: followUp.area };
+      variant = pickVariant(followUp.followUps ?? followUp.variants);
+      body = replyFrom(variant, followUp.id, followUp.area);
     } else {
-      body = { reply: pickVariant(dialogue.fallback).text, intentId: null, areaId: null }; // FR 2.5
+      variant = pickVariant(dialogue.fallback);
+      body = replyFrom(variant, null, null); // FR 2.5
     }
 
-    if (intent?.spotifyTrackId) {
-      body.spotifyEmbed = await getSpotifyEmbed(intent.spotifyTrackId);
+    // A song or album player (FR 8.6): one named in this reply, or else the matched intent's.
+    const spotifyItem = spotifyItemOf(variant) ?? (intent && spotifyItemOf(intent));
+    if (spotifyItem) {
+      body.spotifyEmbed = await getSpotifyEmbed(spotifyItem);
     }
 
     res.json(body);

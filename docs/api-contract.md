@@ -68,7 +68,10 @@ Response (200):
 | `reply` | Jimi's reply. |
 | `intentId` | The matched intent. `null` for the fallback redirect and the safety deflections (FR 2.5–2.7), so those never count as progress. |
 | `areaId` | The area of the matched intent, or `null`. The client marks this area as explored (FR 7.2). |
-| `spotifyEmbed` | *Optional.* A song player with `src` (an HTTPS Spotify track embed URL) and `title`. The server resolves the track ID configured on the matched dialogue intent using Spotify oEmbed and falls back to the standard track player URL if the lookup fails. |
+| `spotifyEmbed` | *Optional.* A song or album player with `src` (an HTTPS Spotify track or album embed URL) and `title`. The server takes the track or album configured on the reply variant it picked, or else on the matched intent, resolves it using Spotify oEmbed, and falls back to the standard player URL if the lookup fails. |
+| `emoji` | *Optional.* An emoji the client shows on its own under the reply (FR 8.5). Comes from the reply variant that was picked. |
+| `image` | *Optional.* A picture under the reply (FR 8.10): `src`, a path to a file in the client's `public/images` (e.g. `/images/hendrix-strat.webp`), and `alt`, its alt text. Comes from the reply variant that was picked. |
+| `gif` | *Optional.* A GIF from GIPHY under the reply (FR 8.4): its GIPHY `id`, `alt` text, and `width` and `height` in pixels so the client can keep its shape before it loads. Comes from the reply variant that was picked. |
 | `closing` | *Optional.* The one-off closing message (FR 7.3). |
 
 **When to send `closing`:** only when the areas covered by `discussedIntentIds` did **not** include every tracked area, and the areas covered by `discussedIntentIds` plus this reply's intent **do**. That rule fires exactly once per conversation, and the server needs no memory to apply it. The client also refuses to show it twice.

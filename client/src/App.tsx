@@ -9,6 +9,7 @@ import styles from './App.module.css';
 import { ChatInput } from './components/ChatInput/ChatInput';
 import { Header } from './components/Header/Header';
 import { MessageList } from './components/MessageList/MessageList';
+import { GiphyConsentContext } from './components/GiphyGif/giphyConsent';
 import { SpotifyConsentContext } from './components/SpotifyPlayer/spotifyConsent';
 import { useConversation } from './hooks/useConversation';
 import { useCurrentPage } from './hooks/useCurrentPage';
@@ -100,6 +101,12 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
     () => ({ allowed: spotifyAllowed, allow: () => setSpotifyAllowed(true) }),
     [spotifyAllowed],
   );
+  // The same for GIPHY's cookies (FR 8.4): asked separately, because it is a different company.
+  const [giphyAllowed, setGiphyAllowed] = useState(false);
+  const giphyConsent = useMemo(
+    () => ({ allowed: giphyAllowed, allow: () => setGiphyAllowed(true) }),
+    [giphyAllowed],
+  );
 
   /**
    * Sends the user's message and jumps back to the newest message, even if they had
@@ -153,19 +160,21 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
               tabIndex={0}
             >
               <SpotifyConsentContext value={spotifyConsent}>
-                <MessageList
-                  messages={conversation.messages}
-                  isTyping={conversation.isTyping}
-                  error={
-                    conversation.status === 'error'
-                      ? 'greeting'
-                      : conversation.replyFailed
-                        ? 'reply'
-                        : null
-                  }
-                  onRetry={handleRetry}
-                  retryDisabled={conversation.replyFailed && !draftSendable}
-                />
+                <GiphyConsentContext value={giphyConsent}>
+                  <MessageList
+                    messages={conversation.messages}
+                    isTyping={conversation.isTyping}
+                    error={
+                      conversation.status === 'error'
+                        ? 'greeting'
+                        : conversation.replyFailed
+                          ? 'reply'
+                          : null
+                    }
+                    onRetry={handleRetry}
+                    retryDisabled={conversation.replyFailed && !draftSendable}
+                  />
+                </GiphyConsentContext>
               </SpotifyConsentContext>
             </section>
             <div className={styles.composer}>

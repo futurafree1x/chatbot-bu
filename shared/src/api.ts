@@ -6,7 +6,14 @@
  * human-readable version.
  */
 import { z } from 'zod';
-import { Id, MESSAGE_MAX_LENGTH, TopicAreaSchema } from './schema';
+import {
+  EmojiSchema,
+  GiphyGifSchema,
+  Id,
+  MESSAGE_MAX_LENGTH,
+  ReplyImageSchema,
+  TopicAreaSchema,
+} from './schema';
 
 /** Upper bound on how many discussed intent IDs one request may carry. FR 5.6. */
 export const MAX_DISCUSSED_INTENTS = 100;
@@ -35,11 +42,16 @@ export const SendMessageRequestSchema = z.object({
     }),
 });
 
-/** A song player in a reply: Spotify's embed URL for the track, and its title (FR 8.6). */
+/**
+ * A song or album player in a reply: Spotify's embed URL for the track or album, and its title
+ * (FR 8.6).
+ */
 export const SpotifyEmbedSchema = z.object({
   src: z
     .string()
-    .regex(/^https:\/\/open\.spotify\.com\/embed\/track\/[a-zA-Z0-9]{22}(\?utm_source=oembed)?$/),
+    .regex(
+      /^https:\/\/open\.spotify\.com\/embed\/(track|album)\/[a-zA-Z0-9]{22}(\?utm_source=oembed)?$/,
+    ),
   title: z.string().trim().min(1),
 });
 
@@ -56,6 +68,12 @@ export const SendMessageResponseSchema = z.object({
   areaId: Id.nullable(),
   /** Spotify player for the song discussed in this reply. */
   spotifyEmbed: SpotifyEmbedSchema.optional(),
+  /** An emoji shown on its own under the reply (FR 8.5). */
+  emoji: EmojiSchema.optional(),
+  /** A picture shown under the reply (FR 8.10). */
+  image: ReplyImageSchema.optional(),
+  /** A GIF from GIPHY shown under the reply (FR 8.4). */
+  gif: GiphyGifSchema.optional(),
   /** One-off closing message, sent only on the reply that first covers every tracked area (FR 7.3). */
   closing: z.string().min(1).optional(),
 });
