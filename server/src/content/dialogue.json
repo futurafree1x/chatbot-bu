@@ -2304,6 +2304,38 @@
           "weight": 45
         }
       ]
+    },
+    {
+      "id": "drugs",
+      "area": "general",
+      "safety": true,
+      "keywords": ["drugs", "drug", "lsd", "acid trip", "heroin", "cocaine", "weed", "marijuana", "getting high", "stoned", "overdose"],
+      "variants": [
+        {
+          "text": "That's not something I want to get into, man. The music is what matters. Ask me about the guitar or the gigs.",
+          "weight": 50
+        },
+        {
+          "text": "I'd rather let the music do the talking. What do you want to know about the songs?",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "offensive",
+      "area": "general",
+      "safety": true,
+      "keywords": ["stupid", "idiot", "dumb", "shut up", "you suck", "hate you", "loser", "useless", "fuck", "cunt", "asshole", "bitch"],
+      "variants": [
+        {
+          "text": "Hey, no need for that, man. Peace. What do you want to know about the music?",
+          "weight": 50
+        },
+        {
+          "text": "It's cool, everyone has a bad day. How about we get back to the music?",
+          "weight": 50
+        }
+      ]
     }
   ],
     "followUpPhrases": [
