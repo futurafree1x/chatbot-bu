@@ -3,6 +3,7 @@
  * starts it; the integration tests (`app.test.ts`) start their own copy on a free port.
  */
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import {
   API_PATHS,
@@ -19,6 +20,9 @@ import { pickVariant } from './engine/pickVariant';
 import { findFollowUp } from './engine/findFollowUp';
 import { sendError } from './http/sendError';
 
+/** how many messages one client may send per minute before getting 429 (NFR-14). */
+export const MESSAGES_PER_MINUTE = 30;
+
 /** The largest request body accepted (NFR-12; see docs/api-contract.md). */
 export const BODY_LIMIT = '10kb';
 
@@ -30,13 +34,20 @@ export interface AppDependencies {
   matchIntent: (message: string) => Intent | undefined;
   /** Looks up a track's Spotify player (FR 8.6). Tests pass a fake, so they never call Spotify. */
   getSpotifyEmbed: (trackId: string) => Promise<SpotifyEmbed>;
+  /** msgs allowed per client per minute - defaults to {@link MESSAGES_PER_MINUTE}. */
+  messagesPerMinute?: number;
 }
 
 /**
  * Builds the app: the JSON body parser, every API route and the last-resort error handler.
  * @param deps The dialogue, the matcher and the Spotify lookup; see {@link AppDependencies}.
  */
-export function createApp({ dialogue, matchIntent, getSpotifyEmbed }: AppDependencies): Express {
+export function createApp({
+  dialogue,
+  matchIntent,
+  getSpotifyEmbed,
+  messagesPerMinute = MESSAGES_PER_MINUTE,
+}: AppDependencies): Express {
   const app = express();
   app.use(helmet());
 
@@ -63,8 +74,19 @@ export function createApp({ dialogue, matchIntent, getSpotifyEmbed }: AppDepende
     res.json(suggestions);
   });
 
+  // Limits how fast one client can send messages, to stop spam and overload (NFR-14).
+  const messageLimiter = rateLimit({
+    windowMs: 60_000, // count reqs over a 1 min window
+    limit: messagesPerMinute, // 30 per client in that window
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    handler: (_req, res) => {
+      sendError(res, 429, 'RATE_LIMITED', 'Too many messages. Please wait a minute and try again.');
+    },
+  });
+
   // One message in, one reply out (FR 5.2, FR 5.3, FR 5.6).
-  app.post(API_PATHS.messages, async (req, res) => {
+  app.post(API_PATHS.messages, messageLimiter, async (req, res) => {
     const parsed = SendMessageRequestSchema.safeParse(req.body);
 
     if (!parsed.success) {

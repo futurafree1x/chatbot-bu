@@ -31,6 +31,7 @@ beforeAll(async () => {
     dialogue,
     matchIntent: createMatcher(dialogue.intents),
     getSpotifyEmbed,
+    messagesPerMinute: 1000,
   });
   server = await new Promise<Server>((resolve) => {
     const started = app.listen(0, () => resolve(started));
@@ -168,5 +169,39 @@ describe('POST /api/messages: invalid requests (FR 5.3, FR 5.6, NFR-12)', () => 
       JSON.stringify({ message: 'hi', discussedIntentIds: [], padding: 'x'.repeat(size) });
     expect((await postMessage(padding(10_000))).status).toBe(200);
     await expectError(await postMessage(padding(10_300)), 413, 'INVALID_MESSAGE');
+  });
+});
+
+describe('rate limiting (NFR-14)', () => {
+  it('refuses a client with 429 RATE_LIMITED once it goes over the limit', async () => {
+    // A separate app with a limit of 3, so the test doesn't need to send 31 messages.
+    const limitedApp = createApp({
+      dialogue,
+      matchIntent: createMatcher(dialogue.intents),
+      getSpotifyEmbed,
+      messagesPerMinute: 3,
+    });
+    const limitedServer = await new Promise<Server>((resolve) => {
+      const started = limitedApp.listen(0, () => resolve(started));
+    });
+    const limitedBase = `http://localhost:${(limitedServer.address() as AddressInfo).port}`;
+    const sendLimited = () =>
+      fetch(`${limitedBase}/api/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'hi', discussedIntentIds: [] }),
+      });
+
+    try {
+      for (let i = 0; i < 3; i++) {
+        expect((await sendLimited()).status).toBe(200);
+      }
+      await expectError(await sendLimited(), 429, 'RATE_LIMITED');
+
+      // Only messages are limited: the rest of the API still answers.
+      expect((await fetch(`${limitedBase}/api/start`)).status).toBe(200);
+    } finally {
+      limitedServer.close();
+    }
   });
 });
