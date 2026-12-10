@@ -143,7 +143,11 @@ export function createApp({
 
     let variant: Variant;
     let body: SendMessageResponse;
-    if (intent) {
+    if (intent?.safety) {
+      // safety replies dont count as progress - no intent or area is sent
+      variant = pickVariant(intent.variants);
+      body = replyFrom(variant, null, null);
+    } else if (intent) {
       variant = pickVariant(intent.variants);
       body = replyFrom(variant, intent.id, intent.area);
     } else if (followUp) {

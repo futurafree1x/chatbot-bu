@@ -43,7 +43,7 @@ describe('createMatcher', () => {
       expect(match(message)?.id).not.toBe('first-guitar');
     },
   );
-    it('prefers a matching safety intent over any topic intent (FR 2.6, FR 2.7)', () => {
+  it('prefers a matching safety intent over any topic intent (FR 2.6, FR 2.7)', () => {
     const withSafety = createMatcher([
       intentWith('favourite-guitar', ['guitar', 'electric guitar']),
       { ...intentWith('drugs', ['drugs']), safety: true },

@@ -117,6 +117,18 @@ describe('POST /api/messages (FR 5.2)', () => {
     expect(body.intentId).toBeNull();
   });
 
+  it.each([
+    ['a question about drugs (FR 2.6)', 'Did drugs change your guitar playing?', 'drugs'],
+    ['an offensive message (FR 2.7)', 'you are stupid', 'offensive'],
+  ])('deflects %s without counting it as progress', async (_name, message, safetyId) => {
+    const response = await send({ message, discussedIntentIds: [] });
+    const body = SendMessageResponseSchema.parse(await response.json());
+    const safety = dialogue.intents.find((intent) => intent.id === safetyId);
+    expect(safety?.variants.map((v) => v.text)).toContain(body.reply);
+    expect(body.intentId).toBeNull();
+    expect(body.areaId).toBeNull();
+  });
+
   it('answers a message it cannot match with the fallback (FR 2.5)', async () => {
     const response = await send({ message: 'qwertyuiop', discussedIntentIds: [] });
     const body = SendMessageResponseSchema.parse(await response.json());

@@ -27,7 +27,7 @@ export function createMatcher(intents: Intent[]): (message: string) => Intent | 
 
   return (message) => {
     const messageWords = toWords(message).map(singular);
-        let best: Intent | undefined;
+    let best: Intent | undefined;
     let bestScore = 0;
     let bestSafety: Intent | undefined;
     let bestSafetyScore = 0;
