@@ -22,3 +22,111 @@
 ## fonts/shrikhand-latin-400.woff2
 
 Shrikhand by Jonny Pinhorn, SIL Open Font License 1.1. Licence text: `fonts/Shrikhand-OFL.txt`.
+
+## hendrix-strat.webp
+
+- **Original:** "Jimi Hendrix's Fender Stratocaster (1968) in Olympic White, purchased in New York in 1968, played on legendary 1969 Woodstock performance, and used until about 1970 - Play It Loud. MET (2019-05-13 19.46.44 by Eden, Janine and Jim).jpg", photographed at the Metropolitan Museum of Art's "Play It Loud" exhibition on 13 May 2019 (guitar courtesy of MoPOP, Seattle).
+- **Author:** Eden, Janine and Jim (Flickr: https://www.flickr.com/photos/edenpictures/47847772491).
+- **Licence:** Creative Commons Attribution 2.0 Generic (CC BY 2.0), https://creativecommons.org/licenses/by/2.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Jimi_Hendrix%27s_Fender_Stratocaster_%281968%29_in_Olympic_White,_purchased_in_New_York_in_1968,_played_on_legendary_1969_Woodstock_performance,_and_used_until_about_1970_-_Play_It_Loud._MET_%282019-05-13_19.46.44_by_Eden,_Janine_and_Jim%29.jpg
+- **Our changes:** a square crop of the body (the full 1360 px width, from 430 px down), resized to 480 × 480 px, WebP at quality 82. Shown, with its credit, under replies about his favourite guitar and the Woodstock guitar (FR 8.10).
+
+## Pictures under Jimi's replies (FR 8.10)
+
+Each is also credited under the picture in the app, as Creative Commons licences ask. The intents they belong to are in brackets.
+
+### marshall-stacks.webp (amps)
+
+- **Original:** Marshall amplifier stacks ("Marshall Anniversary edition guitar amplifiers")
+- **Author:** fvancini (Filippo Vancini) on Flickr
+- **Licence:** CC BY 2.0, https://creativecommons.org/licenses/by/2.0
+- **Source:** https://www.flickr.com/photos/50794637@N00/2874742229
+- **Our changes:** a square crop of the middle (680 × 680 px from 172 px across), resized to 480 × 480 px.
+
+### cafe-wha.webp (greenwich-village)
+
+- **Original:** "Cafe Wha?, Greenwich Village, New York City."
+- **Author:** Jim Linwood on Flickr
+- **Licence:** CC BY 2.0, https://creativecommons.org/licenses/by/2.0
+- **Source:** https://www.flickr.com/photos/brighton/729325708
+- **Our changes:** a close square crop of the cafe front and its signs (330 × 330 px from 370, 135), enlarged to 480 × 480 px.
+
+### vibrato-arm.webp (vibrato, left-handed)
+
+- **Original:** "Line 6 Variax Standard - body angled with tremolo arm"
+- **Author:** Shunichi Kouroki
+- **Licence:** CC BY 2.0, https://creativecommons.org/licenses/by/2.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Line_6_Variax_Standard_-_body_angled_with_tremolo_arm_(2015-10-13_01.53.50_by_Shunichi_kourok).jpg
+- **Our changes:** a square crop of the right side (1664 × 1664 px), resized to 480 × 480 px, with a red oval drawn around the vibrato arm.
+
+### flying-v.webp (other-guitars)
+
+- **Original:** "Gibson FlyingV.jpg"
+- **Author:** CasinoKat
+- **Licence:** CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg
+- **Our changes:** a square crop around the middle guitar (960 × 960 px from 195 px across), resized to 480 × 480 px. Shared under the same licence.
+
+### flying-v-and-sg.webp (other-guitars)
+
+- **Original:** "Gibson FlyingV.jpg" and "Gibson sg custom standard 2007.JPG"
+- **Author:** CasinoKat (Flying V) and Sellenman (SG Custom)
+- **Licence:** CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg and https://commons.wikimedia.org/wiki/File:Gibson_sg_custom_standard_2007.JPG
+- **Our changes:** a 1:2 crop of each guitar, side by side in one 480 × 480 px picture. Shared under the same licence.
+
+### harpsichord.webp (burning-midnight)
+
+- **Original:** "Harpsichord, Alessandro Trasuntino, Venice, 1531"
+- **Author:** Royal College of Music (Museum collections)
+- **Licence:** CC BY 4.0, https://creativecommons.org/licenses/by/4.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Harpsichord,_Alessandro_Trasuntino,_Venice,_1531.jpg
+- **Our changes:** the whole photo centred on a square, its sides filled with a blurred copy of it, resized to 480 × 480 px.
+
+### hendrix-chord.webp (hendrix-chord)
+
+- **Original:** "Hendrix Chord.svg" (E7#9 chord diagram)
+- **Author:** Drew Von Buseck
+- **Licence:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Hendrix_Chord.svg
+- **Our changes:** drawn on a white square and saved as a 480 × 480 px picture. Shared under the same licence.
+
+### brook-street.webp (brook-street, kathy)
+
+- **Original:** "JIMI HENDRIX - 23 Brook Street Mayfair London W1K 4HA.jpg"
+- **Author:** Spudgun67
+- **Licence:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0
+- **Source:** https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg
+- **Our changes:** a square crop around the blue plaque (1000 × 1000 px from 400, 570), resized to 480 × 480 px. Shared under the same licence.
+
+### airborne-patch.webp (army)
+
+- **Original:** "US 101st Airborne Division patch.svg"
+- **Author:** US Army insignia, drawn by Darz Mol
+- **Licence:** Public domain (a work of the US federal government)
+- **Source:** https://commons.wikimedia.org/wiki/File:US_101st_Airborne_Division_patch.svg
+- **Our changes:** drawn on a white square and saved as a 480 × 480 px picture. (The same patch as the NARA image the team chose, which could not be downloaded.)
+
+### electric-lady-studios.webp (electric-lady)
+
+- **Original:** "ElectricLadyStudioA.jpg"
+- **Author:** Doc9871
+- **Licence:** CC0 (public domain dedication), https://creativecommons.org/publicdomain/zero/1.0
+- **Source:** https://commons.wikimedia.org/wiki/File:ElectricLadyStudioA.jpg
+- **Our changes:** a square crop of the sign and the drum kit (2448 × 2448 px from 800 px down), resized to 480 × 480 px.
+
+### woodstock-monument.webp (woodstock)
+
+- **Original:** "1969 Woodstock Monument.jpg"
+- **Author:** Marc Holstein
+- **Licence:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0
+- **Source:** https://commons.wikimedia.org/wiki/File:1969_Woodstock_Monument.jpg
+- **Our changes:** a square crop around the monument (3024 × 3024 px from 558 px across), resized to 480 × 480 px. Shared under the same licence.
+
+### fehmarn-memorial.webp (last-show)
+
+- **Original:** "Jimi Hendrix Gedenkstein auf Fehmarn 3.jpg"
+- **Author:** 4spring
+- **Licence:** CC0 (public domain dedication), https://creativecommons.org/publicdomain/zero/1.0
+- **Source:** https://commons.wikimedia.org/wiki/File:Jimi_Hendrix_Gedenkstein_auf_Fehmarn_3.jpg
+- **Our changes:** the stone (from 450 to 5000 px down) centred on a square, its sides filled with a blurred copy of it, resized to 480 × 480 px.

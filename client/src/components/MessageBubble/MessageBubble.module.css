@@ -109,7 +109,15 @@
   margin-top: 0;
 }
 
+/* The time and, under a GIF, its pause button just after it. */
+.footerStart {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
 .footerLink {
+  margin-inline-start: auto;
   padding-inline: var(--space-3);
 }
 
@@ -157,4 +165,99 @@
   font-size: 0.75rem;
   line-height: 1.2;
   white-space: nowrap;
+}
+
+/*
+ * A reply with a picture or a GIF: a set width (the usual column's limit), so the picture and
+ * the GIF can size themselves against it. The text bubble inside still fits its own text.
+ */
+.mediaStack {
+  width: min(80%, 32rem);
+}
+
+/*
+ * An emoji sent on its own under the reply (FR 8.5): large and with no bubble, as messaging
+ * apps show an emoji sent alone. Lined up with the bubble's text.
+ */
+.emoji {
+  margin: var(--space-1) 0 0;
+  padding-inline: var(--space-2);
+  font-size: 2.5rem;
+  line-height: 1.15;
+}
+
+/* An emoji that is the last part of the message, with the time under it, centred together. */
+.emojiBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.emojiBlock .emoji {
+  padding-inline: 0;
+}
+
+/* A picture under the reply (FR 8.10), with the line under it, both at most 15rem wide. */
+.figure {
+  width: min(100%, 15rem);
+  margin-top: var(--space-2);
+}
+
+/*
+ * Under a picture: the time on the left and the credit on the right. Lined up on the first
+ * line's text, so a credit that wraps onto a second line keeps the time beside its first.
+ * The gap (and the time's own padding) keeps the two apart however long the credit is.
+ */
+.imageFooter {
+  align-items: baseline;
+}
+
+.imageFooter .time {
+  flex: none;
+}
+
+/* Square, rounded like the bubbles. */
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+/*
+ * The credit (NFR-22): the time's size and muted colour (4.5:1 on the panel,
+ * tokens.test.ts), on the right with the same padding in from the edge as "Open on Spotify".
+ * A long one wraps onto more lines, right-aligned and balanced so the lines are about even.
+ * The links are underlined, so they read as links without relying on colour (WCAG SC 1.4.1).
+ */
+.credit {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.credit a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+/* A licence's name ("CC BY-SA 3.0") never splits across lines; authors' names may. */
+.licence {
+  white-space: nowrap;
+}
+
+/* A GIF under the reply (FR 8.4), with the time line under it at the same width. */
+.gif {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
 }

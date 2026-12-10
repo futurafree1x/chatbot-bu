@@ -128,7 +128,37 @@ describe('POST /api/messages (FR 5.2)', () => {
     const response = await send({ message: 'Tell me about Purple Haze', discussedIntentIds: [] });
     const body = SendMessageResponseSchema.parse(await response.json());
     expect(body.spotifyEmbed).toEqual(FAKE_EMBED);
-    expect(getSpotifyEmbed).toHaveBeenCalledWith('0wJoRiX5K5BxlqZTolB2LD');
+    expect(getSpotifyEmbed).toHaveBeenCalledWith({ type: 'track', id: '0wJoRiX5K5BxlqZTolB2LD' });
+  });
+
+  it("sends the picked reply's emoji and GIF with it (FR 8.4, FR 8.5)", async () => {
+    // Math.random() = 0 picks each intent's first reply, which has a GIF for the Monterey intent.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const response = await send({ message: 'Tell me about Monterey', discussedIntentIds: [] });
+    vi.restoreAllMocks();
+    const body = SendMessageResponseSchema.parse(await response.json());
+    const first = dialogue.intents.find((intent) => intent.id === 'monterey')!.variants[0];
+    expect(body.reply).toBe(first.text);
+    expect(body.gif).toEqual(first.gif);
+    expect(body.emoji).toBe(first.emoji);
+  });
+
+  it('adds the player for a song named in the picked reply, not only on song intents (FR 8.6)', async () => {
+    // Math.random() just under 1 picks each intent's last reply: the Octavia one names Purple Haze.
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    getSpotifyEmbed.mockClear();
+    const response = await send({ message: 'What is the Octavia?', discussedIntentIds: [] });
+    vi.restoreAllMocks();
+    const body = SendMessageResponseSchema.parse(await response.json());
+    expect(body.intentId).toBe('octavia');
+    expect(body.reply).toMatch(/Purple Haze/);
+    expect(getSpotifyEmbed).toHaveBeenCalledWith({ type: 'track', id: '0wJoRiX5K5BxlqZTolB2LD' });
+  });
+
+  it("adds an album's player for a reply about an album (FR 8.3)", async () => {
+    getSpotifyEmbed.mockClear();
+    await send({ message: 'Tell me about Electric Ladyland', discussedIntentIds: [] });
+    expect(getSpotifyEmbed).toHaveBeenCalledWith({ type: 'album', id: '5z090LQztiqh13wYspQvKQ' });
   });
 
   it('accepts a message of exactly 100 characters', async () => {

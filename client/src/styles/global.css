@@ -151,11 +151,6 @@ textarea {
   outline-offset: 2px;
 }
 
-/*
- * Scrollbars: thin, with a muted handle in the border colour on a see-through track, so they
- * blend with the panels in both themes. `scrollbar-color` is inherited, so setting it once
- * here covers the conversation and the message box. Phones show their own overlay scrollbars.
- */
 :root {
   scrollbar-color: var(--color-border) transparent;
 }

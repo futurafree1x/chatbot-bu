@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toWords } from './toWords';
+import { singular, toWords } from './toWords';
 
 describe('toWords', () => {
   it('lowercases and splits into words', () => {
@@ -20,5 +20,22 @@ describe('toWords', () => {
 
   it('returns an empty list for text with no letters or digits', () => {
     expect(toWords('?!...')).toEqual([]);
+  });
+});
+
+describe('singular (FR 2.3)', () => {
+  it.each([
+    ['guitars', 'guitar'],
+    ['brothers', 'brother'],
+    ['lulus', 'lulu'],
+    ['stories', 'story'],
+    ['gypsies', 'gypsy'],
+    ['ties', 'tie'],
+  ])('turns %s into %s', (word, expected) => {
+    expect(singular(word)).toBe(expected);
+  });
+
+  it.each(['bass', 'was', 'its', 'guitar', 'bus'])('leaves %s alone', (word) => {
+    expect(singular(word)).toBe(word);
   });
 });
