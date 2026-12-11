@@ -26,11 +26,16 @@ All bodies are JSON. All text is plain text. The client never renders HTML (NFR-
     { "id": "guitars-technique", "label": "Guitars and technique", "tracked": true },
     { "id": "music-albums", "label": "Music and albums", "tracked": true },
     { "id": "small-talk", "label": "Small talk", "tracked": false }
-  ]
+  ],
+  "tourIntro": {
+    "wide": "Oh, and welcome to the Talk Tour, man! I left a poster for you over on the left…",
+    "narrow": "One more thing, man: we're on the Talk Tour, and I left a poster for you…"
+  }
 }
 ```
 
 - `greeting` is one variant picked from the dialogue data's weighted `greeting` list.
+- `tourIntro` is *optional*: Jimi's second message, right after the greeting, about the tour poster (FR 7.2). `wide` is for screens with the poster beside the chat, `narrow` for screens that have it as a page in the menu; the client shows the one that fits. Each is one variant picked from the dialogue data's `tourIntro.wide` and `tourIntro.narrow` lists.
 - `areas` is the dialogue data's `areas` array, unchanged (`TopicAreaSchema`). The client shows every area with `tracked: true` in the progress bar. That's how a new area added in JSON appears with no code change (FR 3.3).
 
 ### `POST /api/messages`
@@ -73,6 +78,8 @@ Response (200):
 | `image` | *Optional.* A picture under the reply (FR 8.10): `src`, a path to a file in the client's `public/images` (e.g. `/images/hendrix-strat.webp`), and `alt`, its alt text. Comes from the reply variant that was picked. |
 | `gif` | *Optional.* A GIF from GIPHY under the reply (FR 8.4): its GIPHY `id`, `alt` text, and `width` and `height` in pixels so the client can keep its shape before it loads. Comes from the reply variant that was picked. |
 | `closing` | *Optional.* The one-off closing message (FR 7.3). |
+
+**Where the closing lines live:** in `dialogue.json` under `closing`, a list of reply variants like the greeting's; the server picks one at random.
 
 **When to send `closing`:** only when the areas covered by `discussedIntentIds` did **not** include every tracked area, and the areas covered by `discussedIntentIds` plus this reply's intent **do**. That rule fires exactly once per conversation, and the server needs no memory to apply it. The client also refuses to show it twice.
 

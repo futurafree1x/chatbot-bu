@@ -72,8 +72,7 @@ describe('NavMenu', () => {
     expect(getTrigger()).toHaveAttribute('aria-expanded', 'false');
 
     await userEvent.click(getTrigger());
-    await userEvent.tab(); // chat link
-    await userEvent.tab(); // Sources link
+    for (let i = 0; i < NAV_ITEMS.length; i++) await userEvent.tab(); // each page's link
     await userEvent.tab(); // out of the menu
     expect(getTrigger()).toHaveAttribute('aria-expanded', 'false');
   });

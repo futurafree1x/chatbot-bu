@@ -94,10 +94,15 @@ export const ApiErrorSchema = z.object({
   }),
 });
 
-/** Response of `GET /api/start`: the opening greeting and the topic areas. FR 4.1, FR 7.2, FR 3.3. */
+/**
+ * Response of `GET /api/start`: the opening greeting and the topic areas. FR 4.1, FR 7.2, FR 3.3.
+ * `tourIntro` is Jimi's second message, pointing to the tour poster (FR 7.2), in two versions:
+ * `wide` for screens with the poster beside the chat, `narrow` for those with it in the menu.
+ */
 export const StartResponseSchema = z.object({
   greeting: z.string().min(1),
   areas: z.array(TopicAreaSchema).min(1),
+  tourIntro: z.object({ wide: z.string().min(1), narrow: z.string().min(1) }).optional(),
 });
 
 /**

@@ -62,7 +62,7 @@ describe('App', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Talk to Jimi Hendrix' }));
     await userEvent.click(screen.getByRole('link', { name: 'Sources' }));
 
-    // The browser fires `hashchange` after following the link.
+    // The link opens the page itself, without the browser loading anything (see goToPage).
     expect(await screen.findByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Sources' }));
     expect(screen.getByRole('link', { name: 'Sources' })).toHaveAttribute('aria-current', 'page');
@@ -214,6 +214,19 @@ describe('App', () => {
     }
     expect(seen.size).toBe(3);
     expect([...seen].join()).not.toMatch(/Woodstock/);
+  });
+
+  it('puts a question from a topic picked on the tour poster page in the message box (FR 7.2)', async () => {
+    renderApp();
+    await screen.findByText(/Hey, how's it going/);
+    window.location.hash = '#/tour';
+    const topic = await screen.findByRole('button', { name: /^Famous gigs/ });
+    await userEvent.click(topic);
+
+    // Back on the chat, with the mock's Famous gigs suggestion in the box, not sent.
+    const box = await screen.findByRole('textbox', { name: 'Message to Jimi' });
+    expect(box).toHaveValue('What was Woodstock like?');
+    expect(window.location.hash).toBe('#/');
   });
 
   it('keeps the conversation after a visit to the Sources page', async () => {

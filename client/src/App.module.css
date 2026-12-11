@@ -141,3 +141,57 @@
 .conversation p {
   margin: 0;
 }
+
+/*
+ * The tour poster beside the chat (FR 7.2), from 64rem, when the chat sits on the right: in
+ * the space on the left, centred top to bottom. Its tape sticks out up to 9–10% of its width past
+ * each edge (TourPoster.module.css), so the tape, not the poster, is 4vw from the window's
+ * edge, as the chat is from the other side. Its width is the smallest of 24rem, 36vw and what
+ * the window's height allows at the poster's shape (800 × 1237, plus the tape above and
+ * below), so it never reaches the chat and is never taller than the window.
+ */
+.posterBeside {
+  --poster-width: min(
+    24rem,
+    36vw,
+    (var(--app-height, 100dvh) - 2 * var(--space-4)) / (1237 / 800 + 0.18)
+  );
+
+  position: fixed;
+  z-index: 0;
+  top: 50%;
+  left: calc(4vw + 0.1 * var(--poster-width));
+  width: var(--poster-width);
+  transform: translateY(-50%);
+}
+
+/*
+ * "The Talk Tour" page on narrower screens: no white panel, the poster is the panel. The box
+ * inside fills the space under the header and is a size container, so the poster can take the
+ * largest size that fits it, tape included, at its own shape (cqw and cqh: hundredths of that
+ * space's width and height), and the page never scrolls.
+ * The box comes and goes with the page, so <main> itself never has to switch in and out of
+ * being a size container.
+ */
+.chat.posterPageMain {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.posterPageBox {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+/* The poster inside the box above: as wide as the box. */
+.posterFill {
+  width: 100%;
+}
+
+.posterPage {
+  width: min(100cqw / 1.2, 100cqh / (1237 / 800 + 0.18));
+}

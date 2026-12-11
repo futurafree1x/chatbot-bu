@@ -2,6 +2,7 @@
  * @file `NavMenu`: the page title, which doubles as a drop-down list of the app's pages.
  */
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
+import { followPageLink } from '../../hooks/useCurrentPage';
 import styles from './NavMenu.module.css';
 import { NAV_ITEMS, type PageId } from './navItems';
 
@@ -24,6 +25,9 @@ export interface NavMenuProps {
  * - The current page is marked with `aria-current="page"` and a border (a shape, so it
  *   doesn't rely on colour alone, NFR-1). Picking another page moves the border, because the
  *   parent passes the new `currentPage` (see `useCurrentPage`).
+ * - The links open their page with `followPageLink` rather than the browser following them,
+ *   because Safari on iPhones reloads the whole page when only the hash changes (see
+ *   `goToPage`). They are still real links, so a modifier click or long press works as usual.
  * - Keyboard (NFR-2): Tab and Enter work as normal. Escape closes the list and puts focus back
  *   on the button. Tabbing out of the list, clicking outside it, or picking a page also
  *   closes it.
@@ -88,12 +92,15 @@ export function NavMenu({ currentPage }: NavMenuProps) {
           {NAV_ITEMS.map((item) => {
             const isCurrent = item.id === currentPage;
             return (
-              <li key={item.id}>
+              <li key={item.id} className={item.narrowOnly ? styles.narrowOnly : undefined}>
                 <a
                   href={item.href}
                   className={styles.link}
                   aria-current={isCurrent ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    setOpen(false);
+                    followPageLink(event, item.href);
+                  }}
                 >
                   {item.label}
                 </a>

@@ -5,12 +5,14 @@ import { MESSAGE_MAX_LENGTH, type Suggestion } from '@hendrix/shared';
 import {
   useEffect,
   useId,
+  useImperativeHandle,
   useLayoutEffect,
   useRef,
   useState,
   type ChangeEvent,
   type FormEvent,
   type KeyboardEvent,
+  type Ref,
 } from 'react';
 import { useFocusWithoutPan } from '../../hooks/useFocusWithoutPan';
 import { useRotatingSuggestion } from '../../hooks/useSuggestions';
@@ -46,6 +48,14 @@ export interface ChatInputProps {
    * Empty: the box just shows its placeholder.
    */
   suggestions?: readonly Suggestion[];
+  /** Lets the parent put the focus in the box, e.g. after a tour poster topic is picked. */
+  ref?: Ref<ChatInputHandle>;
+}
+
+/** What the parent can do with the box through `ref`. */
+export interface ChatInputHandle {
+  /** Puts the focus in the text box. */
+  focus: () => void;
 }
 
 /**
@@ -137,6 +147,7 @@ export function ChatInput({
   draft = '',
   onDraftChange,
   suggestions = [],
+  ref,
 }: ChatInputProps) {
   const [text, setText] = useState(draft);
   // Take a new `draft` from the parent, such as a failed message handed back (FR 6.1). Every
@@ -209,6 +220,8 @@ export function ChatInput({
     event.preventDefault();
     if (!event.shiftKey && !event.nativeEvent.isComposing) send();
   }
+
+  useImperativeHandle(ref, () => ({ focus: () => boxRef.current?.focus() }), []);
 
   // iPhone: open the keyboard without Safari sliding the page up first. Anything typed while
   // the keyboard was opening is added to the end of the message.

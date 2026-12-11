@@ -4,7 +4,7 @@
  */
 
 /** The pages the menu can link to. Step 12 makes the hash route switch between them. */
-export type PageId = 'chat' | 'sources';
+export type PageId = 'chat' | 'tour' | 'sources';
 
 /** One entry in the drop-down list. */
 export interface NavItem {
@@ -14,6 +14,11 @@ export interface NavItem {
   label: string;
   /** Hash link to the page. */
   href: string;
+  /**
+   * True for a page that is only listed on narrow screens (under 64rem): the tour poster,
+   * which wider screens show beside the chat instead (FR 7.2).
+   */
+  narrowOnly?: boolean;
 }
 
 /**
@@ -22,5 +27,6 @@ export interface NavItem {
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'chat', label: 'Talk to Jimi Hendrix', href: '#/' },
+  { id: 'tour', label: 'The Talk Tour', href: '#/tour', narrowOnly: true },
   { id: 'sources', label: 'Sources', href: '#/sources' },
 ];
