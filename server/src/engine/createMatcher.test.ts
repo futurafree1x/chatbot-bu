@@ -43,4 +43,13 @@ describe('createMatcher', () => {
       expect(match(message)?.id).not.toBe('first-guitar');
     },
   );
+  it('prefers a matching safety intent over any topic intent (FR 2.6, FR 2.7)', () => {
+    const withSafety = createMatcher([
+      intentWith('favourite-guitar', ['guitar', 'electric guitar']),
+      { ...intentWith('drugs', ['drugs']), safety: true },
+    ]);
+    // "electric guitar" scores higher than "drugs", but the safety intent still wins
+    expect(withSafety('did drugs change your electric guitar playing')?.id).toBe('drugs');
+    expect(withSafety('what electric guitar do you play')?.id).toBe('favourite-guitar');
+  });
 });

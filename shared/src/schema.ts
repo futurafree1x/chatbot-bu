@@ -152,6 +152,7 @@ export const IntentSchema = z.object({
   spotifyTrackId: SpotifyIdSchema.optional(),
   spotifyAlbumId: SpotifyIdSchema.optional(),
   followUps: VariantListSchema.optional(),
+  safety: z.boolean().optional(),
 });
 
 /**
