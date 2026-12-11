@@ -19,6 +19,15 @@ export const START = {
   ],
 };
 
+/**
+ * Jimi's message about the tour poster, in both versions (FR 7.2). Only sent when a test asks
+ * for it (`withTourIntro`), so the other tests aren't slowed by a second typing pause.
+ */
+export const TOUR_INTRO = {
+  wide: "We're on the Talk Tour: the poster is on your left. (test wide)",
+  narrow: "We're on the Talk Tour: the poster is in the menu. (test narrow)",
+};
+
 /** The `GET /api/suggestions` answer the tests use (FR 1.5, FR 5.4). */
 export const SUGGESTIONS = {
   suggestions: [
@@ -80,6 +89,8 @@ export interface FakeServerOptions {
   failMessages?: number;
   /** True to make `GET /api/suggestions` fail, so no suggestions show in the box. */
   suggestionsFail?: boolean;
+  /** True to send Jimi's tour poster message ({@link TOUR_INTRO}) with the greeting. */
+  withTourIntro?: boolean;
   /** How the failing requests fail. Defaults to `server-error`. */
   failure?: FakeFailure;
 }
@@ -130,13 +141,14 @@ export async function fakeServer(page: Page, options: FakeServerOptions = {}): P
     startFails = () => false,
     failMessages = 0,
     suggestionsFail = false,
+    withTourIntro = false,
     failure = 'server-error',
   } = options;
   const sent: SentMessage[] = [];
 
   await page.route('**/api/start', async (route) => {
     if (startFails()) return fail(route, failure);
-    await route.fulfill({ json: START });
+    await route.fulfill({ json: withTourIntro ? { ...START, tourIntro: TOUR_INTRO } : START });
   });
   await page.route('**/api/suggestions', (route) =>
     suggestionsFail ? fail(route, failure) : route.fulfill({ json: SUGGESTIONS }),

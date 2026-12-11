@@ -6,18 +6,33 @@ import { MESSAGE_MAX_LENGTH } from '@hendrix/shared';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { api as defaultApi, type ChatApi } from './api';
 import styles from './App.module.css';
-import { ChatInput } from './components/ChatInput/ChatInput';
+import { ChatInput, type ChatInputHandle } from './components/ChatInput/ChatInput';
 import { Header } from './components/Header/Header';
 import { MessageList } from './components/MessageList/MessageList';
 import { GiphyConsentContext } from './components/GiphyGif/giphyConsent';
 import { SpotifyConsentContext } from './components/SpotifyPlayer/spotifyConsent';
 import { useConversation } from './hooks/useConversation';
-import { useCurrentPage } from './hooks/useCurrentPage';
+import { TourPoster } from './components/TourPoster/TourPoster';
+import { goToPage, useCurrentPage } from './hooks/useCurrentPage';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { useStickToBottom } from './hooks/useStickToBottom';
 import { useSuggestions } from './hooks/useSuggestions';
 import { usePreventPageDrag } from './hooks/usePreventPageDrag';
 import { useVisibleViewport } from './hooks/useVisibleViewport';
 import { useTheme } from './hooks/useTheme';
+
+/** From this width the tour poster fits beside the chat; narrower screens have it as a page. */
+const POSTER_BESIDE_QUERY = '(min-width: 64rem)';
+
+/**
+ * Which version of Jimi's tour poster message suits the screen right now (FR 7.2). Read when
+ * the message is due, so it matches the layout the user sees then.
+ */
+function tourIntroLayout(): 'wide' | 'narrow' {
+  const beside =
+    typeof window.matchMedia === 'function' && window.matchMedia(POSTER_BESIDE_QUERY).matches;
+  return beside ? 'wide' : 'narrow';
+}
 
 /** Props for {@link App}. */
 export interface AppProps {
@@ -51,6 +66,11 @@ export interface AppProps {
  * sends whatever is in the box, so the user can fix the message first; Enter in the box
  * does the same.
  *
+ * Tour poster (FR 7.2, FR 7.3): on wide screens a gig poster beside the chat lists the four
+ * topics, lit once explored; on narrow ones it is a page in the menu. Picking a topic puts one
+ * of its suggested questions in the message box. Right after his greeting, Jimi says where
+ * to find the poster, in words that fit the layout.
+ *
  * Suggestions (FR 1.5, FR 1.6): the empty message box takes turns showing suggested
  * questions, in a random order, leaving out any Jimi has already answered (see ChatInput).
  */
@@ -60,7 +80,11 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
   // page itself being dragged around (NFR-4).
   useVisibleViewport();
   usePreventPageDrag();
-  const currentPage = useCurrentPage();
+  // From 64rem the tour poster fits beside the chat; narrower screens have it as a page
+  // (FR 7.2). Widening the window while on that page brings the chat back, poster beside it.
+  const posterBeside = useMediaQuery(POSTER_BESIDE_QUERY);
+  const hashPage = useCurrentPage();
+  const currentPage = hashPage === 'tour' && posterBeside ? 'chat' : hashPage;
   // The unsent message, kept here so it survives a visit to any other page (FR 1.7). In
   // React state only, so a refresh still starts afresh and nothing is stored (FR 4.5, NFR-23).
   const [draft, setDraft] = useState('');
@@ -70,7 +94,11 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
     (text: string) => setDraft((current) => (current.trim() === '' ? text : current)),
     [],
   );
-  const conversation = useConversation(api, { typingDelay, onReplyFailed: restoreDraft });
+  const conversation = useConversation(api, {
+    typingDelay,
+    onReplyFailed: restoreDraft,
+    tourIntroLayout,
+  });
   // Intents Jimi has answered so far, so their suggestions stop showing (FR 1.5).
   const answeredIntentIds = useMemo(
     () => new Set(conversation.messages.flatMap((m) => (m.intentId ? [m.intentId] : []))),
@@ -78,6 +106,21 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
   );
   // Loaded once here, so a visit to Sources doesn't load them again.
   const suggestions = useSuggestions(api, answeredIntentIds);
+  // The tour poster (FR 7.2): the topics that count, the ones Jimi has talked about, and the
+  // ones with a suggested question left to offer.
+  const tourAreas = useMemo(
+    () => conversation.areas.filter((area) => area.tracked),
+    [conversation.areas],
+  );
+  const exploredAreaIds = useMemo(
+    () => new Set(conversation.messages.flatMap((m) => (m.areaId ? [m.areaId] : []))),
+    [conversation.messages],
+  );
+  const areasWithQuestions = useMemo(
+    () => new Set(suggestions.map((suggestion) => suggestion.areaId)),
+    [suggestions],
+  );
+  const chatInput = useRef<ChatInputHandle>(null);
   // Lives here, not in the chat view, so the scroll position survives a visit to Sources.
   const { scrollRef, scrollToBottom } = useStickToBottom();
   // The conversation panel, so Retry can hand the focus to it (see handleRetry).
@@ -118,6 +161,32 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
     conversation.send(text);
   };
 
+  /**
+   * A topic picked on the tour poster (FR 7.2): its next suggested question goes in the message
+   * box, to change or send, as with a suggestion's "+". From the poster's own page, the chat
+   * comes back with it. With a mouse or keyboard the box gets the focus, ready to send; not with
+   * a finger, because on a phone that opens the keyboard.
+   * @param areaId The topic area picked.
+   * @param byTouch True when it was tapped with a finger.
+   */
+  const handlePickTopic = (areaId: string, byTouch: boolean) => {
+    const question = suggestions.find((suggestion) => suggestion.areaId === areaId);
+    if (!question) return;
+    setDraft(question.text);
+    if (currentPage !== 'chat') goToPage('#/');
+    else if (!byTouch) chatInput.current?.focus();
+  };
+
+  const poster = (className: string) => (
+    <TourPoster
+      className={className}
+      areas={tourAreas}
+      explored={exploredAreaIds}
+      withQuestions={areasWithQuestions}
+      onPick={handlePickTopic}
+    />
+  );
+
   // Retry sends what is in the box, so it can't be used while that is empty or too long.
   const trimmedDraft = draft.trim();
   const draftSendable = trimmedDraft.length > 0 && trimmedDraft.length <= MESSAGE_MAX_LENGTH;
@@ -139,62 +208,78 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
   };
 
   return (
-    <div className={styles.app}>
-      <Header
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        currentPage={currentPage}
-        online={conversation.status === 'ready' && !conversation.replyFailed}
-      />
-      <main className={styles.chat}>
-        {currentPage === 'chat' ? (
-          <>
-            {/*
-             * The scrolling part. `tabIndex={0}` lets keyboard users focus it and scroll with
-             * the arrow keys (WCAG SC 2.1.1).
-             */}
-            <section
-              ref={conversationRef}
-              className={styles.conversation}
-              aria-label="Conversation"
-              tabIndex={0}
-            >
-              <SpotifyConsentContext value={spotifyConsent}>
-                <GiphyConsentContext value={giphyConsent}>
-                  <MessageList
-                    messages={conversation.messages}
-                    isTyping={conversation.isTyping}
-                    error={
-                      conversation.status === 'error'
-                        ? 'greeting'
-                        : conversation.replyFailed
-                          ? 'reply'
-                          : null
-                    }
-                    onRetry={handleRetry}
-                    retryDisabled={conversation.replyFailed && !draftSendable}
-                  />
-                </GiphyConsentContext>
-              </SpotifyConsentContext>
+    <>
+      <div className={styles.app}>
+        <Header
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          currentPage={currentPage}
+          online={conversation.status === 'ready' && !conversation.replyFailed}
+        />
+        <main
+          className={
+            currentPage === 'tour' ? `${styles.chat} ${styles.posterPageMain}` : styles.chat
+          }
+        >
+          {currentPage === 'chat' ? (
+            <>
+              {/*
+               * The scrolling part. `tabIndex={0}` lets keyboard users focus it and scroll with
+               * the arrow keys (WCAG SC 2.1.1).
+               */}
+              <section
+                ref={conversationRef}
+                className={styles.conversation}
+                aria-label="Conversation"
+                tabIndex={0}
+              >
+                <SpotifyConsentContext value={spotifyConsent}>
+                  <GiphyConsentContext value={giphyConsent}>
+                    <MessageList
+                      messages={conversation.messages}
+                      isTyping={conversation.isTyping}
+                      error={
+                        conversation.status === 'error'
+                          ? 'greeting'
+                          : conversation.replyFailed
+                            ? 'reply'
+                            : null
+                      }
+                      onRetry={handleRetry}
+                      retryDisabled={conversation.replyFailed && !draftSendable}
+                    />
+                  </GiphyConsentContext>
+                </SpotifyConsentContext>
+              </section>
+              <div className={styles.composer}>
+                <ChatInput
+                  ref={chatInput}
+                  suggestions={suggestions}
+                  onSend={handleSend}
+                  canSend={conversation.status === 'ready' && !conversation.isTyping}
+                  sendButtonBlocked={conversation.replyFailed}
+                  draft={draft}
+                  onDraftChange={setDraft}
+                />
+              </div>
+            </>
+          ) : currentPage === 'tour' ? (
+            // A box of its own, made with the page, sizes the poster (App.module.css).
+            <div className={styles.posterPageBox}>{poster(styles.posterPage)}</div>
+          ) : (
+            // Placeholder until step 12 builds the Sources page (FR 4.8).
+            <section className={styles.conversation} aria-label="Sources" tabIndex={0}>
+              <p>The list of sources will appear here.</p>
             </section>
-            <div className={styles.composer}>
-              <ChatInput
-                suggestions={suggestions}
-                onSend={handleSend}
-                canSend={conversation.status === 'ready' && !conversation.isTyping}
-                sendButtonBlocked={conversation.replyFailed}
-                draft={draft}
-                onDraftChange={setDraft}
-              />
-            </div>
-          </>
-        ) : (
-          // Placeholder until step 12 builds the Sources page (FR 4.8).
-          <section className={styles.conversation} aria-label="Sources" tabIndex={0}>
-            <p>The list of sources will appear here.</p>
-          </section>
-        )}
-      </main>
-    </div>
+          )}
+        </main>
+      </div>
+      {/* After the chat in the page's order, so Tab reaches the chat first; the CSS puts it on
+          the left. */}
+      {posterBeside && (
+        // The box places the poster; the poster fills it (its own styles set its shape).
+        <div className={styles.posterBeside}>{poster(styles.posterFill)}</div>
+      )}
+    </>
   );
 }

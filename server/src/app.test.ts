@@ -81,6 +81,12 @@ describe('GET /api/start (FR 4.1)', () => {
     expect(dialogue.greeting.map((v) => v.text)).toContain(body.greeting);
     expect(body.areas).toEqual(dialogue.areas);
   });
+
+  it("sends Jimi's pointer to the tour poster, one line for each layout (FR 7.2)", async () => {
+    const body = StartResponseSchema.parse(await (await fetch(`${base}/api/start`)).json());
+    expect(dialogue.tourIntro?.wide.map((v) => v.text)).toContain(body.tourIntro?.wide);
+    expect(dialogue.tourIntro?.narrow.map((v) => v.text)).toContain(body.tourIntro?.narrow);
+  });
 });
 
 describe('GET /api/suggestions (FR 5.4)', () => {
@@ -176,6 +182,41 @@ describe('POST /api/messages (FR 5.2)', () => {
   it('accepts a message of exactly 100 characters', async () => {
     const response = await send({ message: 'a'.repeat(100), discussedIntentIds: [] });
     expect(response.status).toBe(200);
+  });
+});
+
+describe('POST /api/messages: the closing message (FR 7.3)', () => {
+  // One intent from each of the four tracked topic areas.
+  const oneFrom = (area: string) => dialogue.intents.find((intent) => intent.area === area)!.id;
+  const otherThree = ['life-story', 'famous-gigs', 'guitars-technique'].map(oneFrom);
+
+  it('comes with the reply that completes the last unexplored topic', async () => {
+    const response = await send({
+      message: 'Tell me about Electric Ladyland',
+      discussedIntentIds: otherThree,
+    });
+    const body = SendMessageResponseSchema.parse(await response.json());
+    expect(body.areaId).toBe('music-albums');
+    expect(dialogue.closing?.map((v) => v.text)).toContain(body.closing);
+  });
+
+  it('does not come while a topic is unexplored, or again once all four were', async () => {
+    const early = SendMessageResponseSchema.parse(
+      await (
+        await send({ message: 'Tell me about Electric Ladyland', discussedIntentIds: [] })
+      ).json(),
+    );
+    expect(early.closing).toBeUndefined();
+
+    const later = SendMessageResponseSchema.parse(
+      await (
+        await send({
+          message: 'Tell me about Electric Ladyland',
+          discussedIntentIds: [...otherThree, 'electric-ladyland'],
+        })
+      ).json(),
+    );
+    expect(later.closing).toBeUndefined();
   });
 });
 

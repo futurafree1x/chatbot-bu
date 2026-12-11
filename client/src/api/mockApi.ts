@@ -37,6 +37,10 @@ const START: StartResponse = {
     { id: 'music-albums', label: 'Music and albums', tracked: true },
     { id: 'small-talk', label: 'Small talk', tracked: false },
   ],
+  tourIntro: {
+    wide: "We're on the Talk Tour, man: the poster's on your left. (mock)",
+    narrow: "We're on the Talk Tour, man: tap my name up top for the poster. (mock)",
+  },
 };
 
 const INTENTS: MockIntent[] = [

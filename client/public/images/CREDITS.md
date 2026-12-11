@@ -14,6 +14,22 @@
 - **Source:** https://commons.wikimedia.org/wiki/File:Jimi_Hendrix_1968.jpg
 - **Our changes:** a 300 × 300 px crop of the head (box 60,90 – 360,390 of the 400 × 400 px original), auto-contrast, a red/orange gradient map (black → deep red → red-orange → orange → pale yellow) in the style of late-60s album art, resized to 192 × 192 px, WebP at quality 75. It is shown as a rounded square in the header and as a circle beside Jimi's messages.
 
+## poster-talk-tour.webp
+
+- **Original:** an AI-generated image made by the team for this project with Google Gemini, 11 December 2026: a late-60s Fillmore-style concert poster reading "JIMI HENDRIX / THE TALK TOUR", Jimi with his guitar and raised fist in neon green and purple duotone between orange flames, and an empty black band at the bottom for the app's topic buttons.
+- **Prompt (as given to Gemini):** "Create a crisp, high-resolution late-1960s San Francisco Fillmore psychedelic concert poster in a 3:4 portrait aspect ratio (1024 × 1536 px)", using the reference photo below as the central figure "keeping his exact pose, raised left fist, guitar angle, and fret dot positions"; an off-white margin, a thick black frame and a thin neon green inner line; "JIMI HENDRIX" in arched Fillmore lettering (orange, yellow trim, black outline, 3D extrusion) with "THE TALK TOUR" under it in the style of the Bokor font, the raised fist in front of the "O"; a duotone of black, neon green and purple on a purple background with wavy stripes and halftone dots; orange-to-yellow flames on both sides; and "a tall, completely empty solid deep black rectangular band covering the bottom third of the poster", reached through a Ben-Day halftone dot gradient. The full prompt is kept with the team's design notes.
+- **Reference images given to Gemini:**
+  - "Jimi-Hendrix-1967-Helsinki.jpg" by Hannu Lindroos / Lehtikuva, 22 May 1967, public domain (https://commons.wikimedia.org/wiki/File:Jimi-Hendrix-1967-Helsinki.jpg), for the pose.
+  - A 1996 reprint of a Band of Gypsys Fillmore East poster, art by Mark Arminski (© Artrock; https://www.flickr.com/photos/basspunk/3664074056), for the lettering and dot style only. That poster is copyrighted; our image does not copy it, but its lettering is clearly in the same style.
+- **Our changes:** the off-white margin cropped off (to the black frame: 1524 × 2356 px from 70, 70), resized to 800 × 1237 px, WebP at quality 85. The topics and star marks are drawn over it by the app, and four strips of tape (below) on its corners (FR 7.2).
+- **Note:** it shows a realistic likeness of Jimi Hendrix, whose name and likeness are managed by his estate; it is used here for a non-commercial university project only.
+
+## tape-1.webp, tape-2.webp, tape-3.webp, tape-4.webp
+
+- **Original:** an AI-generated image made by the team for this project with Google Gemini, 11 December 2026: four strips of old, yellowed masking tape with torn ends on a solid green background. No reference images were given.
+- **Prompt (as given to Gemini):** "Create a high-resolution photorealistic image of four separate strips of old, aged masking tape, laid out flat and straight, one above the other, with plenty of empty space between them, viewed from directly above. The tape: cream-coloured paper masking tape that has yellowed with age, slightly translucent, with a fine crepe-paper texture, a few soft wrinkles and creases, faint brownish stains and small specks of dirt, and slightly darker, worn edges. Each strip has roughly torn, ragged ends on both sides, with some fibres showing. Make the four strips different from each other: different lengths (between 4 and 6 times as long as they are wide), different tears at the ends, and different stains, with one end slightly curled up on one strip. The background: a completely flat, solid, pure bright green (#00FF00) with no texture, no gradient, no shadows and no reflections, so the tape can be cut out cleanly. No shadows from the tape on the background. No other objects, no text, no watermark, no logos. Even, soft studio lighting, sharp focus across all four strips. Landscape 4:3 aspect ratio, at least 2048 px wide."
+- **Our changes:** the green background removed (made transparent, with the green taken out of the semi-transparent edges and fibres), each strip cut out, numbered top to bottom, and resized to 110 px tall, WebP at quality 88. They hold the tour poster to the screen at its corners, each at its own slant and tinted slightly warmer by the app.
+
 ## favicon-32.png, favicon-192.png, apple-touch-icon.png (in `public/`)
 
 - **Original:** "JH" lettering made by the team (200 × 200 px PNG, transparent background).
@@ -22,6 +38,12 @@
 ## fonts/shrikhand-latin-400.woff2
 
 Shrikhand by Jonny Pinhorn, SIL Open Font License 1.1. Licence text: `fonts/Shrikhand-OFL.txt`.
+
+## fonts/bokor-latin-400.woff2
+
+- **Original:** Bokor by Danh Hong (The Bokor Project Authors, https://github.com/danhhong/Bokor), from Google Fonts; only its Latin letters.
+- **Licence:** SIL Open Font License 1.1; the licence text is in `public/fonts/Bokor-OFL.txt`.
+- **Our changes:** none; self-hosted so users' browsers never contact Google. Used for the topics on the tour poster.
 
 ## hendrix-strat.webp
 

@@ -19,6 +19,7 @@ import {
 import { suggestionsResponse } from './content/suggestionsResponse';
 import { pickVariant } from './engine/pickVariant';
 import { findFollowUp } from './engine/findFollowUp';
+import { isClosingReply } from './engine/isClosingReply';
 import { sendError } from './http/sendError';
 import { spotifyItemOf, type SpotifyItem } from './spotify/getSpotifyEmbed';
 
@@ -88,6 +89,14 @@ export function createApp({
       greeting: pickVariant(dialogue.greeting).text,
       areas: dialogue.areas,
     };
+    // Jimi's pointer to the tour poster, one line per layout; the client shows the one that
+    // fits the screen (FR 7.2).
+    if (dialogue.tourIntro) {
+      body.tourIntro = {
+        wide: pickVariant(dialogue.tourIntro.wide).text,
+        narrow: pickVariant(dialogue.tourIntro.narrow).text,
+      };
+    }
     res.json(body);
   });
 
@@ -157,6 +166,14 @@ export function createApp({
     } else {
       variant = pickVariant(dialogue.fallback);
       body = replyFrom(variant, null, null); // FR 2.5
+    }
+
+    // Jimi's one-off closing message, on the reply that completes every topic (FR 7.3).
+    if (
+      dialogue.closing &&
+      isClosingReply(dialogue.areas, dialogue.intents, discussedIntentIds, body.areaId)
+    ) {
+      body.closing = pickVariant(dialogue.closing).text;
     }
 
     // A song or album player (FR 8.6): one named in this reply, or else the matched intent's.

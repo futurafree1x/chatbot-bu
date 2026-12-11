@@ -1,0 +1,148 @@
+/*
+ * The tour poster (FR 7.2): the poster picture, with the topics laid over its empty
+ * black band. The parent sets the width; the picture sets the height (its own shape, 800 ×
+ * 1237). Positions below are percentages of the picture, so they scale with it: the black
+ * band runs from 83% to 99% of its height, inside the green line about 2% from each side.
+ * The text colours (grey, neon green) are checked against that black, at least 4.5:1 (NFR-1).
+ */
+.poster {
+  --ink: #0b0610;
+  --dim: #bdb4cf;
+  --played: #7dff5a;
+  --radius: 0.375rem;
+
+  position: relative;
+  aspect-ratio: 800 / 1237;
+  border-radius: var(--radius);
+  background-color: var(--ink);
+  box-shadow: var(--shadow-panel);
+  container-type: inline-size;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+}
+
+/* The four topics, two to a line, centred in the black band. */
+.list {
+  position: absolute;
+  top: 84.5%;
+  right: 4%;
+  bottom: 2.5%;
+  left: 4%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 2cqw 3cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Above the tape at the bottom corners. */
+  z-index: 1;
+}
+
+/*
+ * A topic: dim until explored, in Bokor, sized with the poster (cqw: hundredths of its
+ * width). At least 24 px tall for taps (NFR-4, WCAG SC 2.5.8); the focus ring is the app's
+ * usual one (global.css), which shows on the black band.
+ */
+.topic {
+  display: block;
+  width: 100%;
+  min-height: max(1.5rem, 9cqw);
+  padding: 0 1cqw;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--dim);
+  font-family: 'Bokor', var(--font-display);
+  font-size: max(0.75rem, 4.6cqw);
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, 0.35cqw);
+  text-underline-offset: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 300ms ease,
+    text-shadow 300ms ease;
+}
+
+@media (hover: hover) {
+  .topic:not([aria-disabled='true']):hover {
+    color: #ffffff;
+  }
+}
+
+/* Explored: neon green and glowing. */
+.topic[data-played='true'] {
+  color: var(--played);
+  text-shadow:
+    0 0 0.35rem rgb(125 255 90 / 0.7),
+    0 0 0.9rem rgb(57 255 20 / 0.45);
+}
+
+.topic[aria-disabled='true'] {
+  cursor: default;
+}
+
+/*
+ * Old masking tape holding the poster to the screen, one strip on each corner, each at its own
+ * slant (made by the team with Google Gemini, credited in public/images/CREDITS.md; cut out with
+ * a transparent background), tinted a little warmer. The strips are all the same width (5.2% of
+ * the poster's) but different lengths, so each sets its own shape (--shape: length ÷ width of
+ * its picture). Each strip's centre sits a little in from its corner, towards the poster's
+ * centre: 1.06, 1.04, 1.13 and 1.31 strip widths (picked at random once, then fixed), so the
+ * strips don't line up exactly. That is about 3–3.7% of the poster in each direction. The rest
+ * sticks out: up to 9% of the poster's width at the sides and 9% at the top and bottom, which
+ * App.module.css leaves room for. Over the picture, under the topics; clicks go through.
+ */
+.tape {
+  position: absolute;
+  width: calc(5.2% * var(--shape));
+  aspect-ratio: var(--shape);
+  background: center / 100% 100% no-repeat;
+  filter: sepia(0.35) saturate(1.3) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+  pointer-events: none;
+}
+
+.tapeTopLeft {
+  --shape: 533 / 110;
+
+  top: 3%;
+  left: 3%;
+  background-image: url('/images/tape-1.webp');
+  transform: translate(-50%, -50%) rotate(-47deg);
+}
+
+/* The longest strip, here where its gentler slant makes it stick out least. */
+.tapeTopRight {
+  --shape: 706 / 110;
+
+  top: 2.94%;
+  left: 97.06%;
+  background-image: url('/images/tape-3.webp');
+  transform: translate(-50%, -50%) rotate(42deg);
+}
+
+.tapeBottomLeft {
+  --shape: 470 / 110;
+
+  top: 96.8%;
+  left: 3.2%;
+  background-image: url('/images/tape-2.webp');
+  transform: translate(-50%, -50%) rotate(54deg);
+}
+
+.tapeBottomRight {
+  --shape: 597 / 110;
+
+  top: 96.29%;
+  left: 96.29%;
+  background-image: url('/images/tape-4.webp');
+  transform: translate(-50%, -50%) rotate(-60deg);
+}

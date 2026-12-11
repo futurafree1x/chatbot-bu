@@ -174,6 +174,12 @@ export const DialogueSchema = z
     areas: z.array(TopicAreaSchema).min(1),
     greeting: VariantListSchema,
     fallback: VariantListSchema,
+    // Jimi's one-off closing message, once every tracked topic has been explored (FR 7.3).
+    closing: VariantListSchema.optional(),
+    // Jimi's second message, right after the greeting: the tour poster and where to find it
+    // (FR 7.2). `wide` is for screens with the poster beside the chat, `narrow` for those that
+    // have it as a page in the menu.
+    tourIntro: z.object({ wide: VariantListSchema, narrow: VariantListSchema }).optional(),
     intents: z.array(IntentSchema).min(1),
     // At least two, so the empty message box has more than one idea to show (FR 1.5).
     suggestions: z.array(SuggestionSchema).min(2),

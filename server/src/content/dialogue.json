@@ -50,6 +50,34 @@
       "weight": 40
     }
   ],
+  "closing": [
+    {
+      "text": "Well, man, looks like we've covered the main stuff: my life, the gigs, the guitars and the records. But the night's still young, so we can keep on talking if you like.",
+      "weight": 50
+    },
+    {
+      "text": "That's the whole setlist played, cat. We've been through all the big topics, but I'm not going anywhere, so ask me whatever else is on your mind.",
+      "weight": 50
+    }
+  ],
+  "tourIntro": {
+    "wide": [
+      {
+        "text": "Oh, and welcome to the Talk Tour, man! I left a poster for you over on the left with the four stops on this tour: my life, the gigs, the guitars and the records. Each one lights up once we've talked about it, and if you're stuck for something to ask, just click one.",
+        "weight": 50
+      },
+      {
+        "text": "Dig this: tonight we're on the Talk Tour. I stuck the poster up on your left so you can see the setlist. Click any topic on it and I'll hand you a question to get us going, or just ask me whatever's on your mind.",
+        "weight": 50
+      }
+    ],
+    "narrow": [
+      {
+        "text": "One more thing, man: we're on the Talk Tour, and I left a poster for you with the setlist on it. Tap my name up at the top and pick 'The Talk Tour'. I think they call that thing a navigation menu nowadays. Tap any topic on the poster and I'll hand you a question to ask.",
+        "weight": 100
+      }
+    ]
+  },
   "intents": [
     {
       "id": "greeting",
