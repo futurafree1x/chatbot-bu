@@ -81,12 +81,36 @@
       ],
       "variants": [
         {
-          "text": "It's gotta be the Strat, man. I'm left handed, so I like to flip em upside down and restring em.",
-          "weight": 40
+          "text": "Oh well, personally I love the Stratocoaster! It offers plenty of freedom, especially with someone who's left-handed like me. Not freedom by default for left-handed people, but I can restring it and flip around to work as such.",
+          "weight": 40,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "I've played plenty of Strats, man. There's the white one I played at Woodstock and the black one I used in my later years. Each has its own character.",
-          "weight": 60
+          "weight": 60,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -241,7 +265,18 @@
       "variants": [
         {
           "text": "I joined the US Army in 1961 and served with the 101st Airborne Division at Fort Campbell.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/airborne-patch.webp",
+            "alt": "The 101st Airborne Division shoulder patch: a white eagle's head on a black shield under an \"Airborne\" tab",
+            "credits": [
+              {
+                "author": "US Army (drawing by Darz Mol)",
+                "source": "https://commons.wikimedia.org/wiki/File:US_101st_Airborne_Division_patch.svg",
+                "licence": "Public domain"
+              }
+            ]
+          }
         },
         {
           "text": "Joined the US Army 1961, then promptly got discharged from it in 1962. Wouldn't say the guys there dug me much. Wasn't all bad though, I met Billy Cox there at Fort Campbell, who became a musical partner of mine for a good while.",
@@ -355,8 +390,20 @@
           "weight": 55
         },
         {
-          "text": "Cafe Wha? in New York was one of the places where I began finding my own sound.",
-          "weight": 45
+          "text": "'Cafe Wha?' in New York was one of the places where I began finding my own sound.",
+          "weight": 45,
+          "image": {
+            "src": "/images/cafe-wha.webp",
+            "alt": "Cafe Wha? on MacDougal Street in Greenwich Village, New York, with its painted signs over the door",
+            "credits": [
+              {
+                "author": "Jim Linwood",
+                "source": "https://www.flickr.com/photos/brighton/729325708",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -498,7 +545,19 @@
         },
         {
           "text": "Kathy and I shared a home in Brook Street in London for a time.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -513,11 +572,35 @@
       "variants": [
         {
           "text": "I lived at 23 Brook Street in London. Handel had lived next door centuries earlier.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "That Brook Street flat was a little corner of London I could call home.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/brook-street.webp",
+            "alt": "23 Brook Street in London, with Jimi Hendrix's blue plaque on the front",
+            "credits": [
+              {
+                "author": "Spudgun67",
+                "source": "https://commons.wikimedia.org/wiki/File:JIMI_HENDRIX_-_23_Brook_Street_Mayfair_London_W1K_4HA.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -533,11 +616,19 @@
       "variants": [
         {
           "text": "Monterey in June 1967 was a big return to America for the Experience. I set my guitar alight at the end of Wild Thing.",
-          "weight": 55
+          "weight": 55,
+          "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID",
+          "gif": {
+            "id": "7g8qU5SESGzyE",
+            "alt": "Jimi Hendrix setting his guitar on fire on stage",
+            "width": 322,
+            "height": 240
+          }
         },
         {
           "text": "At Monterey Pop we played blues, rock and our own tunes. Wild Thing finished the set with quite a spectacle.",
-          "weight": 45
+          "weight": 45,
+          "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID"
         }
       ]
     },
@@ -552,7 +643,19 @@
       "variants": [
         {
           "text": "Woodstock was in Bethel, New York, in August 1969. We played on Monday morning, after much of the crowd had gone.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/woodstock-monument.webp",
+            "alt": "The monument marking the original site of the 1969 Woodstock festival in Bethel, New York, with the festival field behind it",
+            "credits": [
+              {
+                "author": "Marc Holstein",
+                "source": "https://commons.wikimedia.org/wiki/File:1969_Woodstock_Monument.jpg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "I played Woodstock, but that was with an expanded group rather than just the guys from the Experience. 'Gypsy Sun and Rainbows', Mitch was on the drums and Billy took to the bass. And then we also had Larry Lee on rhythm guitar and some percussion from Juma Sultan and Jerry Velez.",
@@ -652,7 +755,7 @@
       ],
       "variants": [
         {
-          "text": "My final concert was on the German island of Fehmarn on September 6, 1970.",
+          "text": "My last concert was on the German island of Fehmarn on September 6, 1970. Not sure when I'll next go and tour, but maybe it'll be sooner than later... uhh, forgive me if this sounds a little rude, but... why are you lookin' at me like that, man?",
           "weight": 100
         }
       ]
@@ -801,7 +904,19 @@
         },
         {
           "text": "Flipping the guitar changed where the controls and vibrato arm sat under my hands.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/vibrato-arm.webp",
+            "alt": "A Stratocaster-style guitar with its vibrato arm circled: the metal bar by the bridge that bends the pitch",
+            "credits": [
+              {
+                "author": "Shunichi Kouroki",
+                "source": "https://commons.wikimedia.org/wiki/File:Line_6_Variax_Standard_-_body_angled_with_tremolo_arm_(2015-10-13_01.53.50_by_Shunichi_kourok).jpg",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -818,7 +933,19 @@
       "variants": [
         {
           "text": "Marshall stacks were a big part of my live sound, especially the powerful hundred-watt heads.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/marshall-stacks.webp",
+            "alt": "A row of Marshall amplifier stacks: amplifier heads on top of tall speaker cabinets",
+            "credits": [
+              {
+                "author": "fvancini",
+                "source": "https://www.flickr.com/photos/50794637@N00/2874742229",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "I used different amplifiers in the studio and onstage. That Marshall stack sound that I had in my live sounds is only one part of the picture.",
@@ -856,11 +983,18 @@
       "variants": [
         {
           "text": "A wah pedal lets me shape the guitar's tone almost like a mouth forming vowels.",
-          "weight": 55
+          "weight": 55,
+          "gif": {
+            "id": "PhNGmHhYe02HZ9S0TC",
+            "alt": "A wah pedal being rocked back and forth",
+            "width": 480,
+            "height": 270
+          }
         },
         {
-          "text": "Listen to the opening of Voodoo Child (Slight Return) for that moving wah sound.",
-          "weight": 45
+          "text": "If you want a good example of what the wah pedal can do, listen to the opening of Voodoo Child (Slight Return) for that moving wah sound.",
+          "weight": 45,
+          "spotifyTrackId": "2AxCeJ6PSsBYiTckM0HLY7"
         }
       ]
     },
@@ -879,7 +1013,8 @@
         },
         {
           "text": "That octave sound is part of the lead guitar texture on Purple Haze.",
-          "weight": 45
+          "weight": 45,
+          "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD"
         }
       ]
     },
@@ -897,7 +1032,8 @@
         },
         {
           "text": "You can hear that kind of movement in my Band of Gypsys period.",
-          "weight": 45
+          "weight": 45,
+          "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
       ]
     },
@@ -996,7 +1132,19 @@
       "variants": [
         {
           "text": "The Strat's vibrato arm lets me bend the pitch of several strings together.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/vibrato-arm.webp",
+            "alt": "A Stratocaster-style guitar with its vibrato arm circled: the metal bar by the bridge that bends the pitch",
+            "credits": [
+              {
+                "author": "Shunichi Kouroki",
+                "source": "https://commons.wikimedia.org/wiki/File:Line_6_Variax_Standard_-_body_angled_with_tremolo_arm_(2015-10-13_01.53.50_by_Shunichi_kourok).jpg",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "When it comes to the electric guitar, I just use the vibrato arm for little shivers. I do sometimes tend to go a little wilder with the pitch changes too though.",
@@ -1015,12 +1163,37 @@
       ],
       "variants": [
         {
-          "text": "People call the E7 sharp nine the Hendrix chord because of tunes like Purple Haze, but that sound existed long before me.",
-          "weight": 55
+          "text": "I've noticed that apparently, people call the E7♯9 the Hendrix chord because of tunes like Purple Haze, but really that sound existed long before me.",
+          "weight": 55,
+          "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
+          "image": {
+            "src": "/images/hendrix-chord.webp",
+            "alt": "Chord diagram of E7♯9, the \"Hendrix chord\", fretted at the seventh fret",
+            "credits": [
+              {
+                "author": "Drew Von Buseck",
+                "source": "https://commons.wikimedia.org/wiki/File:Hendrix_Chord.svg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         },
         {
           "text": "That dominant seventh with a raised ninth has a lovely tension between its major and bluesy minor colours.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/hendrix-chord.webp",
+            "alt": "Chord diagram of E7♯9, the \"Hendrix chord\", fretted at the seventh fret",
+            "credits": [
+              {
+                "author": "Drew Von Buseck",
+                "source": "https://commons.wikimedia.org/wiki/File:Hendrix_Chord.svg",
+                "licence": "CC BY-SA 4.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1036,11 +1209,41 @@
       "variants": [
         {
           "text": "The Strat wasn't my only guitar. I also played Gibson Flying Vs and an SG Custom, among others.",
-          "weight": 55
+           "weight": 55,
+          "image": {
+            "src": "/images/flying-v-and-sg.webp",
+            "alt": "Two Gibson guitars side by side: a cream Flying V, shaped like a V, and a white SG Custom with two pointed horns",
+            "credits": [
+              {
+                "author": "CasinoKat",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              },
+              {
+                "author": "Sellenman",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_sg_custom_standard_2007.JPG",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              }
+            ]
+          }
         },
         {
           "text": "Different guitars bring different colours to the music. I've used a Flying V for blues playing too.",
-          "weight": 45
+          "weight": 45,
+          "image": {
+            "src": "/images/flying-v.webp",
+            "alt": "A cream Gibson Flying V, a guitar shaped like a V, between two others",
+            "credits": [
+              {
+                "author": "CasinoKat",
+                "source": "https://commons.wikimedia.org/wiki/File:Gibson_FlyingV.jpg",
+                "licence": "CC BY-SA 3.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+              }
+            ]
+          }
         }
       ]
     },
@@ -1055,7 +1258,19 @@
       "variants": [
         {
           "text": "The Woodstock guitar was an Olympic White 1968 Fender Stratocaster with a maple neck.",
-          "weight": 55
+          "weight": 55,
+          "image": {
+            "src": "/images/hendrix-strat.webp",
+            "alt": "Jimi Hendrix's white Fender Stratocaster, the one he played at Woodstock, on display in a museum",
+            "credits": [
+              {
+                "author": "Eden, Janine and Jim",
+                "source": "https://www.flickr.com/photos/edenpictures/47847772491",
+                "licence": "CC BY 2.0",
+                "licenceUrl": "https://creativecommons.org/licenses/by/2.0"
+              }
+            ]
+          }
         },
         {
           "text": "The White Strat's name is Izabella. She's the sweet little darling I blasted out with in my Woodstock performance.",
