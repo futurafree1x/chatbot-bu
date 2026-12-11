@@ -2,7 +2,7 @@
  * @file `useConversation`: the conversation's state. It loads Jimi's greeting and sends the
  * user's messages, and lets the user retry when the server fails (FR 6.1).
  */
-import { MAX_DISCUSSED_INTENTS, MESSAGE_MAX_LENGTH } from '@hendrix/shared';
+import { MAX_DISCUSSED_INTENTS, MESSAGE_MAX_LENGTH, type TopicArea } from '@hendrix/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChatApi } from '../api';
 import type { Author, ChatMessage } from '../types/chat';
@@ -87,6 +87,8 @@ export interface Conversation {
   send: (text: string) => void;
   /** Loads the greeting again after it failed (FR 6.1). Does nothing at any other time. */
   retryGreeting: () => void;
+  /** The topic areas, from the greeting (FR 7.2); empty until it has loaded. */
+  areas: TopicArea[];
 }
 
 /** Options for {@link useConversation}. */
@@ -102,7 +104,16 @@ export interface ConversationOptions {
    * away, so `App` can put the text back in the message box for a retry (FR 6.1).
    */
   onReplyFailed?: (text: string) => void;
+  /**
+   * Which version of Jimi's tour poster message suits the screen when it is due (FR 7.2):
+   * `wide` with the poster beside the chat, `narrow` with it in the menu. Defaults to `wide`.
+   * Must be a stable function, like `typingDelay`.
+   */
+  tourIntroLayout?: () => 'wide' | 'narrow';
 }
+
+/** The default {@link ConversationOptions.tourIntroLayout}. */
+const wideLayout = () => 'wide' as const;
 
 /**
  * Holds the conversation: Jimi's opening greeting (FR 4.1), then each message the user sends
@@ -110,6 +121,9 @@ export interface ConversationOptions {
  *
  * - The greeting comes from the backend (`GET /api/start`), so the team can change it in the
  *   dialogue data without touching the client.
+ * - If the server sends one, Jimi's message about the tour poster follows the greeting, after
+ *   another typing pause, in the version for the screen it is shown on (FR 7.2). Sending
+ *   waits until it has arrived (FR 6.2).
  * - The user's message appears straight away, stamped with the time it was sent (FR 4.9).
  *   Then "Jimi is typing…" shows until both the reply has arrived and a random 1–3 s typing
  *   time has passed (FR 4.3), so a fast server still looks like someone typing. The greeting
@@ -121,6 +135,11 @@ export interface ConversationOptions {
  *   replies come without it (FR 8.4, FR 8.5, FR 8.10). Song players can repeat.
  * - Each request carries the intents discussed so far (FR 5.6), which the server uses for
  *   follow-up questions and to know when every topic is covered (FR 7.3).
+ * - Each of Jimi's replies keeps its topic area (`areaId`), so the tour poster can show which
+ *   topics have been explored (FR 7.2). The areas themselves come with the greeting.
+ * - When the server says a reply completes every topic, Jimi's one-off closing message follows
+ *   it as a message of its own: "Jimi is typing" shows again for a typing pause after the
+ *   reply, then the closing appears (FR 7.3). Sending stays blocked until it has (FR 6.2).
  * - If a request fails or takes longer than 5 seconds (the API client's time limit), the
  *   typing indicator goes and the chat shows an error notice with a Retry button (FR 6.1).
  *   A failed greeting is loaded again by `retryGreeting`. A failed message is taken out of
@@ -132,15 +151,21 @@ export interface ConversationOptions {
  * @param options Timing options; see {@link ConversationOptions}.
  * @param options.typingDelay Returns the typing time before a reply, in ms.
  * @param options.onReplyFailed Gets back the text of a message that got no reply.
+ * @param options.tourIntroLayout Which version of the tour poster message to show.
  */
 export function useConversation(
   api: ChatApi,
-  { typingDelay = randomTypingDelay, onReplyFailed }: ConversationOptions = {},
+  {
+    typingDelay = randomTypingDelay,
+    onReplyFailed,
+    tourIntroLayout = wideLayout,
+  }: ConversationOptions = {},
 ): Conversation {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<ConversationStatus>('loading');
   const [isTyping, setIsTyping] = useState(true);
   const [replyFailed, setReplyFailed] = useState(false);
+  const [areas, setAreas] = useState<TopicArea[]>([]);
   // Goes up by one for each Retry after a failed greeting, which runs the loading effect again.
   const [greetingAttempt, setGreetingAttempt] = useState(0);
   // Message ids only need to be unique within this page visit, so a counter is enough.
@@ -184,8 +209,20 @@ export function useConversation(
       (start) => {
         if (cancelled) return;
         setMessages([newMessage('jimi', start.greeting)]);
+        setAreas(start.areas);
         setStatus('ready');
-        setIsTyping(false);
+        const { tourIntro } = start;
+        if (!tourIntro) {
+          setIsTyping(false);
+          return;
+        }
+        // "Jimi is typing" stays up for his second message, about the tour poster (FR 7.2).
+        void wait(typingDelay()).then(() => {
+          if (cancelled) return;
+          const intro = newMessage('jimi', tourIntro[tourIntroLayout()]);
+          setMessages((previous) => [...previous, intro]);
+          setIsTyping(false);
+        });
       },
       () => {
         if (cancelled) return;
@@ -198,7 +235,7 @@ export function useConversation(
       cancelled = true;
     };
     // greetingAttempt isn't read inside, but a new value means "load it again" (Retry).
-  }, [api, typingDelay, newMessage, greetingAttempt]);
+  }, [api, typingDelay, tourIntroLayout, newMessage, greetingAttempt]);
 
   const retryGreeting = useCallback(() => {
     if (status !== 'error') return;
@@ -230,9 +267,9 @@ export function useConversation(
                 response.intentId,
               );
             }
-            // Step 11 adds the topic progress (response.areaId) and the closing message.
             const reply = newMessage('jimi', response.reply);
             if (response.intentId !== null) reply.intentId = response.intentId;
+            if (response.areaId !== null) reply.areaId = response.areaId;
             if (response.spotifyEmbed) reply.spotifyEmbed = response.spotifyEmbed;
             // A picture, GIF or emoji already shown earlier in the conversation is left out;
             // the rest of the reply still appears.
@@ -248,6 +285,15 @@ export function useConversation(
             }
             if (response.gif && firstTime(`gif:${response.gif.id}`)) reply.gif = response.gif;
             setMessages((previous) => [...previous, reply]);
+
+            // The closing message: "Jimi is typing" stays up under the reply for another
+            // typing pause, then it arrives as a message of its own (FR 7.3).
+            const { closing } = response;
+            if (!closing) return undefined;
+            return wait(typingDelay()).then(() => {
+              if (mounted.current)
+                setMessages((previous) => [...previous, newMessage('jimi', closing)]);
+            });
           },
           () => {
             if (!mounted.current) return;
@@ -265,5 +311,5 @@ export function useConversation(
     [api, typingDelay, status, newMessage, onReplyFailed],
   );
 
-  return { messages, status, isTyping, replyFailed, send, retryGreeting };
+  return { messages, status, isTyping, replyFailed, send, retryGreeting, areas };
 }

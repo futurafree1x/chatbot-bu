@@ -173,3 +173,10 @@
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* Pages only listed on narrow screens: wider ones show the tour poster beside the chat. */
+@media (min-width: 64rem) {
+  .narrowOnly {
+    display: none;
+  }
+}

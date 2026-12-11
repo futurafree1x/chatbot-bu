@@ -17,6 +17,19 @@
   font-display: swap;
 }
 
+/*
+ * Poster font: Bokor by Danh Hong (The Bokor Project Authors), SIL Open Font License 1.1
+ * (licence text in public/fonts/Bokor-OFL.txt), used only for the topics on the tour poster
+ * (FR 7.2). Its Latin letters only, self-hosted like Shrikhand.
+ */
+@font-face {
+  font-family: 'Bokor';
+  src: url('/fonts/bokor-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {

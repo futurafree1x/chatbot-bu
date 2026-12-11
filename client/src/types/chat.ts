@@ -24,6 +24,11 @@ export interface ChatMessage {
    * Used to stop suggesting questions that have already been answered (FR 1.5).
    */
   intentId?: string;
+  /**
+   * For Jimi's replies: the topic area of the intent the server answered with, or absent for a
+   * fallback reply. Used to show which topics have been explored (FR 7.2).
+   */
+  areaId?: string;
   /** Optional player attached to Jimi's reply. */
   spotifyEmbed?: SpotifyEmbed;
   /** For Jimi's replies: an emoji shown on its own under the text (FR 8.5). */

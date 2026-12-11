@@ -84,6 +84,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(await axeProblems(page)).toEqual([]);
     });
 
+    test('the tour poster has no problems axe can find (NFR-1, FR 7.2)', async ({
+      page,
+      isMobile,
+    }) => {
+      await fakeServer(page, {
+        reply: (message) => ({ reply: message, intentId: 'birth', areaId: 'life-story' }),
+      });
+      await openChat(page);
+      await sendMessage(page, 'Where were you born?');
+      if (isMobile) await page.goto('/#/tour');
+      await expect(page.getByRole('button', { name: 'Life story, explored' })).toBeVisible();
+      expect(await axeProblems(page)).toEqual([]);
+    });
+
     test("Jimi's error notice has no problems axe can find (NFR-1, FR 6.1)", async ({ page }) => {
       await fakeServer(page, { failMessages: 1 });
       await openChat(page);

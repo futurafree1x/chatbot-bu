@@ -386,4 +386,66 @@ describe('useConversation: sending', () => {
     expect(replies[2]).not.toHaveProperty('gif');
     expect(replies[2]).not.toHaveProperty('emoji');
   });
+
+  it("keeps each reply's topic area and the areas from the greeting (FR 7.2)", async () => {
+    const sendMessage = vi.fn(() =>
+      Promise.resolve({ reply: 'Seattle, man.', intentId: 'birth', areaId: 'life-story' }),
+    );
+    const { result } = await ready(sendMessage);
+    expect(result.current.areas).toEqual(START.areas);
+
+    act(() => result.current.send('Where were you born?'));
+    await waitFor(() => expect(result.current.isTyping).toBe(false));
+    expect(result.current.messages.at(-1)).toMatchObject({ areaId: 'life-story' });
+  });
+
+  it('follows the reply with the closing message, after another typing pause (FR 7.3)', async () => {
+    const sendMessage = vi.fn(() =>
+      Promise.resolve({
+        reply: 'Last topic.',
+        intentId: 'woodstock',
+        areaId: 'famous-gigs',
+        closing: 'Thanks for coming to the show.',
+      }),
+    );
+    let delay = 0;
+    const { result } = await ready(sendMessage, () => delay);
+
+    vi.useFakeTimers();
+    delay = 1000;
+    act(() => result.current.send('Tell me about Woodstock'));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    // The reply is there, and Jimi is typing again.
+    expect(result.current.messages.at(-1)?.text).toBe('Last topic.');
+    expect(result.current.isTyping).toBe(true);
+
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current.messages.at(-1)).toMatchObject({
+      author: 'jimi',
+      text: 'Thanks for coming to the show.',
+    });
+    expect(result.current.isTyping).toBe(false);
+  });
+
+  it('follows the greeting with the tour poster message for the layout, typing first (FR 7.2)', async () => {
+    const tourIntro = { wide: 'The poster is on your left.', narrow: 'Try the menu.' };
+    const api = fakeApi(() => Promise.resolve({ ...START, tourIntro }));
+    // Both defined once, as the hook asks, or each render would load the greeting again.
+    const narrow = () => 'narrow' as const;
+    const typingDelay = () => 1000;
+    vi.useFakeTimers();
+    const { result } = renderHook(() =>
+      useConversation(api, { typingDelay, tourIntroLayout: narrow }),
+    );
+
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    // The greeting is there, and Jimi is typing again, so nothing can be sent yet.
+    expect(result.current.messages.map((m) => m.text)).toEqual([START.greeting]);
+    expect(result.current.isTyping).toBe(true);
+
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current.messages.map((m) => m.text)).toEqual([START.greeting, 'Try the menu.']);
+    expect(result.current.messages[1]?.author).toBe('jimi');
+    expect(result.current.isTyping).toBe(false);
+  });
 });
