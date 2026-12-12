@@ -1,6 +1,6 @@
 # The Jimi Hendrix Interactive Experience
 <p align="center">
-  <img src="docs/img/banner.png" alt="Example of a conversation" width="800">
+  <img src="docs/img/banner.png", width="800">
 </p>
 
 [![CI](https://github.com/futurafree1x/chatbot-bu/actions/workflows/ci.yml/badge.svg)](https://github.com/futurafree1x/chatbot-bu/actions/workflows/ci.yml)
