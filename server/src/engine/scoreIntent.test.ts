@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Intent } from '@hendrix/shared';
-import { scoreIntent } from './scoreIntent';
+import { scoreIntent, TYPO_WEIGHT } from './scoreIntent';
 import { toWords } from './toWords';
 
 /** Builds a minimal intent with the given keywords; the other fields don't affect scoring. */
@@ -46,5 +46,29 @@ describe('scoreIntent', () => {
 
     expect(scoreIntent(message, intentWith(['guitar']), wordUse)).toBe(0.25);
     expect(scoreIntent(message, intentWith(['monterey']), wordUse)).toBe(1);
+  });
+
+  it('counts a keyword typed with a typo at half the score (FR 2.4)', () => {
+    expect(scoreIntent(toWords('what was woodstok like'), intentWith(['woodstock']))).toBe(
+      TYPO_WEIGHT,
+    );
+    expect(
+      scoreIntent(toWords('did you play with litle richard'), intentWith(['little richard'])),
+    ).toBe(2 * TYPO_WEIGHT);
+  });
+
+  it('counts the exact match when a keyword appears both exactly and with a typo', () => {
+    expect(scoreIntent(toWords('woodstok or woodstock'), intentWith(['woodstock']))).toBe(1);
+  });
+
+  it('ignores typos when told to, as for safety intents', () => {
+    expect(
+      scoreIntent(toWords('i play drums'), intentWith(['drugs']), new Map(), { typos: false }),
+    ).toBe(0);
+    expect(
+      scoreIntent(toWords('what was woodstok like'), intentWith(['woodstock']), new Map(), {
+        typos: false,
+      }),
+    ).toBe(0);
   });
 });
