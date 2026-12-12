@@ -2,7 +2,7 @@
 
 ## Functional requirements
 
-There are 51 functional requirements in eight groups: 21 Must, 14 Should and 16 Could. Endpoint paths are working names.
+There are 52 functional requirements in eight groups: 21 Must, 14 Should and 17 Could. Endpoint paths are working names.
 
 | ID | Requirement | Rationale | Priority | Verification | Source |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -54,6 +54,7 @@ There are 51 functional requirements in eight groups: 21 Must, 14 Should and 16 
 | 7.2 | The system shall show which of the four topic areas the user has explored, on a tour poster beside the chat on wide screens (a page in the menu on narrow ones); selecting a topic shall put one of its suggested questions into the text box. Right after the greeting, Jimi shall tell the user where to find the poster. | Shows progress; encourages exploration. | Could | E2E | Brief; Rubric: Interaction Design |
 | 7.3 | The system shall show a one-off closing message once all four topic areas are explored, as a message of its own after the reply that completes them. | Gives the conversation an ending. | Could | Integration, E2E | Team decision |
 | 7.4 | The backend shall acknowledge a repeated question before answering it. | Jimi seems aware of the conversation. | Could | Unit | Team decision |
+| 7.5 | When the user asks for more about the last topic (7.1), the backend shall reply with one of that topic's replies the user has not been shown yet, keeping their weighted probabilities (2.2), and with an in-character line saying he has nothing more on it once every reply has been shown; the frontend shall send which replies it has already shown, held in memory only. | Asking for more should bring something new, not a repeat of what Jimi has just said. | Could | Unit, Integration, E2E | Team decision; NFR-23 |
 | **8\. Music and media** |  |  |  |  |  |
 | 8.1 | The system shall show an album panel on the left of the chat screen holding album cards; each card shows the album's cover, title and artist from Spotify, the Spotify logo, and a "Play on Spotify" link to the album on Spotify. | Users can see and hear the music Jimi talks about without leaving the conversation. | Could | Manual, E2E | Team decision; Spotify Developer Policy II.4.2; Figma design (to follow) |
 | 8.2 | The system shall show an album's card in the album panel when Jimi sends a reply that the dialogue data links to that album. | The album on screen follows the conversation, e.g. a reply about "Voodoo Child (Slight Return)" brings up *Electric Ladyland*. | Could | E2E | Team decision |
