@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import {
   ApiErrorSchema,
   SendMessageResponseSchema,
+  SourcesResponseSchema,
   StartResponseSchema,
   SuggestionsResponseSchema,
   type SpotifyEmbed,
@@ -86,6 +87,15 @@ describe('GET /api/start (FR 4.1)', () => {
     const body = StartResponseSchema.parse(await (await fetch(`${base}/api/start`)).json());
     expect(dialogue.tourIntro?.wide.map((v) => v.text)).toContain(body.tourIntro?.wide);
     expect(dialogue.tourIntro?.narrow.map((v) => v.text)).toContain(body.tourIntro?.narrow);
+  });
+});
+
+describe('GET /api/sources (FR 4.8, NFR-21)', () => {
+  it('sends every source in the dialogue data, in the order it lists them', async () => {
+    const response = await fetch(`${base}/api/sources`);
+    expect(response.status).toBe(200);
+    const { sources } = SourcesResponseSchema.parse(await response.json());
+    expect(sources).toEqual(dialogue.sources);
   });
 });
 

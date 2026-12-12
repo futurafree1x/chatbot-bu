@@ -100,11 +100,14 @@ Return the whole pool, each suggestion tagged with its area and with the intent 
 
 ```json
 {
-  "sources": [{ "id": "cross-2005", "apa": "Cross, C. R. (2005). Room full of mirrors: A biography of Jimi Hendrix. Hyperion." }]
+  "sources": [{ "id": "cross-2005", "apa": "Cross, C. R. (2005). *Room full of mirrors: A biography of Jimi Hendrix*. Hyperion." }]
 }
 ```
 
-`id` is the `sourceId` used on reply variants (NFR-21).
+- `id` is the `sourceId` used on reply variants (NFR-21).
+- `apa` is the full APA 7 reference as plain text. A part between asterisks (`*Title*`) is shown in italics, as APA sets titles, and a web address is shown as a link.
+- **Where the sources live:** in `dialogue.json` under `sources`. The server sends them in the order listed there, which must be alphabetical by author, as APA reference lists are; a test checks the authors' order. Two works by the same author go in title order, a shorter title before a longer one that starts the same way.
+- **Startup checks (FR 5.1):** the server refuses to start if a source is listed twice, or if a reply's `sourceId` names a source that isn't listed.
 
 ## Errors
 

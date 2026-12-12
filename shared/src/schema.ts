@@ -165,6 +165,16 @@ export const SuggestionSchema = z.object({
 });
 
 /**
+ * One source of the facts in Jimi's replies (NFR-21), shown on the Sources page (FR 4.8).
+ * `apa` is the full APA 7 reference as plain text; a part between asterisks (`*Title*`) is
+ * shown in italics, as APA sets titles, and a web address is shown as a link.
+ */
+export const SourceSchema = z.object({
+  id: Id,
+  apa: z.string().trim().min(1),
+});
+
+/**
  * CLAUDE GENERATED - " The whole conversation file: topic areas, Jimi's greeting and
  * fallback, and every intent. Also checks that every intent belongs to an area listed in
  * `areas`. "
@@ -185,6 +195,8 @@ export const DialogueSchema = z
     suggestions: z.array(SuggestionSchema).min(2),
     // Phrases that mean "tell me more about the last thing" (FR 7.1), e.g. "go on".
     followUpPhrases: z.array(KeywordSchema).default([]),
+    // The sources of the facts in the replies, referred to by each reply's `sourceId` (NFR-21).
+    sources: z.array(SourceSchema).default([]),
   })
   .superRefine((dialogue, ctx) => {
     const areaIds = dialogue.areas.map((area) => area.id);
@@ -217,6 +229,34 @@ export const DialogueSchema = z
             code: 'custom',
             message: 'Use spotifyTrackId or spotifyAlbumId, not both.',
             path: ['intents', index, ...path],
+          });
+        }
+      }
+    });
+
+    // Every source is listed once, and every reply's sourceId names a listed source (NFR-21).
+    const sourceIds = new Set<string>();
+    dialogue.sources.forEach((source, index) => {
+      if (sourceIds.has(source.id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Source "${source.id}" is listed twice.`,
+          path: ['sources', index, 'id'],
+        });
+      }
+      sourceIds.add(source.id);
+    });
+    dialogue.intents.forEach((intent, index) => {
+      const replies = [
+        ...intent.variants.map((variant, v) => ({ variant, path: ['variants', v] })),
+        ...(intent.followUps ?? []).map((variant, v) => ({ variant, path: ['followUps', v] })),
+      ];
+      for (const { variant, path } of replies) {
+        if (variant.sourceId !== undefined && !sourceIds.has(variant.sourceId)) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `Unknown source "${variant.sourceId}". Add it to "sources" first.`,
+            path: ['intents', index, ...path, 'sourceId'],
           });
         }
       }

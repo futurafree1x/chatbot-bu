@@ -100,11 +100,11 @@ const SOURCES: SourcesResponse = {
   sources: [
     {
       id: 'mock-source-1',
-      apa: 'Placeholder, A. (1970). Mock source one (Development data only).',
+      apa: 'Placeholder, A. (1970). *Mock source one* (Development data only). https://example.com/one',
     },
     {
       id: 'mock-source-2',
-      apa: 'Placeholder, B. (1969). Mock source two (Development data only).',
+      apa: 'Placeholder, B. (1969). *Mock source two* (Development data only). https://example.com/two',
     },
   ],
 };

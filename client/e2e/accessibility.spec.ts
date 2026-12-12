@@ -117,6 +117,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
       await page.getByRole('link', { name: 'Sources' }).click();
       await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
+      // The references, so axe checks the page as it looks once loaded (FR 4.8).
+      await expect(page.getByRole('list', { name: 'References' })).toBeVisible();
       expect(await axeProblems(page)).toEqual([]);
     });
   });
