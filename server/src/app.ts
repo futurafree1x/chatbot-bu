@@ -12,6 +12,7 @@ import {
   type Dialogue,
   type Intent,
   type SendMessageResponse,
+  type SourcesResponse,
   type SpotifyEmbed,
   type StartResponse,
   type Variant,
@@ -105,6 +106,14 @@ export function createApp({
   const suggestions = suggestionsResponse(dialogue, matchIntent);
   app.get(API_PATHS.suggestions, (_req, res) => {
     res.json(suggestions);
+  });
+
+  // The sources of Jimi's facts, for the Sources page (FR 4.8, NFR-21), in the order the
+  // dialogue data lists them: alphabetical, as APA reference lists are (dialogue.test.ts checks
+  // the authors' order; within one author, the team orders the titles as APA asks).
+  const sources: SourcesResponse = { sources: dialogue.sources };
+  app.get(API_PATHS.sources, (_req, res) => {
+    res.json(sources);
   });
 
   // Limits how fast one client can send messages, to stop spam and overload (NFR-14).

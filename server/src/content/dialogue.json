@@ -36,7 +36,7 @@
       "weight": 25
     },
     {
-      "text": "Hey there. Feel free to talk to me about my Seattle days, London, making music... whatever piques your interest, really. Within reason, of course [*Laughs*].",
+      "text": "Hey there. Feel free to talk to me about my Seattle days, London, making music... whatever piques your interest, really. Within reason, of course.",
       "weight": 25
     }
   ],
@@ -2851,6 +2851,40 @@
     {
       "text": "Tell me a joke",
       "area": "general"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s6",
+      "apa": "Blank on Blank. (2014, August 26). *Jimi Hendrix on the Experience* [Video]. YouTube. https://www.youtube.com/watch?v=nK2lfs_uiwk"
+    },
+    {
+      "id": "s2",
+      "apa": "Experience Hendrix, L.L.C. (n.d.-a). *Jimi*. The Official Jimi Hendrix Site. https://www.jimihendrix.com/jimi/"
+    },
+    {
+      "id": "s3",
+      "apa": "Experience Hendrix, L.L.C. (n.d.-b). *Jimi Hendrix encyclopedia*. The Official Jimi Hendrix Site. https://www.jimihendrix.com/encyclopedia/"
+    },
+    {
+      "id": "s1",
+      "apa": "Jimi Hendrix. (n.d.). In *Wikipedia*. Retrieved December 12, 2026, from https://en.wikipedia.org/wiki/Jimi_Hendrix"
+    },
+    {
+      "id": "s5",
+      "apa": "Jimi Hendrix discography. (n.d.). In *Wikipedia*. Retrieved December 12, 2026, from https://en.wikipedia.org/wiki/Jimi_Hendrix_discography"
+    },
+    {
+      "id": "s8",
+      "apa": "Owens, J. (n.d.). *Purple reign: The “Hendrix chord.”* Fender. https://www.fender.com/articles/chords/purple-reign-the-hendrix-chord"
+    },
+    {
+      "id": "s4",
+      "apa": "Rock & Roll Hall of Fame. (n.d.). *Jimi Hendrix Experience*. https://rockhall.com/inductees/jimi-hendrix-experience/"
+    },
+    {
+      "id": "s7",
+      "apa": "The Dick Cavett Show. (2019, April 22). *Jimi Hendrix talks nervous breakdowns and performing at Woodstock* [Video]. YouTube. https://www.youtube.com/watch?v=VGf9PTYyJ4A"
     }
   ]
 }

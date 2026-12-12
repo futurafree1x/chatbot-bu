@@ -533,6 +533,28 @@ test('changing pages keeps the conversation, and Back returns to the chat (FR 4.
   expect(await page.evaluate(() => 'notReloaded' in window)).toBe(true);
 });
 
+test('the Sources page lists the references in APA, with italic titles and links (FR 4.8, NFR-21)', async ({
+  page,
+}) => {
+  await fakeServer(page);
+  await openChat(page);
+  await page.getByRole('button', { name: 'Talk to Jimi Hendrix' }).click();
+  await page.getByRole('link', { name: 'Sources' }).click();
+
+  const references = page.getByRole('list', { name: 'References' }).getByRole('listitem');
+  await expect(references).toHaveCount(2);
+  await expect(references.first()).toContainText(
+    'Blank on Blank. (2014, August 26). Jimi Hendrix on the Experience [Video]. YouTube.',
+  );
+  await expect(references.first().locator('i')).toHaveText('Jimi Hendrix on the Experience');
+  await expect(references.nth(1).getByRole('link')).toHaveAttribute('target', '_blank');
+  // A long web address wraps rather than making the page scroll sideways (NFR-4).
+  const overflows = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflows).toBe(false);
+});
+
 test('after the greeting, Jimi says where the tour poster is, in words for the screen (FR 7.2)', async ({
   page,
   isMobile,

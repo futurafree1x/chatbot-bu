@@ -12,6 +12,7 @@ import { MessageList } from './components/MessageList/MessageList';
 import { GiphyConsentContext } from './components/GiphyGif/giphyConsent';
 import { SpotifyConsentContext } from './components/SpotifyPlayer/spotifyConsent';
 import { useConversation } from './hooks/useConversation';
+import { SourcesPage } from './components/SourcesPage/SourcesPage';
 import { TourPoster } from './components/TourPoster/TourPoster';
 import { goToPage, useCurrentPage } from './hooks/useCurrentPage';
 import { useMediaQuery } from './hooks/useMediaQuery';
@@ -267,9 +268,9 @@ export function App({ api = defaultApi, typingDelay }: AppProps) {
             // A box of its own, made with the page, sizes the poster (App.module.css).
             <div className={styles.posterPageBox}>{poster(styles.posterPage)}</div>
           ) : (
-            // Placeholder until step 12 builds the Sources page (FR 4.8).
+            // The sources of Jimi's facts (FR 4.8, NFR-21). The panel scrolls like the chat.
             <section className={styles.conversation} aria-label="Sources" tabIndex={0}>
-              <p>The list of sources will appear here.</p>
+              <SourcesPage api={api} />
             </section>
           )}
         </main>
