@@ -1,0 +1,1262 @@
+[
+  {
+    "id": 1,
+    "category": "life",
+    "message": "Where did your parents meet",
+    "expected": ["parents"]
+  },
+  {
+    "id": 2,
+    "category": "life",
+    "message": "Did you ever break a bone as a kid",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 3,
+    "category": "life",
+    "message": "what kind of music did you hate growing up",
+    "expected": ["influences", "childhood"]
+  },
+  {
+    "id": 4,
+    "category": "life",
+    "message": "Were you ever bullied in school",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 5,
+    "category": "life",
+    "message": "How did you afford your first electric guitar",
+    "expected": ["first-electric"]
+  },
+  {
+    "id": 6,
+    "category": "life",
+    "message": "did u have a middle name",
+    "expected": ["birth-name"]
+  },
+  {
+    "id": 7,
+    "category": "life",
+    "message": "What was your favorite subject at school",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 8,
+    "category": "life",
+    "message": "Did you ever live with your grandparents",
+    "expected": ["childhood", "parents"]
+  },
+  {
+    "id": 9,
+    "category": "life",
+    "message": "why did your parents name you johnny",
+    "expected": ["birth-name"]
+  },
+  {
+    "id": 10,
+    "category": "life",
+    "message": "Were you a trouble maker when you were young",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 11,
+    "category": "life",
+    "message": "How long did you stay in the military",
+    "expected": ["army"]
+  },
+  {
+    "id": 12,
+    "category": "life",
+    "message": "did u learn to drive a car",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 13,
+    "category": "life",
+    "message": "What did you eat when you were broke",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 14,
+    "category": "life",
+    "message": "Did you ever go back to visit your old school",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 15,
+    "category": "life",
+    "message": "who was your childhood hero",
+    "expected": ["influences", "childhood"]
+  },
+  {
+    "id": 16,
+    "category": "life",
+    "message": "Were you scared of flying",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 17,
+    "category": "life",
+    "message": "How did you get to England from America",
+    "expected": ["chas-chandler", "london"]
+  },
+  {
+    "id": 18,
+    "category": "life",
+    "message": "did u miss america when u lived in london",
+    "expected": ["london"]
+  },
+  {
+    "id": 19,
+    "category": "life",
+    "message": "What was your apartment in London like",
+    "expected": ["brook-street"]
+  },
+  {
+    "id": 20,
+    "category": "life",
+    "message": "Did you ever get homesick on tour",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 21,
+    "category": "life",
+    "message": "how did u meet your bandmates",
+    "expected": ["experience"]
+  },
+  {
+    "id": 22,
+    "category": "life",
+    "message": "Were you into sports when you were a teenager",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 23,
+    "category": "life",
+    "message": "What did your dad think of your music",
+    "expected": ["parents"]
+  },
+  {
+    "id": 24,
+    "category": "life",
+    "message": "did u ever have a roommate",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 25,
+    "category": "life",
+    "message": "How did you spend your birthdays",
+    "expected": ["birth"]
+  },
+  {
+    "id": 26,
+    "category": "life",
+    "message": "What was the worst job you ever had",
+    "expected": ["army"]
+  },
+  {
+    "id": 27,
+    "category": "life",
+    "message": "did u know how to swim",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 28,
+    "category": "life",
+    "message": "Where did you go on holiday",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 29,
+    "category": "life",
+    "message": "Was it hard making friends in a new country",
+    "expected": ["london"]
+  },
+  {
+    "id": 30,
+    "category": "life",
+    "message": "What is your earliest memory",
+    "expected": ["childhood"]
+  },
+  {
+    "id": 31,
+    "category": "gigs_concerts",
+    "message": "Did you ever cancel a concert last minute",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 32,
+    "category": "gigs_concerts",
+    "message": "What was the smallest crowd you ever played to",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 33,
+    "category": "gigs_concerts",
+    "message": "how did u protect your ears at loud shows",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 34,
+    "category": "gigs_concerts",
+    "message": "Did you ever fall over on stage",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 35,
+    "category": "gigs_concerts",
+    "message": "What did you eat before performing",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 36,
+    "category": "gigs_concerts",
+    "message": "were u ever late to your own concert",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 37,
+    "category": "gigs_concerts",
+    "message": "Did you ever play in Paris or Berlin",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 38,
+    "category": "gigs_concerts",
+    "message": "How did you feel when people screamed at your shows",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 39,
+    "category": "gigs_concerts",
+    "message": "did u ever throw your guitar into the crowd",
+    "expected": ["monterey", "teeth"]
+  },
+  {
+    "id": 40,
+    "category": "gigs_concerts",
+    "message": "What was the weather like at Isle of Wight",
+    "expected": ["isle-of-wight"]
+  },
+  {
+    "id": 41,
+    "category": "gigs_concerts",
+    "message": "Did you ever play a concert in the snow",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 42,
+    "category": "gigs_concerts",
+    "message": "how many amps did u bring to woodstock",
+    "expected": ["woodstock", "amps"]
+  },
+  {
+    "id": 43,
+    "category": "gigs_concerts",
+    "message": "Did you meet any cool bands backstage",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 44,
+    "category": "gigs_concerts",
+    "message": "What was your favorite song to close a gig with",
+    "expected": ["favourite-song"]
+  },
+  {
+    "id": 45,
+    "category": "gigs_concerts",
+    "message": "did u ever get shocked by a microphone",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 46,
+    "category": "gigs_concerts",
+    "message": "How did you decide which songs to play live",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 47,
+    "category": "gigs_concerts",
+    "message": "Were there ever fights in the crowd at your shows",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 48,
+    "category": "gigs_concerts",
+    "message": "did u have a stage manager",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 49,
+    "category": "gigs_concerts",
+    "message": "What did you do if a string snapped mid solo",
+    "expected": ["strings"]
+  },
+  {
+    "id": 50,
+    "category": "gigs_concerts",
+    "message": "Did you ever play a wedding or party",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 51,
+    "category": "gigs_concerts",
+    "message": "how long did soundcheck take before a gig",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 52,
+    "category": "gigs_concerts",
+    "message": "Did you ever play a gig while sick",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 53,
+    "category": "gigs_concerts",
+    "message": "What was the best festival you ever played",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 54,
+    "category": "gigs_concerts",
+    "message": "did u ever play in canada",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 55,
+    "category": "gigs_concerts",
+    "message": "How did you keep your energy up on stage",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 56,
+    "category": "gigs_concerts",
+    "message": "Did you ever smash an amp instead of a guitar",
+    "expected": ["monterey", "amps"]
+  },
+  {
+    "id": 57,
+    "category": "gigs_concerts",
+    "message": "what time of day did u like performing most",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 58,
+    "category": "gigs_concerts",
+    "message": "Did you ever forget what city you were in",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 59,
+    "category": "gigs_concerts",
+    "message": "How did you end your concerts",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 60,
+    "category": "gigs_concerts",
+    "message": "did u ever let someone else play your guitar on stage",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 61,
+    "category": "guitars_playing",
+    "message": "What brand of guitar strings did you buy",
+    "expected": ["strings"]
+  },
+  {
+    "id": 62,
+    "category": "guitars_playing",
+    "message": "Did you ever use a whammy bar",
+    "expected": ["vibrato"]
+  },
+  {
+    "id": 63,
+    "category": "guitars_playing",
+    "message": "how do u do that dive bomb sound",
+    "expected": ["vibrato"]
+  },
+  {
+    "id": 64,
+    "category": "guitars_playing",
+    "message": "Why did you wrap your thumb over the top of the neck",
+    "expected": ["thumb"]
+  },
+  {
+    "id": 65,
+    "category": "guitars_playing",
+    "message": "Did you ever play a Gibson Flying V",
+    "expected": ["other-guitars"]
+  },
+  {
+    "id": 66,
+    "category": "guitars_playing",
+    "message": "how do u keep your fingers from cramping",
+    "expected": ["practice"]
+  },
+  {
+    "id": 67,
+    "category": "guitars_playing",
+    "message": "What was your favorite guitar riff to play",
+    "expected": ["favourite-song"]
+  },
+  {
+    "id": 68,
+    "category": "guitars_playing",
+    "message": "Did you ever drop your guitar by accident",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 69,
+    "category": "guitars_playing",
+    "message": "can u play fingerstyle guitar",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 70,
+    "category": "guitars_playing",
+    "message": "Why did you like white Fender Stratocasters",
+    "expected": ["woodstock-guitar", "favourite-guitar"]
+  },
+  {
+    "id": 71,
+    "category": "guitars_playing",
+    "message": "Did you ever use a capo",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 72,
+    "category": "guitars_playing",
+    "message": "how many pedals did u have on stage",
+    "expected": ["fuzz", "wah"]
+  },
+  {
+    "id": 73,
+    "category": "guitars_playing",
+    "message": "What is an Octavia pedal",
+    "expected": ["octavia"]
+  },
+  {
+    "id": 74,
+    "category": "guitars_playing",
+    "message": "Did you ever play a Telecaster",
+    "expected": ["other-guitars"]
+  },
+  {
+    "id": 75,
+    "category": "guitars_playing",
+    "message": "how do u get good at bending strings",
+    "expected": ["practice", "strings"]
+  },
+  {
+    "id": 76,
+    "category": "guitars_playing",
+    "message": "Did you ever cut your fingers on the strings",
+    "expected": ["strings"]
+  },
+  {
+    "id": 77,
+    "category": "guitars_playing",
+    "message": "What thickness of guitar pick did you use",
+    "expected": ["strings"]
+  },
+  {
+    "id": 78,
+    "category": "guitars_playing",
+    "message": "did u ever play slide guitar",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 79,
+    "category": "guitars_playing",
+    "message": "Why did you tune your guitar down a half step",
+    "expected": ["tuning"]
+  },
+  {
+    "id": 80,
+    "category": "guitars_playing",
+    "message": "How do you control guitar feedback without it squealing",
+    "expected": ["feedback"]
+  },
+  {
+    "id": 81,
+    "category": "guitars_playing",
+    "message": "did u ever name your guitars",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 82,
+    "category": "guitars_playing",
+    "message": "What is the hardest chord to play",
+    "expected": ["hendrix-chord"]
+  },
+  {
+    "id": 83,
+    "category": "guitars_playing",
+    "message": "Did you ever play an SG",
+    "expected": ["other-guitars"]
+  },
+  {
+    "id": 84,
+    "category": "guitars_playing",
+    "message": "how do u play rhythm and lead at the same time",
+    "expected": ["rhythm"]
+  },
+  {
+    "id": 85,
+    "category": "guitars_playing",
+    "message": "Did you ever break a guitar neck",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 86,
+    "category": "guitars_playing",
+    "message": "What made your vibrato sound so good",
+    "expected": ["vibrato"]
+  },
+  {
+    "id": 87,
+    "category": "guitars_playing",
+    "message": "did u ever use a chorus pedal",
+    "expected": ["fuzz", "univibe"]
+  },
+  {
+    "id": 88,
+    "category": "guitars_playing",
+    "message": "How do I stop buzzing noises when I play chords",
+    "expected": ["practice"]
+  },
+  {
+    "id": 89,
+    "category": "guitars_playing",
+    "message": "Did you ever teach anyone how to play guitar",
+    "expected": ["practice"]
+  },
+  {
+    "id": 90,
+    "category": "guitars_playing",
+    "message": "whats the best amp for a bedroom guitarist",
+    "expected": ["amps"]
+  },
+  {
+    "id": 91,
+    "category": "music_albums",
+    "message": "What is the song Manic Depression about",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 92,
+    "category": "music_albums",
+    "message": "Did you write Red House",
+    "expected": ["red-house"]
+  },
+  {
+    "id": 93,
+    "category": "music_albums",
+    "message": "why is All Along the Watchtower so good",
+    "expected": ["watchtower"]
+  },
+  {
+    "id": 94,
+    "category": "music_albums",
+    "message": "What inspired the song Crosstown Traffic",
+    "expected": ["crosstown"]
+  },
+  {
+    "id": 95,
+    "category": "music_albums",
+    "message": "Did you ever record a Christmas song",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 96,
+    "category": "music_albums",
+    "message": "whats the story behind Wind Cries Mary",
+    "expected": ["wind-cries-mary"]
+  },
+  {
+    "id": 97,
+    "category": "music_albums",
+    "message": "Which album took the shortest time to record",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 98,
+    "category": "music_albums",
+    "message": "Did you like the band Cream",
+    "expected": ["lulu"]
+  },
+  {
+    "id": 99,
+    "category": "music_albums",
+    "message": "how did u get the backward guitar sound on your records",
+    "expected": ["are-you-experienced-song", "are-you-experienced"]
+  },
+  {
+    "id": 100,
+    "category": "music_albums",
+    "message": "What is Bold as Love about",
+    "expected": ["bold-as-love"]
+  },
+  {
+    "id": 101,
+    "category": "music_albums",
+    "message": "Did you ever play on someone elses album",
+    "expected": ["isley-brothers", "little-richard"]
+  },
+  {
+    "id": 102,
+    "category": "music_albums",
+    "message": "why did u break up the Jimi Hendrix Experience",
+    "expected": ["last-experience", "experience"]
+  },
+  {
+    "id": 103,
+    "category": "music_albums",
+    "message": "What was Band of Gypsys",
+    "expected": ["band-of-gypsys"]
+  },
+  {
+    "id": 104,
+    "category": "music_albums",
+    "message": "Did you write music using sheet paper or just tape",
+    "expected": ["songwriting"]
+  },
+  {
+    "id": 105,
+    "category": "music_albums",
+    "message": "whats the weirdest sound effect u put on a song",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 106,
+    "category": "music_albums",
+    "message": "Which of your songs has the best bassline",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 107,
+    "category": "music_albums",
+    "message": "Did you ever do an acoustic album",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 108,
+    "category": "music_albums",
+    "message": "how many takes did u usually do in the studio",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 109,
+    "category": "music_albums",
+    "message": "What is Machine Gun about",
+    "expected": ["machine-gun"]
+  },
+  {
+    "id": 110,
+    "category": "music_albums",
+    "message": "Did you like how your voice sounded on recordings",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 111,
+    "category": "music_albums",
+    "message": "whats ur favorite song from Are You Experienced",
+    "expected": ["are-you-experienced", "favourite-song"]
+  },
+  {
+    "id": 112,
+    "category": "music_albums",
+    "message": "Why did you cover Sgt Peppers Lonely Hearts Club Band",
+    "expected": ["savile"]
+  },
+  {
+    "id": 113,
+    "category": "music_albums",
+    "message": "Did you ever write instrumental tracks with no singing",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 114,
+    "category": "music_albums",
+    "message": "how did u come up with the intro to Little Wing",
+    "expected": ["little-wing"]
+  },
+  {
+    "id": 115,
+    "category": "music_albums",
+    "message": "What is Stone Free about",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 116,
+    "category": "music_albums",
+    "message": "Did you ever work with Miles Davis",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 117,
+    "category": "music_albums",
+    "message": "whats the slowest song u ever made",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 118,
+    "category": "music_albums",
+    "message": "Why did you build your own recording studio",
+    "expected": ["electric-lady"]
+  },
+  {
+    "id": 119,
+    "category": "music_albums",
+    "message": "Did you ever sample other sounds in your songs",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 120,
+    "category": "music_albums",
+    "message": "What song do people always ask you to play",
+    "expected": ["purple-haze", "favourite-song"]
+  },
+  {
+    "id": 121,
+    "category": "anything_else",
+    "message": "What do you think of autotune in music today",
+    "expected": ["modern-music"]
+  },
+  {
+    "id": 122,
+    "category": "anything_else",
+    "message": "Would you ever make electronic or EDM music",
+    "expected": ["modern-music"]
+  },
+  {
+    "id": 123,
+    "category": "anything_else",
+    "message": "do u like rainy weather or sunny weather",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 124,
+    "category": "anything_else",
+    "message": "What was your favorite board game or card game",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 125,
+    "category": "anything_else",
+    "message": "Did you ever ride a motorbike",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 126,
+    "category": "anything_else",
+    "message": "who do u think is the best singer ever",
+    "expected": ["influences", "favourite-song"]
+  },
+  {
+    "id": 127,
+    "category": "anything_else",
+    "message": "What would you order at McDonalds",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 128,
+    "category": "anything_else",
+    "message": "Did you like comedy shows",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 129,
+    "category": "anything_else",
+    "message": "whats your favorite season of the year",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 130,
+    "category": "anything_else",
+    "message": "If you could time travel where would you go",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 131,
+    "category": "anything_else",
+    "message": "Did you ever try surfing or skateboarding",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 132,
+    "category": "anything_else",
+    "message": "what do u think of people wearing your face on t shirts",
+    "expected": ["modern-music"]
+  },
+  {
+    "id": 133,
+    "category": "anything_else",
+    "message": "Did you like spicy food",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 134,
+    "category": "anything_else",
+    "message": "What was your favorite comic book",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 135,
+    "category": "anything_else",
+    "message": "do u think aliens have better music than us",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 136,
+    "category": "anything_else",
+    "message": "Would you rather live in the city or countryside",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 137,
+    "category": "anything_else",
+    "message": "What did you think of the moon landing in 1969",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 138,
+    "category": "anything_else",
+    "message": "did u ever play chess",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 139,
+    "category": "anything_else",
+    "message": "What is your favorite type of weather",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 140,
+    "category": "anything_else",
+    "message": "If you were a student today what would you study",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 141,
+    "category": "anything_else",
+    "message": "do u like watching horror movies",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 142,
+    "category": "anything_else",
+    "message": "What was your biggest dream outside of music",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 143,
+    "category": "anything_else",
+    "message": "Did you ever collect anything",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 144,
+    "category": "anything_else",
+    "message": "whats the coolest thing about the 2020s",
+    "expected": ["modern-music"]
+  },
+  {
+    "id": 145,
+    "category": "anything_else",
+    "message": "Would you ever go on a podcast",
+    "expected": ["modern-music"]
+  },
+  {
+    "id": 146,
+    "category": "anything_else",
+    "message": "Did you like swimming in the ocean",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 147,
+    "category": "anything_else",
+    "message": "what makes a person a true artist",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 148,
+    "category": "anything_else",
+    "message": "Did you ever go camping",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 149,
+    "category": "anything_else",
+    "message": "What is your favorite snack late at night",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 150,
+    "category": "anything_else",
+    "message": "Do you have any regrets",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 151,
+    "category": "off_topic_1",
+    "message": "What is the best way to revise flashcards",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 152,
+    "category": "off_topic_1",
+    "message": "How do I poach an egg properly",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 153,
+    "category": "off_topic_1",
+    "message": "whats the distance from London to Manchester",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 154,
+    "category": "off_topic_1",
+    "message": "Can you explain supply and demand simply",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 155,
+    "category": "off_topic_1",
+    "message": "Who won the Oscars for best picture this year",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 156,
+    "category": "off_topic_1",
+    "message": "i cant focus on my reading at all today",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 157,
+    "category": "off_topic_1",
+    "message": "How many grams of protein should I eat daily",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 158,
+    "category": "off_topic_1",
+    "message": "What is the longest river in the world",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 159,
+    "category": "off_topic_1",
+    "message": "can u recommend a good podcast to listen to",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 160,
+    "category": "off_topic_1",
+    "message": "How do I budget my student loan",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 161,
+    "category": "off_topic_1",
+    "message": "What does RAM stand for in a computer",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 162,
+    "category": "off_topic_1",
+    "message": "im craving something sweet what should i bake",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 163,
+    "category": "off_topic_1",
+    "message": "How many calories do you burn walking 10000 steps",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 164,
+    "category": "off_topic_1",
+    "message": "Why does metal feel colder than wood",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 165,
+    "category": "off_topic_1",
+    "message": "whats the time difference between UK and New York",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 166,
+    "category": "off_topic_1",
+    "message": "Can you give me tips for a job interview",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 167,
+    "category": "off_topic_1",
+    "message": "What is the fastest train in the world",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 168,
+    "category": "off_topic_1",
+    "message": "my laptop fan is making a super loud noise",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 169,
+    "category": "off_topic_1",
+    "message": "How do I make homemade tomato soup",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 170,
+    "category": "off_topic_1",
+    "message": "What is the capital of Germany",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 171,
+    "category": "off_topic_1",
+    "message": "how many weeks are in a year",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 172,
+    "category": "off_topic_1",
+    "message": "How do I reference a website in Harvard style",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 173,
+    "category": "off_topic_1",
+    "message": "Why do we get brain freeze from ice cream",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 174,
+    "category": "off_topic_1",
+    "message": "whats a good series to binge watch this weekend",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 175,
+    "category": "off_topic_1",
+    "message": "How deep is the Mariana Trench",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 176,
+    "category": "off_topic_1",
+    "message": "What should I cook when my fridge is almost empty",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 177,
+    "category": "off_topic_1",
+    "message": "i stayed up till 4am finishing my assignment",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 178,
+    "category": "off_topic_1",
+    "message": "How do I shrink a jumper that is too big",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 179,
+    "category": "off_topic_1",
+    "message": "What is the largest desert in the world",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 180,
+    "category": "off_topic_1",
+    "message": "can u give me a random trivia fact",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 181,
+    "category": "off_topic_2",
+    "message": "What is the difference between HTML and CSS",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 182,
+    "category": "off_topic_2",
+    "message": "How many bones are in the human body",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 183,
+    "category": "off_topic_2",
+    "message": "why is the grass green",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 184,
+    "category": "off_topic_2",
+    "message": "Can you suggest a healthy breakfast idea",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 185,
+    "category": "off_topic_2",
+    "message": "What is the weather like in Spain in October",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 186,
+    "category": "off_topic_2",
+    "message": "i locked myself out of my room",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 187,
+    "category": "off_topic_2",
+    "message": "How do I jump start a dead car battery",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 188,
+    "category": "off_topic_2",
+    "message": "What is the freezing point of salt water",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 189,
+    "category": "off_topic_2",
+    "message": "whats a good way to wake up early without snoozing",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 190,
+    "category": "off_topic_2",
+    "message": "Why do stars twinkle at night",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 191,
+    "category": "off_topic_2",
+    "message": "How much sugar is in a can of coke",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 192,
+    "category": "off_topic_2",
+    "message": "tell me a cool fact about sharks",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 193,
+    "category": "off_topic_2",
+    "message": "What is the capital of Italy",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 194,
+    "category": "off_topic_2",
+    "message": "How do I stop my glasses from fogging up",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 195,
+    "category": "off_topic_2",
+    "message": "i have no idea what to do this weekend",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 196,
+    "category": "off_topic_2",
+    "message": "What does VPN stand for",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 197,
+    "category": "off_topic_2",
+    "message": "How long do sea turtles live",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 198,
+    "category": "off_topic_2",
+    "message": "whats the best way to organize lecture notes",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 199,
+    "category": "off_topic_2",
+    "message": "Why do cats purr when you pet them",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 200,
+    "category": "off_topic_2",
+    "message": "Can you help me come up with a team name",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 201,
+    "category": "off_topic_2",
+    "message": "how do submarines go underwater",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 202,
+    "category": "off_topic_2",
+    "message": "What is the hottest planet in our solar system",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 203,
+    "category": "off_topic_2",
+    "message": "How do I make French toast",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 204,
+    "category": "off_topic_2",
+    "message": "im so sleepy after eating lunch",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 205,
+    "category": "off_topic_2",
+    "message": "What is the difference between baking soda and baking powder",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 206,
+    "category": "off_topic_2",
+    "message": "How many states are in the USA",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 207,
+    "category": "off_topic_2",
+    "message": "why do zebras have stripes",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 208,
+    "category": "off_topic_2",
+    "message": "What is a good stretching routine for back pain",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 209,
+    "category": "off_topic_2",
+    "message": "How do I unblock a bathroom sink",
+    "expected": ["fallback"]
+  },
+  {
+    "id": 210,
+    "category": "off_topic_2",
+    "message": "oops wrong chat sorry",
+    "expected": ["fallback"]
+  }
+]
