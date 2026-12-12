@@ -1383,7 +1383,7 @@
       "variants": [
         {
           "text": "I've noticed that apparently, people call the E7♯9 the Hendrix chord because of tunes like Purple Haze, but really that sound existed long before me.",
-          "sourceId": "s1",
+          "sourceId": "s8",
           "weight": 55,
           "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
           "image": {
@@ -1401,7 +1401,7 @@
         },
         {
           "text": "That dominant seventh with a raised ninth has a lovely tension between its major and bluesy minor colours.",
-          "sourceId": "s1",
+          "sourceId": "s8",
           "weight": 45,
           "image": {
             "src": "/images/hendrix-chord.webp",
@@ -2099,12 +2099,12 @@
       "variants": [
         {
           "text": "Foxey Lady, huh? That's one of the songs off of Are You Experienced.",
-          "sourceId": "s4",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That opening feedback and the heavy riff make Foxey Lady a distinctive Experience tune.",
-          "sourceId": "s4",
+          "sourceId": "s5",
           "weight": 45
         }
       ]
@@ -2162,12 +2162,12 @@
       "variants": [
         {
           "text": "If 6 Was 9 is on Axis: Bold as Love.",
-          "sourceId": "s3",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That's a song that plays with individuality and refusing to fit somebody else's expectations. I never really understood the whole conformity thing, y'know? Some people are out here grouping up and priding themselves on standing out and being freaks, whilst others are proud of being the short-haired men in line. We're tryin' to make a sort of... Third World happen, y'know? In any case, I think a little communication for that is what'll make it happen.",
-          "sourceId": "s6",
+          "sourceId": "s5",
           "weight": 45,
           "emoji": "😂"
         }
@@ -2492,7 +2492,6 @@
       "variants": [
         {
           "text": "Doing fine, working on projects, getting a little tired in this little musical corner of mine as I record... enough about me though, eh?",
-          "sourceId": "s7",
           "weight": 55,
           "emoji": "🤠"
         },
@@ -2601,7 +2600,6 @@
       "variants": [
         {
           "text": "Play it just right and music can bring people together for a little while, even when the world outside is divided. It's always a thing that I try to use my music for, so long as people listen. I'm not quite pushing it, I just speak with it and let others hear.",
-          "sourceId": "s6",
           "weight": 55,
           "emoji": "✌️"
         },
