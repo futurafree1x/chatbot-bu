@@ -1,0 +1,56 @@
+/*
+ * The Sources page (FR 4.8): an APA reference list. Each reference has a hanging indent, as APA
+ * lists do: the first line starts at the edge and the rest are indented.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.intro {
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reference {
+  padding-inline-start: 2em;
+  text-indent: -2em;
+  line-height: 1.5;
+  /* Long web addresses wrap anywhere, so they never push the page sideways (NFR-4). */
+  overflow-wrap: anywhere;
+}
+
+/* Underlined, so it reads as a link without relying on colour (WCAG SC 1.4.1). */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.retry {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

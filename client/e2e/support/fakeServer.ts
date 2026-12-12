@@ -28,6 +28,20 @@ export const TOUR_INTRO = {
   narrow: "We're on the Talk Tour: the poster is in the menu. (test narrow)",
 };
 
+/** The `GET /api/sources` answer the tests use (FR 4.8): references in APA, as the server sends them. */
+export const SOURCES = {
+  sources: [
+    {
+      id: 's6',
+      apa: 'Blank on Blank. (2014, August 26). *Jimi Hendrix on the Experience* [Video]. YouTube. https://www.youtube.com/watch?v=nK2lfs_uiwk',
+    },
+    {
+      id: 's1',
+      apa: 'Jimi Hendrix. (n.d.). In *Wikipedia*. Retrieved December 12, 2026, from https://en.wikipedia.org/wiki/Jimi_Hendrix_with_a_long_address_that_must_wrap_on_a_phone_screen',
+    },
+  ],
+};
+
 /** The `GET /api/suggestions` answer the tests use (FR 1.5, FR 5.4). */
 export const SUGGESTIONS = {
   suggestions: [
@@ -150,6 +164,7 @@ export async function fakeServer(page: Page, options: FakeServerOptions = {}): P
     if (startFails()) return fail(route, failure);
     await route.fulfill({ json: withTourIntro ? { ...START, tourIntro: TOUR_INTRO } : START });
   });
+  await page.route('**/api/sources', (route) => route.fulfill({ json: SOURCES }));
   await page.route('**/api/suggestions', (route) =>
     suggestionsFail ? fail(route, failure) : route.fulfill({ json: SUGGESTIONS }),
   );
