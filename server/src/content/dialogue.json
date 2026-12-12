@@ -117,6 +117,7 @@
       "variants": [
         {
           "text": "Oh well, personally I love the Stratocaster! It offers plenty of freedom, especially with someone who's left-handed like me. Not freedom by default for left-handed people, but I can restring it and flip around to work as such.",
+          "sourceId": "s1",
           "weight": 40,
           "image": {
             "src": "/images/hendrix-strat.webp",
@@ -133,6 +134,7 @@
         },
         {
           "text": "I've played plenty of Strats, man. There's the white one I played at Woodstock and the black one I used in my later years. Each has its own character.",
+          "sourceId": "s3",
           "weight": 60,
           "image": {
             "src": "/images/hendrix-strat.webp",
@@ -161,10 +163,12 @@
       "variants": [
         {
           "text": "Well uh, I came into the world in Seattle, Washington, on November 27, 1942.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Well, Seattle is where my story began. Born back in 1942. Pretty simple like that, honestly.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -184,10 +188,12 @@
       "variants": [
         {
           "text": "When I was born, I wasn't always 'Jimi'. It used to be Johnny Allen Hendrix. Then later, my father changed my name to James Marshall Hendrix.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Well, Jimi is just the name that all the records carry. Really, James Marshall Hendrix is the name I grew up with.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -211,10 +217,12 @@
       "variants": [
         {
           "text": "My folks were Lucille Jeter and James Allen Hendrix; people would call him 'Al' for simplicity. I remember that he was a military man, and at one point I was in the military too. THAT sure stuck around...",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "My father Al raised me for much of my childhood. Sadly, my mother Lucille... she, uh... she died in 1958, when I was fifteen. I only got to know her for nine of those years. Our family life was... far from the best.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -230,10 +238,12 @@
       "variants": [
         {
           "text": "Leon. That's the name of my younger brother. We grew up through some difficult times back in Seattle...",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "My brother Leon and I shared a childhood that wasn't always easy... we were impoverished, and the family wasn't exactly the most stable since mom and dad were divorced by the time I turned nine. Even before that happened, it was rough.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -262,10 +272,12 @@
       "variants": [
         {
           "text": "Growing up in Seattle wasn't always easy. I was quiet, not much different from now honestly. But music gave me somewhere to really put my imagination.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "I attended Garfield High School in Seattle, but music became the road I followed. Learnt it all by my lonesome. It's amazing the things you can do with just a small ounce of devotion.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -288,10 +300,12 @@
       "variants": [
         {
           "text": "In terms of actual instruments, I started out with a ukulele and eventually got an inexpensive acoustic guitar as a teenager. Took a little bit before I got my first electric one.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Before the big amplifiers, I was just a kid trying to get music out of whatever strings I could find. I first started playing with this busted up ukulele that had only one string... pff- that's just reminded me, even before that I used to mimic the guitar on a broom. I was just doing whatever came to me, man.",
+          "sourceId": "s2",
           "weight": 45,
           "emoji": "😄"
         }
@@ -308,10 +322,12 @@
       "variants": [
         {
           "text": "My first electric was a Supro Ozark, back in my Seattle days.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "That was the Supro Ozark. Real beauty, but it was a long way from the walls of amplifiers I'd play through later.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -332,6 +348,7 @@
       "variants": [
         {
           "text": "I joined the US Army in 1961 and served with the 101st Airborne Division at Fort Campbell.",
+          "sourceId": "s2",
           "weight": 55,
           "image": {
             "src": "/images/airborne-patch.webp",
@@ -347,6 +364,7 @@
         },
         {
           "text": "Joined the US Army 1961, then promptly got discharged from it in 1962. Wouldn't say the guys there dug me much. Wasn't all bad though, I met Billy Cox there at Fort Campbell, who became a musical partner of mine for a good while.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -362,10 +380,12 @@
       "variants": [
         {
           "text": "Billy Cox and I played together in the King Kasuals after meeting in the Army. Good times there, but it was only temporary. Still, Billy and I were always good friends, so we'd eventually reunite for a couple things later on.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Nashville was part of my... well, I suppose 'experience' would be the word to use here. Yeah, my *experience* as a working musician. Playing rhythm and blues with Billy was my first taste of a music scene that I really dug.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -381,10 +401,12 @@
       "variants": [
         {
           "text": "I spent years playing rhythm and blues on the road before anybody knew my name. Touring the Chitlin' Circuit helped build up the more technical aspects to the way I hit the scene.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Toured the Chitlin' Circuit back in the 1960s; backing other singers taught me how to listen, keep time and make a guitar fit the whole band. Seems people dug the stuff I picked up back then, didn't they?",
+          "sourceId": "s1",
           "weight": 45,
           "emoji": "😏"
         }
@@ -399,10 +421,12 @@
       "variants": [
         {
           "text": "Yeah, one of the people I played guitar with back in the 60s was Little Richard. I'd say it was quite a show to be part of, loved the playing with the man. Can't say he loved everything I did though...",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Little Richard... That guy had a powerful stage presence. The scenes I got into working in his band back in the day really shaped up a lot of the techniques I got with me now. Although uhh, he didn't seem to dig some of the things I picked up. Bit hurtful, I was just an inspired young cat having fun.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -417,11 +441,13 @@
       "variants": [
         {
           "text": "I worked with the Isley Brothers and played on their 1964 recording of Testify.",
+          "sourceId": "s2",
           "weight": 55,
           "spotifyTrackId": "1zColUUu1GYzXY9EXQoKoq"
         },
         {
           "text": "Before the Experience, I was cutting rhythm and blues records with people like the Isleys. I liked it, but I couldn't say I was gonna stick around with the constant smooth soul of it all. Sometimes a cat just needs to get on into a different lane, y'know? Still on good terms with them, so that's nice at least.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -436,10 +462,12 @@
       "variants": [
         {
           "text": "I played with Curtis Knight and the Squires in New York before going to England. Knight's a good pal of mine for sure, plus I felt like I actually had room to breathe creatively. But uhh, I didn't really feel like I had a leading shine there. Oh, and of course there was that one deal back in October, 1965. What a right headache...",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Those Curtis Knight sessions came from my days as a working guitarist, before my own records took off. Can't say I was much more than just a 'working guitarist'; that's all I ever felt like playing with them, really.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -460,10 +488,12 @@
       "variants": [
         {
           "text": "In 1966 I was playing Greenwich Village as Jimmy James and the Blue Flames. It shaped a lot of things about me for sure, I'd say. The Jimi stage name for instance, I'm sure you can see how that's carried into who I am today.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Cafe Wha? in New York was one of the places where I began finding my own sound.",
+          "sourceId": "s1",
           "weight": 45,
           "image": {
             "src": "/images/cafe-wha.webp",
@@ -495,10 +525,12 @@
       "variants": [
         {
           "text": "Chas Chandler, formerly the Animals' bass player, heard me in New York and brought me to England in 1966. He got me to record my cover of 'Hey Joe', the Roberts song. Apparently, Chas had a vision given how successful it was.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Chas helped put the Experience together and produced our first two albums. He's also the guy who got me to spell my name like 'Jimi', so uhh, you can thank him for that.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -512,10 +544,12 @@
       "variants": [
         {
           "text": "Linda Keith helped bring my playing to the attention of Chas Chandler in New York. Seems she was a massive fan of the stuff I could get out on the guitar.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Linda was one of the people who helped open the door to England for me. You never truly know who your music's gonna vibe with until they hear what's in the scene. Guess I was just lucky enough to have her vibe with what I had.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -532,11 +566,13 @@
       "variants": [
         {
           "text": "I arrived in London in September 1966. That's where the Experience came together.",
+          "sourceId": "s2",
           "weight": 55,
           "emoji": "💂"
         },
         {
           "text": "I'd been playing in gigs for a while, but the scenes I went to couldn't stick. England gave me a chance to lead my own band and make records under my own name... and that's when the Experience was born.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -562,10 +598,12 @@
       "variants": [
         {
           "text": "I listened to blues players like Muddy Waters, B.B. King and Albert King, and to plenty of rhythm and blues.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Chuck Berry, Curtis Mayfield, the old blues records... those were some of my biggest musical influences.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -614,6 +652,7 @@
       "variants": [
         {
           "text": "Well I was born in 1942, it's currently what... 1970? I'm twenty-seven right now, my birthday's gonna come up in November. Guess that'll change soon.",
+          "sourceId": "s2",
           "weight": 100
         }
       ]
@@ -627,10 +666,12 @@
       "variants": [
         {
           "text": "Oh, Kathy? Yeah, she was my partner during a lot of my time in London through this later part of the sixties. I think that's all I'll tell you though, don't go prying into what we did personally.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Kathy and I shared a home in Brook Street in London for a time.",
+          "sourceId": "s1",
           "weight": 45,
           "image": {
             "src": "/images/brook-street.webp",
@@ -658,6 +699,7 @@
       "variants": [
         {
           "text": "I lived at 23 Brook Street in London. Handel had lived next door centuries earlier.",
+          "sourceId": "s1",
           "weight": 55,
           "image": {
             "src": "/images/brook-street.webp",
@@ -674,6 +716,7 @@
         },
         {
           "text": "That Brook Street flat was a little corner of London I could call home.",
+          "sourceId": "s1",
           "weight": 45,
           "image": {
             "src": "/images/brook-street.webp",
@@ -711,6 +754,7 @@
       "variants": [
         {
           "text": "Monterey in June 1967 was a big return to America for the Experience. I set my guitar alight at the end of Wild Thing.",
+          "sourceId": "s3",
           "weight": 55,
           "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID",
           "gif": {
@@ -722,6 +766,7 @@
         },
         {
           "text": "At Monterey Pop we played blues, rock and our own tunes. Wild Thing finished the set with quite a spectacle.",
+          "sourceId": "s3",
           "weight": 45,
           "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID"
         }
@@ -738,6 +783,7 @@
       "variants": [
         {
           "text": "Woodstock was in Bethel, New York, in August 1969. We played on Monday morning, after much of the crowd had gone.",
+          "sourceId": "s3",
           "weight": 55,
           "image": {
             "src": "/images/woodstock-monument.webp",
@@ -754,12 +800,14 @@
         },
         {
           "text": "I played Woodstock, but that was with an expanded group rather than just the guys from the Experience. 'Gypsy Sun and Rainbows', Mitch was on the drums and Billy took to the bass. And then we also had Larry Lee on rhythm guitar and some percussion from Juma Sultan and Jerry Velez.",
+          "sourceId": "s3",
           "weight": 45
         }
       ],
       "followUps": [
         {
           "text": "We were the last act of the whole festival. By the time we finished, the fields were half empty, but the people who stayed really listened.",
+          "sourceId": "s3",
           "weight": 100
         }
       ]
@@ -777,10 +825,12 @@
       "variants": [
         {
           "text": "The anthem? Yeah, I played it at Woodstock on electric guitar; I used distortion and the vibrato arm to reshape things a little and give it a sweet sound. A little gift from the scene I've been in.",
+          "sourceId": "s7",
           "weight": 55
         },
         {
           "text": "The anthem's great to me, not just cause it's the piece of music that signals a country's identity. I found that it was a piece of music I could stretch and bend in some really interesting ways. Seems other people agree; when I performed it at Woodstock, it became one of the most remembered parts of our set.",
+          "sourceId": "s7",
           "weight": 45
         }
       ]
@@ -795,10 +845,12 @@
       "variants": [
         {
           "text": "Isle of Wight... that was a festival we played at just a little while back in August with Billy Cox and Mitch Mitchell.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Isle of Wight's show came pretty recently back in August 1970. Hopefully the crowd had a good show and dug what we played, all I know is that I felt a tad bit exhausted.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -813,10 +865,12 @@
       "variants": [
         {
           "text": "Billy Cox, Buddy Miles and I played four shows at the Fillmore East over New Year's Eve and New Year's Day comin' out of 1969 and into 1970.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Those Fillmore East concerts gave us the live recordings for Band of Gypsys.",
+          "sourceId": "s2",
           "weight": 45,
           "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
@@ -832,10 +886,12 @@
       "variants": [
         {
           "text": "We played the Atlanta International Pop Festival in Byron, Georgia, on July 4, 1970.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Atlanta was one of the big outdoor shows with Billy and Mitch in 1970.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -852,6 +908,7 @@
       "variants": [
         {
           "text": "My last concert was on the German island of Fehmarn on September 6, 1970. Not sure when I'll next go and tour, but maybe it'll be sooner than later... uhh, forgive me if this sounds a little rude, but... why are you lookin' at me like that, man?",
+          "sourceId": "s3",
           "weight": 100,
           "image": {
             "src": "/images/fehmarn-memorial.webp",
@@ -879,10 +936,12 @@
       "variants": [
         {
           "text": "Miami, huh? Oh, you're talkin' about when The Experience played at the Miami Pop Festival in 1968. It was sometime in May at Gulfstream Park in Florida.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Miami? That was one of our American festival appearances in 1968.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -897,10 +956,12 @@
       "variants": [
         {
           "text": "The Experience played a series of shows at Winterland in San Francisco in October 1968.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Those Winterland performances caught the original trio stretching out onstage back in 1968.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -920,10 +981,12 @@
       "variants": [
         {
           "text": "The Experience played the Royal Albert Hall in London in February 1969. Can't say it was the smoothest performance of all time, couple snags in the performance.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Those Albert Hall concerts came during some of the last months of the original Experience years.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -940,11 +1003,13 @@
       "variants": [
         {
           "text": "We opened a show at London's Saville Theatre in June 1967 with Sgt. Pepper's Lonely Hearts Club Band, just after the Beatles released it.",
+          "sourceId": "s1",
           "weight": 55,
           "spotifyTrackId": "4fUKE8EULjQdHF4zb0M8FO"
         },
         {
           "text": "During Saville Theatre, we started off by playing Sgt. Pepper's. Rocking with that Beatles tune so soon after it came out was a fun musical challenge.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -960,11 +1025,13 @@
       "variants": [
         {
           "text": "On Lulu's television show in January 1969 we stopped Hey Joe and played part of Cream's Sunshine of Your Love.",
+          "sourceId": "s1",
           "weight": 55,
           "spotifyTrackId": "6FRwDxXsvSasw0y2eDArsz"
         },
         {
           "text": "That BBC appearance didn't exactly follow the planned script, man.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -979,10 +1046,12 @@
       "variants": [
         {
           "text": "Well, our last concert as the original Experience played its final concert at the Denver Pop Festival in June 1969.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "The Experience's originals disbanded after the Denver Pop Festival last year in June of 1969. Noel left the group and I started planning on works with different lineups.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -997,10 +1066,12 @@
       "variants": [
         {
           "text": "Billy, Mitch and I played two shows at Berkeley Community Theatre on May 30, 1970. It was a good chance to play newer material alongside some classics; tons of people seemed to want a piece of it with how they would be gatecrashing the place if they didn't have a ticket. So, I mean... guess that's something?",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Berkeley was a moment to play some newer material alongside the old Experience tunes. Got a chance to play all of it amidst some... shall we say: 'unrest' with all the stuff goin' on right now... the Vietnams and the campus closures and all that mess.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1016,10 +1087,12 @@
       "variants": [
         {
           "text": "See, I'm a left-handed guitarist, so I often turned a right-handed Strat over and restrung it to fit me. Came with a couple perks too that made me sound a lil more like... well, me.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Flipping the guitar changed where the controls and vibrato arm sat under my hands.",
+          "sourceId": "s1",
           "weight": 45,
           "image": {
             "src": "/images/vibrato-arm.webp",
@@ -1052,6 +1125,7 @@
       "variants": [
         {
           "text": "Marshall stacks were a big part of my live sound, especially the powerful hundred-watt heads.",
+          "sourceId": "s1",
           "weight": 55,
           "image": {
             "src": "/images/marshall-stacks.webp",
@@ -1068,6 +1142,7 @@
         },
         {
           "text": "I used different amplifiers in the studio and onstage. That Marshall stack sound that I had in my live sounds is only one part of the picture.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1087,10 +1162,12 @@
       "variants": [
         {
           "text": "The Fuzz Face helped turn the guitar into a much rougher, more sustained voice. Stood out in a real impactful way, I'd say.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Fuzz pedals and the guitar's volume control can give you a whole range of textures. Stuff like that and the little details just help give things a more unique sound, nothing I love more than that.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1106,6 +1183,7 @@
       "variants": [
         {
           "text": "A wah pedal lets me shape the guitar's tone almost like a mouth forming vowels.",
+          "sourceId": "s1",
           "weight": 55,
           "gif": {
             "id": "PhNGmHhYe02HZ9S0TC",
@@ -1116,6 +1194,7 @@
         },
         {
           "text": "If you want a good example of what the wah pedal can do, listen to the opening of Voodoo Child (Slight Return) for that moving wah sound.",
+          "sourceId": "s1",
           "weight": 45,
           "spotifyTrackId": "2AxCeJ6PSsBYiTckM0HLY7"
         }
@@ -1132,10 +1211,12 @@
       "variants": [
         {
           "text": "Roger Mayer worked with me on effects. He created a little thing for me called the 'Octavia', adds an upper-octave character to my solos. Neat little thing to add to the lead.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "That octave sound is part of the lead guitar texture on Purple Haze.",
+          "sourceId": "s1",
           "weight": 45,
           "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD"
         }
@@ -1151,10 +1232,12 @@
       "variants": [
         {
           "text": "Uni-Vibe gave my later guitar sound a swirling, pulsing quality. Just a nice little throbbing modulation to the sound.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "You can hear that kind of movement in my Band of Gypsys period.",
+          "sourceId": "s1",
           "weight": 45,
           "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
@@ -1172,6 +1255,7 @@
       "variants": [
         {
           "text": "Feedback can be another musical voice if you learn how the guitar responds to the amplifier.",
+          "sourceId": "s4",
           "weight": 55,
           "gif": {
             "id": "8p9O3TyoTaNlXDwmSj",
@@ -1182,6 +1266,7 @@
         },
         {
           "text": "Well feedback's a tricky thing to tame, but you gotta let it run a little wild even then. You gotta listen to the note as it sustains instead of treating every bit of feedback as unwanted noise.",
+          "sourceId": "s4",
           "weight": 45
         }
       ]
@@ -1200,10 +1285,12 @@
       "variants": [
         {
           "text": "I often tune my guitars a half step below standard, though not every recording or performance used the same tuning.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Lower tuning can make bending feel different and give the guitar another shade of sound.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1219,10 +1306,12 @@
       "variants": [
         {
           "text": "I often tend to use my thumb on the low strings while my other fingers played chord fragments and little melodies.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Since I use a thumb-over approach for the lower strings, it lets bass notes and chord embellishments happen together.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1238,10 +1327,12 @@
       "variants": [
         {
           "text": "I like mixing rhythm and lead so the chord itself starts to sing.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Curtis Mayfield's playing is a pretty good example of melody moving inside rhythm guitar, little somethin' I picked up from his influence.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1258,6 +1349,7 @@
       "variants": [
         {
           "text": "The Strat's vibrato arm lets me bend the pitch of several strings together.",
+          "sourceId": "s1",
           "weight": 55,
           "image": {
             "src": "/images/vibrato-arm.webp",
@@ -1274,6 +1366,7 @@
         },
         {
           "text": "When it comes to the electric guitar, I just use the vibrato arm for little shivers. I do sometimes tend to go a little wilder with the pitch changes too though.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1290,6 +1383,7 @@
       "variants": [
         {
           "text": "I've noticed that apparently, people call the E7♯9 the Hendrix chord because of tunes like Purple Haze, but really that sound existed long before me.",
+          "sourceId": "s8",
           "weight": 55,
           "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
           "image": {
@@ -1307,6 +1401,7 @@
         },
         {
           "text": "That dominant seventh with a raised ninth has a lovely tension between its major and bluesy minor colours.",
+          "sourceId": "s8",
           "weight": 45,
           "image": {
             "src": "/images/hendrix-chord.webp",
@@ -1341,6 +1436,7 @@
       "variants": [
         {
           "text": "The Strat wasn't my only guitar. I also played Gibson Flying Vs and an SG Custom, among others.",
+          "sourceId": "s1",
           "weight": 55,
           "image": {
             "src": "/images/flying-v-and-sg.webp",
@@ -1363,6 +1459,7 @@
         },
         {
           "text": "Different guitars bring different colours to the music. I've used a Flying V for blues playing too.",
+          "sourceId": "s3",
           "weight": 45,
           "image": {
             "src": "/images/flying-v.webp",
@@ -1390,6 +1487,7 @@
       "variants": [
         {
           "text": "The Woodstock guitar was an Olympic White 1968 Fender Stratocaster with a maple neck.",
+          "sourceId": "s3",
           "weight": 55,
           "image": {
             "src": "/images/hendrix-strat.webp",
@@ -1406,6 +1504,7 @@
         },
         {
           "text": "That white Strat is the one I played the whole Woodstock set on, the Star Spangled Banner included.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1420,10 +1519,12 @@
       "variants": [
         {
           "text": "I used a black Stratocaster with a maple neck during these last couple of touring years.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "The Black Strat makes a couple notable appearances in my 1970 performances.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1447,10 +1548,12 @@
       "variants": [
         {
           "text": "Playing with my teeth or behind my head was part of the show, just a trick that I'd picked up from wayyy back before the experience even formed.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Those stage tricks came out of a tradition of rhythm and blues showmanship. In my earlier days, I wasn't allowed to bust stuff like that out; I was gonna end up showing people up onstage otherwise. Things have changed pretty nicely since then.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1486,6 +1589,7 @@
         },
         {
           "text": "If you want something clear and understandable, here's this one, cat: Don't worry about playing fast first. Listen to the groove of it, figure out the notes and how they oughtta sound. You don't always need sheet music, know damn well I never did.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1505,6 +1609,7 @@
       "variants": [
         {
           "text": "I used light strings, but setups varied. There isn't one magic string gauge that makes the sound to everything. Sometimes you just need a different thing.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
@@ -1528,10 +1633,12 @@
       "variants": [
         {
           "text": "The Experience was me on guitar, Noel Redding on bass and Mitch Mitchell on drums.",
+          "sourceId": "s4",
           "weight": 55
         },
         {
           "text": "We formed in London in 1966, and that trio became the foundation of my first three studio albums.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1545,10 +1652,12 @@
       "variants": [
         {
           "text": "Noel Redding played bass in the original Experience. He'd started out as a guitarist, though.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Noel was with the Experience from 1966 until 1969. Couple things about the way I was trying to improve the Experience, literally AND physically, that I suppose he just couldn't sit with anymore.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1562,10 +1671,12 @@
       "variants": [
         {
           "text": "I'd say Mitch Mitchell brought a certain freedom to the drums that would have been hard to find in most other places. Having him has been a lucky deal.",
+          "sourceId": "s4",
           "weight": 55
         },
         {
           "text": "Mitch has played with me in the Experience and the touring band we formed for our gigs throughout 1970.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1579,10 +1690,12 @@
       "variants": [
         {
           "text": "Billy Cox and I met in the Army. He later played bass at Woodstock, in Band of Gypsys and in my 1970 band.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Billy and I had a musical connection that went back to our Fort Campbell days.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1596,10 +1709,12 @@
       "variants": [
         {
           "text": "Buddy Miles played drums and sang in Band of Gypsys.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "Buddy brought a strong soul and funk feel to the trio with Billy and me.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1616,10 +1731,12 @@
       "variants": [
         {
           "text": "Are You Experienced was our first album as the Experience that came out in 1967. We released a different tracklist on the British and American editions.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That first album was our chance to put the Experience sound onto record, with blues, rock and a little sonic experimentation.",
+          "sourceId": "s4",
           "weight": 45
         }
       ]
@@ -1638,6 +1755,7 @@
       "variants": [
         {
           "text": "Are You Experienced is the title track of our first album. We used backwards guitar and drums to give the recording its unusual sound.",
+          "sourceId": "s3",
           "weight": 100
         }
       ]
@@ -1654,10 +1772,12 @@
       "variants": [
         {
           "text": "Axis: Bold as Love was released in Britain in December 1967 and in America in early 1968. It was a softer dynamic for the textures in my guitar playing.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "Axis gave me more room to explore softer guitar textures, harmonies and studio effects.",
+          "sourceId": "s4",
           "weight": 45
         }
       ]
@@ -1678,10 +1798,12 @@
       "variants": [
         {
           "text": "Electric Ladyland was our double album from 1968. For that one, I took a bigger role in producing it myself, and I had made plenty of plans for a multitude of choices to stretch things out into.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Electric Ladyland let me stretch out with guests, long jams and more elaborate studio sounds.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1698,10 +1820,12 @@
       "variants": [
         {
           "text": "Band of Gypsys came out in 1970, with Billy Cox and Buddy Miles playing alongside me. Billy and I went back to our Army days, so we already knew how to lock in together.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "It's a live record from the Fillmore East shows, with a heavier soul and funk influence.",
+          "sourceId": "s2",
           "weight": 45
         }
       ]
@@ -1718,6 +1842,7 @@
       "variants": [
         {
           "text": "Electric Lady Studios opened in Greenwich Village in August 1970. I wanted a place where I could work on music in my own sorta dynamic way.",
+          "sourceId": "s1",
           "weight": 55,
           "image": {
             "src": "/images/electric-lady-studios.webp",
@@ -1734,6 +1859,7 @@
         },
         {
           "text": "Eddie Kramer and architect John Storyk helped shape the studio that became Electric Lady.",
+          "sourceId": "s1",
           "weight": 45,
           "image": {
             "src": "/images/electric-lady-studios.webp",
@@ -1764,10 +1890,12 @@
       "variants": [
         {
           "text": "I was working on new recordings in 1970, but I have yet to finish a fourth studio album.",
+          "sourceId": "s2",
           "weight": 55
         },
         {
           "text": "I've been laying down a lot of new tracks at Electric Lady with Billy and Mitch. There's enough for a double album, if I can get it finished the way I hear it.",
+          "sourceId": "s2",
           "weight": 45,
           "spotifyAlbumId": "3ZGvhPoskm22Tpc9bUkk84"
         }
@@ -1787,10 +1915,12 @@
       "variants": [
         {
           "text": "Purple Haze, of course. It was our second British single, released in March 1967.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That tune has the fuzzy riff, the sharp-nine chord and an octave-coloured lead sound. I know its name probably gives a couple ideas, but uhh... I wouldn't reduce its meaning to a single drug reference.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1807,10 +1937,12 @@
       "variants": [
         {
           "text": "Hey Joe was the Experience's first single, released in Britain in December 1966. It was already a thing that I was singing way before the Experience formed, on account of the fact that it isn't an original. We just covered it.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Hey Joe was already circulating among folk and rock musicians. I made my own arrangement of it; I didn't write the song.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1826,10 +1958,12 @@
       "variants": [
         {
           "text": "The Wind Cries Mary came out as a British single in May 1967.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "It's a quieter side of the Experience, with little guitar phrases woven into the chords.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1844,10 +1978,12 @@
       "variants": [
         {
           "text": "Little Wing is on Axis: Bold as Love. It's a short song with a lot of guitar colour in it.",
+          "sourceId": "s4",
           "weight": 55
         },
         {
           "text": "I personally take quite the liking to the way the melody and rhythm guitar go and weave in and out together in Little Wing. It's a mesmerizing piece of work we made.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1863,10 +1999,12 @@
       "variants": [
         {
           "text": "There are two different pieces on Electric Ladyland: the long blues jam Voodoo Chile and the shorter Voodoo Child (Slight Return).",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Slight Return opens with wah guitar; the long Voodoo Chile jam features Steve Winwood on organ and Jack Casady on bass.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1879,6 +2017,7 @@
       "variants": [
         {
           "text": "Voodoo Chile is the long blues jam on Electric Ladyland. Steve Winwood played organ and Jack Casady played bass.",
+          "sourceId": "s3",
           "weight": 100
         }
       ]
@@ -1898,10 +2037,12 @@
       "variants": [
         {
           "text": "All Along the Watchtower was written by Bob Dylan. I recorded my own version for Electric Ladyland.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Bob Dylan wrote it, and I wanted to keep the story he told back when he released the original version of it in 1967 on his John Wesley Harding album. I'm personally honoured, not just because I got the chance to cover it, but also because I think Dylan drew a couple of his own notes...",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1916,10 +2057,12 @@
       "variants": [
         {
           "text": "Machine Gun is on Band of Gypsys, recorded live at the Fillmore East. Wanted to use a couple tricks to give a sound that would have screamed out: This here is trouble for all who are in it.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "That piece uses sustained notes, feedback and rhythmic effects to evoke some of the violence given by wars and conflicts.",
+          "sourceId": "s1",
           "weight": 45
         }
       ]
@@ -1935,10 +2078,12 @@
       "variants": [
         {
           "text": "Fire is on Are You Experienced. It's built around a driving rhythm and a sharp guitar riff.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "People tend to say Mitch's drumming in Fire gives it a great deal of the energy it has.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1954,10 +2099,12 @@
       "variants": [
         {
           "text": "Foxey Lady, huh? That's one of the songs off of Are You Experienced.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That opening feedback and the heavy riff make Foxey Lady a distinctive Experience tune.",
+          "sourceId": "s5",
           "weight": 45
         }
       ]
@@ -1972,10 +2119,12 @@
       "variants": [
         {
           "text": "Castles Made of Sand is on Axis: Bold as Love.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Castles... It's a song about how quickly things can change, with delicate guitar work and backward guitar textures.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -1992,10 +2141,12 @@
       "variants": [
         {
           "text": "Bold as Love closes off the Axis album.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "I wanted to use Bold as Love as an exploration of how colours could go to express emotions; the ending has a striking studio phasing effect.",
+          "sourceId": "s4",
           "weight": 45
         }
       ]
@@ -2011,10 +2162,12 @@
       "variants": [
         {
           "text": "If 6 Was 9 is on Axis: Bold as Love.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That's a song that plays with individuality and refusing to fit somebody else's expectations. I never really understood the whole conformity thing, y'know? Some people are out here grouping up and priding themselves on standing out and being freaks, whilst others are proud of being the short-haired men in line. We're tryin' to make a sort of... Third World happen, y'know? In any case, I think a little communication for that is what'll make it happen.",
+          "sourceId": "s5",
           "weight": 45,
           "emoji": "😂"
         }
@@ -2031,10 +2184,12 @@
       "variants": [
         {
           "text": "Third Stone from the Sun is on Are You Experienced.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Third Stone, it's a spacey instrumental-led piece with altered spoken voices and a jazz-like feel.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2050,10 +2205,12 @@
       "variants": [
         {
           "text": "1983... (A Merman I Should Turn to Be) is one of the longer pieces on Electric Ladyland.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "That piece gave me space to explore an underwater fantasy through layered studio sounds.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2069,10 +2226,12 @@
       "variants": [
         {
           "text": "Crosstown Traffic is on Electric Ladyland.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Crosstown Traffic, it's a compact rock song, with a buzzy sound made using a comb and paper alongside the instruments.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2088,10 +2247,12 @@
       "variants": [
         {
           "text": "Burning of the Midnight Lamp was a British single in 1967, later making an appearance once we made Electric Ladyland.",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "The track has harpsichord and wah guitar, colours that make it quite different from a straight blues tune.",
+          "sourceId": "s3",
           "weight": 45,
           "image": {
             "src": "/images/harpsichord.webp",
@@ -2118,10 +2279,12 @@
       "variants": [
         {
           "text": "Red House? Oh, that's uhh... that's a slow blues I wrote; we had it included on the original British version of Are You Experienced.",
+          "sourceId": "s1",
           "weight": 55
         },
         {
           "text": "Red House is a place to let the guitar speak in the language of the blues.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2142,6 +2305,7 @@
         },
         {
           "text": "It's one of the gentler songs from the material I was working on nearer to where we are now. Not sure what I'll release it on, if it does make it to see the light of day that is. It easily couldn't, but we'll have to see. Although now that I think about it, how come you know about it without me releasing anything for it? You didn't bribe off the engineers at EL Studios, did ya?",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2158,10 +2322,12 @@
       "variants": [
         {
           "text": "Freedom... I don't think I've released a song called that just yet, cat. Something you're not tellin' me?",
+          "sourceId": "s5",
           "weight": 55
         },
         {
           "text": "That's... a part of the newer material I've been developing with Billy and Mitch. What's going on for you to know about that?",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2178,10 +2344,12 @@
       "variants": [
         {
           "text": "Izabella was a song I performed at Woodstock. I also recorded it sometime in the last year of 1969.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "It's part of the music I was developing after the original Experience broke up, rather tragically I suppose.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2196,10 +2364,12 @@
       "variants": [
         {
           "text": "Eddie Kramer engineered many of my recordings and worked with me on studio experiments.",
+          "sourceId": "s3",
           "weight": 55
         },
         {
           "text": "Eddie helped turn ideas about space, stereo movement and guitar layers into recorded sound.",
+          "sourceId": "s3",
           "weight": 45
         }
       ]
@@ -2503,11 +2673,13 @@
       "variants": [
         {
           "text": "Well if you want the earlier days with the original trio, you'll probably never go wrong with Are You Experienced, Axis for the softer colours, and Electric Ladyland for the studio adventures.",
+          "sourceId": "s4",
           "weight": 55,
           "spotifyAlbumId": "7rSZXXHHvIhF4yUFdaOCy9"
         },
         {
           "text": "Hmm... I suppose that if you like live improvisation and funk, you might wanna give Band of Gypsys a listen.",
+          "sourceId": "s2",
           "weight": 45,
           "spotifyAlbumId": "0B0Zwfcy4pAY2JAoxIEkR5"
         }
