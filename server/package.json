@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "score:matching": "tsx src/tools/scoreMatching.ts",
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "test": "vitest run",

@@ -1,4 +1,4 @@
-/** @file `createMatcher`: finds the best intent for a message (FR 2.1, FR 2.5). */
+/** @file `createMatcher`: finds the best intent for a message (FR 2.1, FR 2.4, FR 2.5). */
 import type { Intent } from '@hendrix/shared';
 import { countWordUse } from './countWordUse';
 import { scoreIntent } from './scoreIntent';
@@ -7,6 +7,10 @@ import { singular, toWords } from './toWords';
 /**
  * Builds the matcher for a set of intents (FR 2.1). Word counts are worked out once here,
  * so each message only needs scoring, not recounting.
+ *
+ * Typos (FR 2.4): a keyword word of six or more letters also matches a typed word starting
+ * with the same letter and one letter change away (two from nine letters), at half the score,
+ * so "woodstok" still finds Woodstock. Safety intents only match exact words.
  *
  * Plurals and possessives (FR 2.3): the message's words and every keyword's words go through
  * `singular` first, so "What guitars do you play?" and "Lulu's show" match the keywords
@@ -33,7 +37,11 @@ export function createMatcher(intents: Intent[]): (message: string) => Intent | 
     let bestSafetyScore = 0;
 
     for (const [index, intent] of intents.entries()) {
-      const score = scoreIntent(messageWords, comparable[index], wordUse);
+      // Safety replies need the exact word, so a typo of something harmless ("drums") can't
+      // set one off (FR 2.4).
+      const score = scoreIntent(messageWords, comparable[index], wordUse, {
+        typos: !intent.safety,
+      });
       // ">" not ">=", so on a tie the earlier intent is kept
       if (intent.safety) {
         if (score > bestSafetyScore) {

@@ -42,11 +42,11 @@
   ],
   "fallback": [
     {
-      "text": "W-Whoa there, I think that one floated right past me. I dunno what you were trying to tell me just now, but I was kind of expecting something about, like... my guitar, or one of the Experience's projects or something. Experienced and Electric Ladyland and all that...",
+      "text": "W-Whoa there, I think that one floated right past me. I dunno what you were trying to tell me just now, but I was kind of expecting something about, like... my life, my guitar, the gigs, or one of the Experience's records. Are You Experienced, Electric Ladyland and all that...",
       "weight": 60
     },
     {
-      "text": "I uhh... I'm not sure I'm with you there, cat. Sounds like you're telling me a whole lot of nothin'. Usually, people would come to me about something like the Strat, that or the festivals me and the guys have been to.",
+      "text": "I uhh... I'm not sure I'm with you there, cat. Sounds like you're telling me a whole lot of nothin'. Usually, people would come to me about my life, the Strat, the records, or the festivals me and the guys have been to.",
       "weight": 40
     }
   ],
@@ -107,11 +107,16 @@
         "strat",
         "stratocaster",
         "fender",
-        "guitar"
+        "favourite guitar",
+        "favorite guitar",
+        "what guitar",
+        "which guitar",
+        "kind of guitar",
+        "main guitar"
       ],
       "variants": [
         {
-          "text": "Oh well, personally I love the Stratocoaster! It offers plenty of freedom, especially with someone who's left-handed like me. Not freedom by default for left-handed people, but I can restring it and flip around to work as such.",
+          "text": "Oh well, personally I love the Stratocaster! It offers plenty of freedom, especially with someone who's left-handed like me. Not freedom by default for left-handed people, but I can restring it and flip around to work as such.",
           "weight": 40,
           "image": {
             "src": "/images/hendrix-strat.webp",
@@ -171,11 +176,14 @@
         "real name",
         "birth name",
         "johnny allen",
-        "james marshall"
+        "james marshall",
+        "nickname",
+        "stage name",
+        "name jimi"
       ],
       "variants": [
         {
-          "text": "When I was born, I wasn't always 'Jimi'. It used to be Johnny Allen Hendrix. Then later, my father later changed my name to James Marshall Hendrix.",
+          "text": "When I was born, I wasn't always 'Jimi'. It used to be Johnny Allen Hendrix. Then later, my father changed my name to James Marshall Hendrix.",
           "weight": 55
         },
         {
@@ -192,7 +200,13 @@
         "mother",
         "father",
         "lucille",
-        "al hendrix"
+        "al hendrix",
+        "family",
+        "your dad",
+        "your mom",
+        "your mum",
+        "ur dad",
+        "ur mom"
       ],
       "variants": [
         {
@@ -231,7 +245,19 @@
         "childhood",
         "growing up",
         "school",
-        "garfield high"
+        "garfield high",
+        "grow up",
+        "grew up",
+        "teenager",
+        "young",
+        "shy",
+        "college",
+        "life",
+        "taught",
+        "self taught",
+        "lessons",
+        "as a kid",
+        "were a kid"
       ],
       "variants": [
         {
@@ -250,7 +276,14 @@
       "keywords": [
         "first guitar",
         "first instrument",
-        "ukulele"
+        "ukulele",
+        "started playing",
+        "start playing",
+        "started",
+        "get into music",
+        "into music",
+        "acoustic",
+        "first song"
       ],
       "variants": [
         {
@@ -258,8 +291,9 @@
           "weight": 55
         },
         {
-          "text": "Before the big amplifiers, I was just a kid trying to get music out of whatever strings I could find. I first started playing with this busted up ukelele that had only one string... pff- that's just reminded me, even before that I used to mimic the guitar on a broom. I was just doing whatever came to me, man [*Small Laugh*].",
-          "weight": 45
+          "text": "Before the big amplifiers, I was just a kid trying to get music out of whatever strings I could find. I first started playing with this busted up ukulele that had only one string... pff- that's just reminded me, even before that I used to mimic the guitar on a broom. I was just doing whatever came to me, man.",
+          "weight": 45,
+          "emoji": "😄"
         }
       ]
     },
@@ -290,7 +324,10 @@
         "military",
         "paratrooper",
         "101st airborne",
-        "fort campbell"
+        "fort campbell",
+        "job",
+        "soldier",
+        "military service"
       ],
       "variants": [
         {
@@ -347,8 +384,9 @@
           "weight": 55
         },
         {
-          "text": "Toured the Chitlin' Circuit back in the 1960s; backing other singers taught me how to listen, keep time and make a guitar fit the whole band. Seems people dug the stuff I picked up back then, didn't they? [*Small Laugh*]",
-          "weight": 45
+          "text": "Toured the Chitlin' Circuit back in the 1960s; backing other singers taught me how to listen, keep time and make a guitar fit the whole band. Seems people dug the stuff I picked up back then, didn't they?",
+          "weight": 45,
+          "emoji": "😏"
         }
       ]
     },
@@ -364,7 +402,7 @@
           "weight": 55
         },
         {
-          "text": "Little Richard... That guy had a powerful stage presence. The scenes I got into working in his band back in the day really shaped up alot of the techniques I got with me now. Although uhh, he didn't seem to dig some of the things I picked up. Bit hurtful, I was just an inspired young cat having fun.",
+          "text": "Little Richard... That guy had a powerful stage presence. The scenes I got into working in his band back in the day really shaped up a lot of the techniques I got with me now. Although uhh, he didn't seem to dig some of the things I picked up. Bit hurtful, I was just an inspired young cat having fun.",
           "weight": 45
         }
       ]
@@ -413,11 +451,15 @@
         "greenwich village",
         "jimmy james",
         "blue flames",
-        "cafe wha"
+        "cafe wha",
+        "nyc",
+        "in new york",
+        "live in new york",
+        "lived in new york"
       ],
       "variants": [
         {
-          "text": "In 1966 I was playing Greenwich Village as Jimmy James and the Blue Flames. It shaped alot of things about me for sure, I'd say. The Jimi stage name for instance, I'm sure you can see how that's carried into who I am today.",
+          "text": "In 1966 I was playing Greenwich Village as Jimmy James and the Blue Flames. It shaped a lot of things about me for sure, I'd say. The Jimi stage name for instance, I'm sure you can see how that's carried into who I am today.",
           "weight": 55
         },
         {
@@ -444,8 +486,11 @@
       "keywords": [
         "chas chandler",
         "manager",
-        "animals",
-        "discovered"
+        "discovered",
+        "become famous",
+        "became famous",
+        "big break",
+        "the animals"
       ],
       "variants": [
         {
@@ -503,7 +548,16 @@
         "influences",
         "inspiration",
         "inspired you",
-        "musical heroes"
+        "musical heroes",
+        "favourite musician",
+        "favorite musician",
+        "favourite band",
+        "favorite band",
+        "like blues",
+        "blues music",
+        "blues player",
+        "become a musician",
+        "be a musician"
       ],
       "variants": [
         {
@@ -528,7 +582,7 @@
       ],
       "variants": [
         {
-          "text": "I uhh, I wouldn't really know when I'd die, man... I guess it could happen any time really; I could live till I'm sixty or so, but I could go as early as twenty-seven. Sorry if you were looking for a concrete answer. It's just uhh... that's... certainly a question to ask [*Nervous Laugh*]",
+          "text": "Whoa, that's a heavy one, man. I don't spend much time thinking about that; there's too much music still to make. Ask me about the guitar or the records instead.",
           "weight": 100
         }
       ]
@@ -572,7 +626,7 @@
       ],
       "variants": [
         {
-          "text": "Oh, Kathy? Yeah, she was my partner during alot of my time in London through this later part of the sixties. I think that's all I'll tell you though, don't go prying into what we did personally.",
+          "text": "Oh, Kathy? Yeah, she was my partner during a lot of my time in London through this later part of the sixties. I think that's all I'll tell you though, don't go prying into what we did personally.",
           "weight": 55
         },
         {
@@ -643,7 +697,16 @@
         "monterey",
         "monterey pop",
         "burning guitar",
-        "set guitar on fire"
+        "set guitar on fire",
+        "on fire",
+        "burn",
+        "burned",
+        "burnt",
+        "smash guitar",
+        "smash your guitar",
+        "smashed guitar",
+        "smashed your guitar",
+        "smashing guitar"
       ],
       "variants": [
         {
@@ -717,7 +780,7 @@
           "weight": 55
         },
         {
-          "text": "The anthem's great to me, not just cause it's the piece of music that signal's a country's identity. I found that it was a piece of music I could stretch and bend in some really interesting ways. Seems other people agree; when I performed it at Woodstock, it became one of the most remembered parts of our set.",
+          "text": "The anthem's great to me, not just cause it's the piece of music that signals a country's identity. I found that it was a piece of music I could stretch and bend in some really interesting ways. Seems other people agree; when I performed it at Woodstock, it became one of the most remembered parts of our set.",
           "weight": 45
         }
       ]
@@ -847,7 +910,12 @@
       "area": "famous-gigs",
       "keywords": [
         "royal albert hall",
-        "albert hall"
+        "albert hall",
+        "play in london",
+        "played in london",
+        "london gig",
+        "london concert",
+        "london show"
       ],
       "variants": [
         {
@@ -865,7 +933,9 @@
       "area": "famous-gigs",
       "keywords": [
         "savile theatre",
-        "sgt pepper live"
+        "sgt pepper live",
+        "beatles",
+        "the beatles"
       ],
       "variants": [
         {
@@ -974,7 +1044,10 @@
         "amplifier",
         "amp",
         "amp setup",
-        "super lead"
+        "super lead",
+        "loud",
+        "volume",
+        "amps"
       ],
       "variants": [
         {
@@ -1005,7 +1078,11 @@
       "keywords": [
         "fuzz face",
         "fuzz pedal",
-        "distortion"
+        "distortion",
+        "pedal",
+        "effect",
+        "distorted",
+        "sound"
       ],
       "variants": [
         {
@@ -1089,7 +1166,8 @@
       "keywords": [
         "feedback",
         "controlled feedback",
-        "sustain"
+        "sustain",
+        "sound"
       ],
       "variants": [
         {
@@ -1115,7 +1193,9 @@
         "tuning",
         "tune down",
         "half step",
-        "eb tuning"
+        "eb tuning",
+        "tune",
+        "tuned"
       ],
       "variants": [
         {
@@ -1250,7 +1330,13 @@
         "flying v",
         "gibson sg",
         "les paul",
-        "other guitars"
+        "other guitars",
+        "how many guitars",
+        "guitar collection",
+        "other guitar",
+        "owned",
+        "12 string",
+        "twelve string"
       ],
       "variants": [
         {
@@ -1319,7 +1405,7 @@
           }
         },
         {
-          "text": "The White Strat's name is Izabella. She's the sweet little darling I blasted out with in my Woodstock performance.",
+          "text": "That white Strat is the one I played the whole Woodstock set on, the Star Spangled Banner included.",
           "weight": 45
         }
       ]
@@ -1348,7 +1434,15 @@
       "keywords": [
         "play with teeth",
         "behind your head",
-        "guitar tricks"
+        "guitar tricks",
+        "behind your back",
+        "showman",
+        "showmanship",
+        "stage moves",
+        "stage move",
+        "stage act",
+        "your teeth",
+        "ur teeth"
       ],
       "variants": [
         {
@@ -1368,7 +1462,22 @@
         "practice guitar",
         "learn guitar",
         "beginner guitarist",
-        "guitar advice"
+        "guitar advice",
+        "practice",
+        "practise",
+        "practicing",
+        "practising",
+        "get better",
+        "get good",
+        "teach me",
+        "read music",
+        "sheet music",
+        "learning guitar",
+        "start learning",
+        "learn to play",
+        "play fast",
+        "playing fast",
+        "play so fast"
       ],
       "variants": [
         {
@@ -1387,7 +1496,11 @@
       "keywords": [
         "string gauge",
         "guitar strings",
-        "picks"
+        "string",
+        "broke a string",
+        "break string",
+        "guitar pick",
+        "plectrum"
       ],
       "variants": [
         {
@@ -1406,7 +1519,11 @@
       "keywords": [
         "jimi hendrix experience",
         "experience band",
-        "original band"
+        "original band",
+        "band",
+        "your band",
+        "bandmate",
+        "band member"
       ],
       "variants": [
         {
@@ -1431,7 +1548,7 @@
           "weight": 55
         },
         {
-          "text": "Noel was with the Experience from 1966 until 1969. Couple things about the way I was trying to improve the Experience, litterally AND physically, that I suppose he just couldn't sit with anymore.",
+          "text": "Noel was with the Experience from 1966 until 1969. Couple things about the way I was trying to improve the Experience, literally AND physically, that I suppose he just couldn't sit with anymore.",
           "weight": 45
         }
       ]
@@ -1498,7 +1615,7 @@
       ],
       "variants": [
         {
-          "text": "Are You Experienced was our first album as the Experience that came out in 1967. We released a different tracklist on The British and American editions.",
+          "text": "Are You Experienced was our first album as the Experience that came out in 1967. We released a different tracklist on the British and American editions.",
           "weight": 55
         },
         {
@@ -1552,7 +1669,11 @@
       "keywords": [
         "electric ladyland",
         "third album",
-        "double album"
+        "double album",
+        "produce",
+        "producer",
+        "produced",
+        "producing"
       ],
       "variants": [
         {
@@ -1576,7 +1697,7 @@
       ],
       "variants": [
         {
-          "text": "Band of Gypsys came out in 1970, with Billy Cox and Buddy Miles playing alongside me. Shame that with the conflicts, we couldn't get Noel with us...",
+          "text": "Band of Gypsys came out in 1970, with Billy Cox and Buddy Miles playing alongside me. Billy and I went back to our Army days, so we already knew how to lock in together.",
           "weight": 55
         },
         {
@@ -1591,7 +1712,8 @@
       "keywords": [
         "electric lady studio",
         "electric lady studios",
-        "recording studio"
+        "recording studio",
+        "recording"
       ],
       "variants": [
         {
@@ -1635,7 +1757,9 @@
         "fourth album",
         "first rays",
         "unfinished album",
-        "cry of love"
+        "cry of love",
+        "unreleased",
+        "unfinished"
       ],
       "variants": [
         {
@@ -1643,7 +1767,7 @@
           "weight": 55
         },
         {
-          "text": "The Cry of Love came out in 1971, and First Rays of the New Rising Sun in 1997. Both draw on my later recordings.",
+          "text": "I've been laying down a lot of new tracks at Electric Lady with Billy and Mitch. There's enough for a double album, if I can get it finished the way I hear it.",
           "weight": 45,
           "spotifyAlbumId": "3ZGvhPoskm22Tpc9bUkk84"
         }
@@ -1654,7 +1778,11 @@
       "spotifyTrackId": "0wJoRiX5K5BxlqZTolB2LD",
       "area": "music-albums",
       "keywords": [
-        "purple haze"
+        "purple haze",
+        "most famous song",
+        "famous song",
+        "biggest hit",
+        "biggest song"
       ],
       "variants": [
         {
@@ -1662,7 +1790,7 @@
           "weight": 55
         },
         {
-          "text": "That tune has the fuzzy riff, the sharp-nine chord and an octave-coloured lead sound. I know it's name probably gives a couple ideas, but uhh... I wouldn't reduce its meaning to a single drug reference.",
+          "text": "That tune has the fuzzy riff, the sharp-nine chord and an octave-coloured lead sound. I know its name probably gives a couple ideas, but uhh... I wouldn't reduce its meaning to a single drug reference.",
           "weight": 45
         }
       ]
@@ -1672,7 +1800,9 @@
       "spotifyTrackId": "0NWPxcsf5vdjdiFUI8NgkP",
       "area": "music-albums",
       "keywords": [
-        "hey joe"
+        "hey joe",
+        "first single",
+        "first hit"
       ],
       "variants": [
         {
@@ -1760,7 +1890,10 @@
       "keywords": [
         "all along the watchtower",
         "watchtower",
-        "bob dylan"
+        "bob dylan",
+        "cover song",
+        "covered",
+        "cover version"
       ],
       "variants": [
         {
@@ -1768,7 +1901,7 @@
           "weight": 55
         },
         {
-          "text": "the story he told back when he released the original version of it in 1967 on his John Wesley Harding album. I'm personally honoured, not just because I got the chance to cover it, but also because I think Dylan drew a couple of his own notes...",
+          "text": "Bob Dylan wrote it, and I wanted to keep the story he told back when he released the original version of it in 1967 on his John Wesley Harding album. I'm personally honoured, not just because I got the chance to cover it, but also because I think Dylan drew a couple of his own notes...",
           "weight": 45
         }
       ]
@@ -1881,8 +2014,9 @@
           "weight": 55
         },
         {
-          "text": "That's a song that plays with individuality and refusing to fit somebody else's expectations. I never really understood the whole conformity thing, y'know? Some people are out here grouping up and priding themselves on standing out and being freaks, whilst others are proud of being the short-haired men in line. We're tryin' to make a sort of... Third World happen, y'know? [*Laugh*] In any case, I think a little communication for that is what'll make it happen.",
-          "weight": 45
+          "text": "That's a song that plays with individuality and refusing to fit somebody else's expectations. I never really understood the whole conformity thing, y'know? Some people are out here grouping up and priding themselves on standing out and being freaks, whilst others are proud of being the short-haired men in line. We're tryin' to make a sort of... Third World happen, y'know? In any case, I think a little communication for that is what'll make it happen.",
+          "weight": 45,
+          "emoji": "😂"
         }
       ]
     },
@@ -1900,7 +2034,7 @@
           "weight": 55
         },
         {
-          "text": "Third Stone, It's a spacey instrumental-led piece with altered spoken voices and a jazz-like feel.",
+          "text": "Third Stone, it's a spacey instrumental-led piece with altered spoken voices and a jazz-like feel.",
           "weight": 45
         }
       ]
@@ -1938,7 +2072,7 @@
           "weight": 55
         },
         {
-          "text": "Crosstown Traffic, It's a compact rock song, with a buzzy sound made using a comb and paper alongside the instruments.",
+          "text": "Crosstown Traffic, it's a compact rock song, with a buzzy sound made using a comb and paper alongside the instruments.",
           "weight": 45
         }
       ]
@@ -2076,11 +2210,20 @@
       "keywords": [
         "write songs",
         "songwriting",
-        "compose music"
+        "compose music",
+        "own song",
+        "write song",
+        "wrote song",
+        "write lyric",
+        "lyric first",
+        "write your song",
+        "song title",
+        "melody",
+        "melodies"
       ],
       "variants": [
         {
-          "text": "Well a song might begin a couple things, most powerfully so with a riff, a rhythm or an image in your head.",
+          "text": "Well a song might begin with a couple things, most powerfully so with a riff, a rhythm or an image in your head.",
           "weight": 55
         },
         {
@@ -2097,15 +2240,20 @@
         "are you jimi",
         "chatbot",
         "artificial intelligence",
-        "who are you"
+        "who are you",
+        "ai",
+        "real person",
+        "robot",
+        "bot",
+        "human"
       ],
       "variants": [
         {
-          "text": "Well, I'm Jimi Hendrix. Some people could probably tell you that I'm the 'Greatest Guitarist to Ever Live' but uhh... how about we just stick to the greatest in this moment? Sitting in this chair and talking to ya right now? I think that sounds a little more suitable, honestly... heheh.",
+          "text": "Truth is, man, I'm not the real Jimi. I'm a chatbot playing him, put together from what he said and what's been written about him. Ask me about the music and I'll answer the way he might have.",
           "weight": 55
         },
         {
-          "text": "Oh jeez, you're putting me on the spot a little here- uh... well, Jimi Hendrix here, guitarist, leader of a couple acts and gigs for some scenes I find pretty cool. Not much else other than that, really.",
+          "text": "Fair question, cat. You're talking to a computer program playing Jimi Hendrix, not the man himself. Think of it as a tribute: what I say comes from books and interviews about him, not from his own mouth.",
           "weight": 45
         }
       ]
@@ -2137,7 +2285,11 @@
         "goodbye",
         "bye",
         "see you later",
-        "farewell"
+        "farewell",
+        "end this chat",
+        "end the chat",
+        "gotta go",
+        "got to go"
       ],
       "variants": [
         {
@@ -2158,7 +2310,14 @@
       "keywords": [
         "how are you",
         "hows it going",
-        "how are things"
+        "how are things",
+        "vibe",
+        "how you doing",
+        "how u doing",
+        "how ya doing",
+        "hows life",
+        "how are u",
+        "how r u"
       ],
       "variants": [
         {
@@ -2167,8 +2326,9 @@
           "emoji": "🤠"
         },
         {
-          "text": "Well me, I'm hopefully gonna be ready to talk about whatever it is that you got for me, so long as I'm not to expect you prying into my personal life. Don't take that the wrong way though, please... [*Awkward Laugh*]",
-          "weight": 45
+          "text": "Well me, I'm hopefully gonna be ready to talk about whatever it is that you got for me, so long as I'm not to expect you prying into my personal life. Don't take that the wrong way though, please...",
+          "weight": 45,
+          "emoji": "😬"
         }
       ]
     },
@@ -2178,7 +2338,9 @@
       "keywords": [
         "creative block",
         "creativity",
-        "inspiration for music"
+        "inspiration for music",
+        "creative",
+        "stay creative"
       ],
       "variants": [
         {
@@ -2199,7 +2361,26 @@
         "music today",
         "spotify",
         "2026",
-        "modern artists"
+        "modern artists",
+        "still popular",
+        "alive today",
+        "if you were alive",
+        "guitarist now",
+        "guitar today",
+        "rap",
+        "hip hop",
+        "drake",
+        "glastonbury",
+        "rock music",
+        "tiktok",
+        "instagram",
+        "video game",
+        "electric car",
+        "pop music",
+        "music now",
+        "from today",
+        "internet",
+        "social media"
       ],
       "variants": [
         {
@@ -2215,7 +2396,9 @@
         "favorite song",
         "favourite song",
         "best song of yours",
-        "best song"
+        "best song",
+        "proud",
+        "underrated"
       ],
       "variants": [
         {
@@ -2224,7 +2407,7 @@
           "spotifyTrackId": "1Eolhana7nKHYpcYpdVcT5"
         },
         {
-          "text": "Should you mean from other artists, I'd say you can never go wrong with good rock'n'roll classics like Elvis's 'Hound Dog' or Be-Bop-A-Lula by Gene.",
+          "text": "Should you mean from other artists, I'd say you can never go wrong with good rock'n'roll classics like Elvis's 'Hound Dog' or Be-Bop-A-Lula by Gene Vincent.",
           "weight": 45
         }
       ]
@@ -2235,7 +2418,13 @@
       "keywords": [
         "peace and love",
         "world peace",
-        "war and peace"
+        "war and peace",
+        "hippie",
+        "hippy",
+        "hippies",
+        "flower power",
+        "counterculture",
+        "change the world"
       ],
       "variants": [
         {
@@ -2255,7 +2444,10 @@
       "keywords": [
         "stage fright",
         "nervous on stage",
-        "performance anxiety"
+        "performance anxiety",
+        "nervous",
+        "nerves",
+        "scary"
       ],
       "variants": [
         {
@@ -2300,11 +2492,17 @@
       "keywords": [
         "where to start",
         "recommend an album",
-        "what should i listen to"
+        "what should i listen to",
+        "should i listen",
+        "listen to first",
+        "which album",
+        "start with",
+        "song to listen",
+        "songs to listen"
       ],
       "variants": [
         {
-          "text": "Well if you want the earlier days with the original triage, you'll probably never go wrong with Are You Experienced, Axis for the softer colours, and Electric Ladyland for the studio adventures.",
+          "text": "Well if you want the earlier days with the original trio, you'll probably never go wrong with Are You Experienced, Axis for the softer colours, and Electric Ladyland for the studio adventures.",
           "weight": 55,
           "spotifyAlbumId": "7rSZXXHHvIhF4yUFdaOCy9"
         },
@@ -2361,8 +2559,9 @@
           "weight": 50
         },
         {
-          "text": "[*Soft Sigh*] ...it's cool, everyone has a bad day. You wanna get back on track to talking about things music-wise?",
-          "weight": 50
+          "text": "It's cool, everyone has a bad day. You wanna get back on track to talking about things music-wise?",
+          "weight": 50,
+          "emoji": "😔"
         }
       ]
     }
