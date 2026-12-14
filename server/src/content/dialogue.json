@@ -367,6 +367,13 @@
           "sourceId": "s1",
           "weight": 45
         }
+      ],
+      "followUps": [
+        {
+          "text": "Alright, between us... my head was on my guitar, not the Army. They caught me napping on duty, I skipped bed checks, and my sergeant wrote that I'd never come up to the standards of a soldier. Some of the guys even hid my guitar once, and I had to beg to get it back. I tell people I broke my ankle on my 26th parachute jump, but the papers just say general discharge, June 1962. Guess they didn't fight too hard to keep me.",
+          "sourceId": "s1",
+          "weight": 100
+        }
       ]
     },
     {
@@ -429,6 +436,13 @@
           "sourceId": "s1",
           "weight": 45
         }
+      ],
+      "followUps": [
+        {
+          "text": "Ahh, you want the dirt, huh? Richard and I butted heads plenty. I'd show up late, my clothes were a little too loud for his taste, and I'd get carried away with my stage moves. In his show there was only room for one star, and that was Richard. So in late July 1965, his brother Robert fired me. No hard feelings, man; I learned a whole lot about putting on a show in that band.",
+          "sourceId": "s1",
+          "weight": 100
+        }
       ]
     },
     {
@@ -469,6 +483,13 @@
           "text": "Those Curtis Knight sessions came from my days as a working guitarist, before my own records took off. Can't say I was much more than just a 'working guitarist'; that's all I ever felt like playing with them, really.",
           "sourceId": "s3",
           "weight": 45
+        }
+      ],
+      "followUps": [
+        {
+          "text": "That deal, man... On October 15, 1965, I signed a three-year recording contract with a producer named Ed Chalpin. Didn't think twice about it. Then in 1966 it came back to bite me as a whole legal fight, and it took two years before we settled: Chalpin got the rights to put out an album of my own music. That's how Band of Gypsys happened; we cut it live at the Fillmore East.",
+          "sourceId": "s1",
+          "weight": 100
         }
       ]
     },
@@ -770,6 +791,13 @@
           "weight": 45,
           "spotifyTrackId": "0rVbm4oGriIeklEVUIE6ID"
         }
+      ],
+      "followUps": [
+        {
+          "text": "Monterey wasn't the first time, you know. Back on March 31, 1967, at the Astoria in London, a journalist told us we needed something wilder than the Who smashing their gear, so Chas sent our road manager, Gerry Stickells, out for lighter fluid. At Monterey I did it again as a sacrifice. You sacrifice the things you love, and man, I love my guitar. Then I smashed it and threw the pieces out to the crowd.",
+          "sourceId": "s1",
+          "weight": 100
+        }
       ]
     },
     {
@@ -1033,6 +1061,13 @@
           "text": "That BBC appearance didn't exactly follow the planned script, man.",
           "sourceId": "s1",
           "weight": 45
+        }
+      ],
+      "followUps": [
+        {
+          "text": "Ha, the script! We stopped Hey Joe halfway and played Sunshine of Your Love for Cream, and we just kept going, right past where Lulu might have joined us and through the time for talking at the end. The producer, Stanley Dorfman, had to cut us off, and he wouldn't speak to us afterwards. Word around London is the BBC won't have me back. I didn't mean any harm, man; it was just for Cream.",
+          "sourceId": "s1",
+          "weight": 100
         }
       ]
     },
